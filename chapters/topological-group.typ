@@ -2,7 +2,10 @@
 #import "../lib/common.typ": *
 
 = Topological Group <topological-group>
-== Topological Group <topological-group-1>
+== Topological Group
+
+=== Basic Definitions
+
 #definition[Topological Group][
 
   A #strong[topological group] is a group $G$ equipped with a topology $tau$ such that the group multiplication map
@@ -53,11 +56,61 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   To show $mathsf("TopGrp")$ is complete, it is sufficient to prove the existence and commutativity for products and equalizers. Let $R_(i)\,i in I$ be a collection of topological rings. Take the usual product $R = product R_(i)$ with the product topology. Since $R times R = product (R_(i) times R_(i) )$ as a topological space (because products commutes with products in any category), we see that addition and multiplication on $R$ are continuous. Let $a\,b : R arrow.r R'$ be two homomorphisms of topological rings. Then as the equalizer we can simply take the equalizer of $a$ and $b$ as maps of topological spaces, which is the same thing as the equalizer as maps of rings endowed with the induced topology.
 ]
 
-#proposition[Subgroups of Topological Group are Topological Groups][
+=== Translation Invariance and Neighborhoods
 
-  Let $G$ be a topological group and $H$ be a subgroup of $G$. Then $H$ is a topological group with the subspace topology induced by $G$.
+#proposition[Translation Invariance][
+
+  For any $a in G$, left or right multiplication by $a$ yields a homeomorphism $G arrow.r G$.
+
+] <translation-invariance>
+
+#proof[
+  Given any $a in G$, let
+
+  $
+    L_(a) = mu(a\,dot.op): G & --> G \
+                           g & mapsto.long a g
+  $
+
+  be the left multiplication map and
+
+  $
+    R_(a) = mu(dot.op\,a): G & --> G \
+                           g & mapsto.long g a
+  $
+
+  be the right multiplication map. Since the group multiplication map $mu : G times G arrow.r G$ is continuous, $L_(a)$ and $R_(a)$ must be continuous. Note that $L_(a)^(- 1) = L_(a^(- 1))$ and $R_(a)^(- 1) = R_(a^(- 1))$. Then we see $L_(a)^(- 1)$ and $R_(a)^(- 1)$ are also continuous maps. Hence $L_(a)$ and $R_(a)$ are homeomorphisms.
+]
+
+#corollary[Translation Invariance of Open and Closed Sets][
+
+  Given any $a in G$ and $S subset.eq G$, let's denote $a S := { a s : s in S }$ and $S a := { s a : s in S }$. Then
+
+  - $S$ is open $<==>$ $a S$ is open $<==>$ $S a$ is open.
+
+  - $S$ is closed $<==>$ $a S$ is closed $<==>$ $S a$ is closed.
+
+] <translation-invariance-corollary>
+
+
+
+#proposition[Neighborhood Basis at $1_(G)$ Determines the Topology of $G$][
+
+  Given a topological group $G$, if $cal(N)$ is a neighborhood basis of the identity element $1_(G)$, then for all $g in G$,
+
+  $
+    g cal(N) := { g N : N in cal(N) }
+  $
+
+  is a neighborhood basis of $g$ in $G$. In particular, the topology on $G$ is completely determined by any neighborhood basis at the identity element.
 
 ]
+
+#proof[
+  Let $g in G$ and $V$ be any neighborhood of $g$. There exists an open set $U$ such that $g in U subset.eq V$. By @translation-invariance-corollary, $g^(- 1) U$ is an open neighborhood of $1_(G)$. Since $cal(N)$ is a neighborhood basis of $1_(G)$, there exists $N in cal(N)$ such that $N subset.eq g^(- 1) U$. Then there exists $g N in g cal(N)$ such that $g N subset.eq U$. Hence $g cal(N)$ is a neighborhood basis of $g$.
+]
+
+
 
 #proof[
   Since $H$ is a subgroup of $G$, the group multiplication map $mu : G times G arrow.r G$ restricts to a map $mu\|_(H times H): H times H arrow.r H$. Since the inclusion $i : H arrow.r.hook G$ is continuous,
@@ -134,7 +187,69 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
     This completes the proof.
 ]
 
-#proposition[Closure of Subgroup of Topological Group is Subgroup][
+#proposition[Continuity of Group Homomorphism is Determined by One Point][
+
+  A group homomorphism between topological groups is continuous if and only if it is continuous at one point.
+
+]
+
+#proof[
+  Let $L_(a) : g mapsto a g$ be the left multiplication map. Suppose $f : G arrow.r H$ is a group homomorphism between topological groups. Note that for any $x\,g in G$, we have
+
+  $
+    L_(f(x)) compose f compose L_(x^(- 1)) (g)= f(x)f(x^(- 1) g)= f(g)arrow.r.double.long L_(f(x)) compose f compose L_(x^(- 1)) = f .
+  $
+
+  If $f$ is continuous at $x_(0) in G$, then for any $g in G$, we can take $x = g x_(0)^(- 1)$ and check that $f$ is continuous at $x^(- 1) g$. From $L_(f(x)) compose f compose L_(x^(- 1)) = f$ and @translation-invariance, we show $f$ is continuous at $g$.
+]
+
+
+=== Separation Properties
+
+
+#proposition[Topological Group is Hausdorff iff Identity is Closed][
+
+  Let $G$ be a topological group. Then the following are equivalent:
+
+  + $G$ is Hausdorff.
+
+  + $G$ is $op("T")_(1)$.
+
+  + ${ 1_(G) }$ is closed in $G$.
+
+  + Let $cal(N)^(op("open"))$ be the collection of all open neighborhoods of $1_(G)$.
+
+    $
+      inter.big_(N in cal(N)^(op("open"))) N = { 1_(G) } .
+    $
+
+]
+
+#proof[
+  - (i)$arrow.r.double.long$(ii). Hausdorff space is $op("T")_(1)$ space.
+
+  - (ii)$arrow.r.double.long$(iii). According to @equivalent-definitions-of-t1-space, the singleton ${ 1_(G) }$ is closed.
+
+  - (iii)$arrow.r.double.long$(i). Suppose ${ 1_(G) }$ is closed. Since the map
+
+    $
+       m : G times G & --> G \
+      (g_(1)\,g_(2)) & mapsto.long g_(1) g_(2)^(- 1)
+    $
+
+    is continuous, the diagonal $Delta_(G) = {(g_(1)\,g_(2))in G times G : g_(1) = g_(2) } = m^(- 1) (1_(G))$ is closed in $G times G$. By @equivalent-definitions-of-hausdorff-space, $G$ is Hausdorff.
+]
+
+
+=== Subgroups
+
+#proposition[Subgroups of Topological Group are Topological Groups][
+
+  Let $G$ be a topological group and $H$ be a subgroup of $G$. Then $H$ is a topological group with the subspace topology induced by $G$.
+
+]
+
+#proposition[Closure of a Subgroup of a Topological Group is a Subgroup][
 
   Let $G$ be a topological group and $H$ be a subgroup of $G$. Then the closure $overline(H)$ of $H$ is a subgroup of $G$.
 
@@ -151,7 +266,7 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   Let $a\,b in overline(H)$ and $W$ be a neighborhood of $a b^(- 1)$. According to @shrink-the-neighborhood-of-ab, there exists an open neighborhood $U$ of $a$ and an open neighborhood $V$ of $b$ such that $m(U times V)subset.eq W$. Since $a in overline(H)$ and $V$ is a neighborhood of $b$, we have $U inter H eq.not nothing$. Similarly, $V inter H eq.not nothing$. Therefore, there exists $x in U inter H$ and $y in V inter H$. Since $H$ is a subgroup, $x y^(- 1) in H$. Since $m(U times V)subset.eq W$, we have $x y^(- 1) in W$. Hence $x y^(- 1) in W inter H$. Thus for any neighborhood $W$ of $a b^(- 1)$, $W inter H eq.not nothing$. Therefore, $a b^(- 1) in overline(H)$, which implies $overline(H)$ is a subgroup of $G$.
 ]
 
-#proposition[Closure of Normal Subgroup is Normal Subgroup][
+#proposition[Closure of a Normal Subgroup is a Normal Subgroup][
 
   Let $G$ be a topological group and $H$ be a normal subgroup of $G$. Then the closure $overline(H)$ of $H$ is a normal subgroup of $G$.
 
@@ -180,39 +295,7 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   which implies $overline(H)$ is a normal subgroup of $G$.
 ]
 
-#proposition[Translation Invariance][
 
-  For any $a in G$, left or right multiplication by $a$ yields a homeomorphism $G arrow.r G$.
-
-] <translation-invariance>
-
-#proof[
-  Given any $a in G$, let
-
-  $
-    L_(a) = mu(a\,dot.op): G & --> G \
-                           g & mapsto.long a g
-  $
-
-  be the left multiplication map and
-
-  $
-    R_(a) = mu(dot.op\,a): G & --> G \
-                           g & mapsto.long g a
-  $
-
-  be the right multiplication map. Since the group multiplication map $mu : G times G arrow.r G$ is continuous, $L_(a)$ and $R_(a)$ must be continuous. Note that $L_(a)^(- 1) = L_(a^(- 1))$ and $R_(a)^(- 1) = R_(a^(- 1))$. Then we see $L_(a)^(- 1)$ and $R_(a)^(- 1)$ are also continuous maps. Hence $L_(a)$ and $R_(a)$ are homeomorphisms.
-]
-
-#corollary[
-
-  Given any $a in G$ and $S subset.eq G$, let's denote $a S := { a s : s in S }$ and $S a := { s a : s in S }$. Then
-
-  - $S$ is open $<==>$ $a S$ is open $<==>$ $S a$ is open.
-
-  - $S$ is closed $<==>$ $a S$ is closed $<==>$ $S a$ is closed.
-
-] <translation-invariance-cor>
 
 #proposition[Open Subgroup is Closed][
 
@@ -221,7 +304,7 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ] <open-subgroup-is-closed>
 
 #proof[
-  If $H$ is an open subgroup of $G$, then by @translation-invariance-cor, $g H$ is open for any $g in G$. Since
+  If $H$ is an open subgroup of $G$, then by @translation-invariance-corollary, $g H$ is open for any $g in G$. Since
 
   $
     G - H = union.big_(g in G - H) g H\,
@@ -240,7 +323,7 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
     G = H union.sq g_(2) H union.sq dots.h.c
     union.sq g_(n) H.
   $
-  By @translation-invariance-cor, each $g_(i) H$ is closed.
+  By @translation-invariance-corollary, each $g_(i) H$ is closed.
   Hence
   $
     G - H = union.big_(i = 2)^(n) g_(i) H
@@ -258,70 +341,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   Since $H$ is a closed dense subset of $overline(H)$, by @closed-dense-subset we have $H = overline(H)$. Therefore, $H$ is closed in $G$.
 ]
 
-#proposition[Continuity of Group Homomorphism is Determined by One Point][
-
-  A group homomorphism between topological groups is continuous if and only if it is continuous at one point.
-
-]
-
-#proof[
-  Let $L_(a) : g mapsto a g$ be the left multiplication map. Suppose $f : G arrow.r H$ is a group homomorphism between topological groups. Note that for any $x\,g in G$, we have
-
-  $
-    L_(f(x)) compose f compose L_(x^(- 1)) (g)= f(x)f(x^(- 1) g)= f(g)arrow.r.double.long L_(f(x)) compose f compose L_(x^(- 1)) = f .
-  $
-
-  If $f$ is continuous at $x_(0) in G$, then for any $g in G$, we can take $x = g x_(0)^(- 1)$ and check that $f$ is continuous at $x^(- 1) g$. From $L_(f(x)) compose f compose L_(x^(- 1)) = f$ and @translation-invariance, we show $f$ is continuous at $g$.
-]
-
-#proposition[Neighborhood Basis at $1_(G)$ Determines the Topology of $G$][
-
-  Given a topological group $G$, if $cal(N)$ is a neighborhood basis of the identity element $1_(G)$, then for all $g in G$,
-
-  $
-    g cal(N) := { g N : N in cal(N) }
-  $
-
-  is a neighborhood basis of $g$ in $G$. In particular, the topology on $G$ is completely determined by any neighborhood basis at the identity element.
-
-]
-
-#proof[
-  Let $g in G$ and $V$ be any neighborhood of $g$. There exists an open set $U$ such that $g in U subset.eq V$. By @translation-invariance-cor, $g^(- 1) U$ is an open neighborhood of $1_(G)$. Since $cal(N)$ is a neighborhood basis of $1_(G)$, there exists $N in cal(N)$ such that $N subset.eq g^(- 1) U$. Then there exists $g N in g cal(N)$ such that $g N subset.eq U$. Hence $g cal(N)$ is a neighborhood basis of $g$.
-]
-
-#proposition[Topological Group is Hausdorff iff Identity is Closed][
-
-  Let $G$ be a topological group. Then the following are equivalent:
-
-  + $G$ is Hausdorff.
-
-  + $G$ is $op("T")_(1)$.
-
-  + ${ 1_(G) }$ is closed in $G$.
-
-  + Let $cal(N)^(op("open"))$ be the collection of all open neighborhoods of $1_(G)$.
-
-    $
-      inter.big_(N in cal(N)^(op("open"))) N = { 1_(G) } .
-    $
-
-]
-
-#proof[
-  \(i)$arrow.r.double.long$(ii). Hausdorff space is $op("T")_(1)$ space.
-
-  \(ii)$arrow.r.double.long$(iii). According to @equivalent-definitions-of-t1-space, the singleton ${ 1_(G) }$ is closed.
-
-  \(iii)$arrow.r.double.long$(i). Suppose ${ 1_(G) }$ is closed. Since the map
-
-  $
-     m : G times G & --> G \
-    (g_(1)\,g_(2)) & mapsto.long g_(1) g_(2)^(- 1)
-  $
-
-  is continuous, the diagonal $Delta_(G) = {(g_(1)\,g_(2))in G times G : g_(1) = g_(2) } = m^(- 1) (1_(G))$ is closed in $G times G$. By @equivalent-definitions-of-hausdorff-space, $G$ is Hausdorff.
-]
 
 #definition[Discrete Subgroup of Topological Groups][
 
@@ -369,9 +388,9 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-  + Since $H$ is a neighborhood of $1_(G)$, there exists an open set $U$ such that ${ 1_(G) } subset.eq U subset.eq H$. According to @translation-invariance-cor, $H = union_(g in H) g U$ is open. Since #statement-link(<open-subgroup-is-closed>)[every open subgroup of a topological group is closed], $H$ is closed.
+  + Since $H$ is a neighborhood of $1_(G)$, there exists an open set $U$ such that ${ 1_(G) } subset.eq U subset.eq H$. According to @translation-invariance-corollary, $H = union_(g in H) g U$ is open. Since #statement-link(<open-subgroup-is-closed>)[every open subgroup of a topological group is closed], $H$ is closed.
 
-  + Since $H$ is open, by @translation-invariance-cor ${ g H }_(g in G)$ is an open cover of the compact space $G$. Since $G$ is compact, there exists a finite subset $g_(1)\,dots.h.c\,g_(n)$ of $G$ such that
+  + Since $H$ is open, by @translation-invariance-corollary ${ g H }_(g in G)$ is an open cover of the compact space $G$. Since $G$ is compact, there exists a finite subset $g_(1)\,dots.h.c\,g_(n)$ of $G$ such that
 
     $
       G = union.big_(k = 1)^(n) g_(k) H\,
@@ -379,6 +398,399 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 
     which is the coset decomposition of $G$ with respect to $H$ because $g_(k) H$ are pairwise disjoint. Hence $[G : H]< oo$.
 ]
+
+== Continuous Topological Group Action <continuous-topological-group-action>
+=== Basic Definitions <basic-definitions>
+#definition[Group Action on Topological Space by Homeomorphisms][
+
+  A #strong[group action] on a topological space $X$ is a group homomorphism $rho : G arrow.r op("Aut")_(mathsf("Top")) (X)$, where $op("Aut")_(mathsf("Top")) (X)$ is the group of all homeomorphisms from $X$ to itself.
+
+]
+
+#definition[Continuous Topological Group Action on Topological Space][
+
+  A #strong[continuous topological group action] on a topological space $X$ is a group homomorphism $rho : G arrow.r op("Aut")_(mathsf("Set")) (X)$, where $G$ is a topological group, such that the following map induced by $rho$
+
+  $
+    𝜚 : G times X & --> X \
+           (g\,x) & mapsto.long rho(g)(x)
+  $
+
+  is continuous. In this case, we have $op("im") rho subset.eq op("Aut")_(mathsf("Top")) (X)$.
+
+]
+
+#proof[
+  For any $g in G$,
+
+  $
+    rho(g): X & --> X \
+            x & mapsto.long 𝜚(g\,x)
+  $
+
+  is continuous and has a continuous inverse $rho(g^(- 1))$. Hence $rho(g)in op("Aut")_(mathsf("Top")) (X)$.
+]
+
+From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topological group action on topological space $X$, it is also a group action on $X$ by homeomorphisms. If $G$ is discrete, then the converse holds.
+
+#proposition[Discrete Group Acts Continuously on Topological Space $<==>$ Acts by Homeomorphisms][
+
+  Let $G$ be a group acting on the underlying set of a topological space $X$ through a group homomorphism $rho : G arrow.r op("Aut")_(mathsf("Set")) (X)$. Then the following are equivalent:
+
+  + $G$ equipped with discrete topology acts continuously on $X$
+
+  + $G$ acts by homeomorphisms on $X$, i.e., $op("im") rho subset.eq op("Aut")_(mathsf("Top")) (X)$
+
+]
+
+#proof[
+  We only need to prove (ii)$arrow.r.double.long$ (i). For any open set $U subset.eq X$, we have
+
+  $
+    𝜚^(- 1) (U) & = {(g\,x)in G times X divides 𝜚(g\,x)in U } \
+                & = {(g\,x)in G times X divides rho(g)(x)in U } \
+                & = {(g\,x)in G times X divides x in rho(g)^(- 1) (U)} \
+                & = union.big_(g in G) ({g} times rho ( g )^(- 1) ( U ))
+  $
+
+  Since $rho(g)$ is a homeomorphism, $rho(g)^(- 1) (U)$ is open for any open set $U$. Since $G$ is discrete, each ${g} times rho(g)^(- 1) (U)$ is open in $G times X$. Hence $𝜚^(- 1) (U)$ as a union of open sets is open in $G times X$, which implies $𝜚$ is continuous.
+]
+
+=== Orbit Space <orbit-space>
+#definition[Orbit Space][
+  Let $G$ be a group acting on a topological space $X$. The #strong[orbit space] of $X$ under the action of $G$ is the quotient space $G backslash X$ obtained by identifying all points in $X$ that are in the same orbit. The natural projection
+  $
+    pi : X & --> G backslash X \
+         x & mapsto.long G dot x
+  $
+  is called the *quotient map*.
+
+  The topology on $G backslash X$ is the quotient topology: a subset $U subset.eq G backslash X$ is open if and only if $pi^(-1) (U)$ is open in $X$.
+]
+
+#proposition[Quotient Map Induced by Continuous Group Action is Open][
+  Let a group $G$ act on a topological space $X$ by homeomorphisms. Then the quotient map
+  $
+    pi : X arrow.r G backslash X
+  $
+  is an open map.
+]<quotient-map-induced-by-continuous-group-action-is-open>
+
+#proof[
+  For any $g in G$ and any subset $U subset.eq X$, we define a set $g dot.op U subset.eq X$ by
+
+  $
+    g dot.op U := { g dot.op x : x in U } .
+  $
+
+  If $U subset.eq X$ is open, then
+  $
+    pi^(- 1) (pi(U))= union.big_(g in G) (g dot.op U).
+  $
+  By @translation-invariance-corollary, $g dot.op U$ is open for each $g in G$. Hence $pi^(-1) (pi(U))$ is open in $X$. By the definition of the quotient topology, this implies that $pi(U)$ is open in $G backslash X$, and therefore $pi$ is an open map.
+]
+
+#lemma[Topological Bases and Neighborhood Bases of Orbit Spaces][
+  Let a group $G$ act on a topological space $X$ by homeomorphisms.
+
+  - If $cal(B)$ is a topological basis for $X$, then
+    $
+      cal(V) = { pi(B) : B in cal(B) }
+    $
+    forms a topological basis for $G backslash X$.
+
+  - If $cal(N)_x$ is a neighborhood basis of $x in X$, then
+    $
+      { pi(N) : N in cal(N)_x }
+    $
+    forms a neighborhood basis of $pi(x)$ in $G backslash X$.
+]
+#proof[
+  - By @quotient-map-induced-by-continuous-group-action-is-open, $pi : X arrow.r G backslash X$ is an open continuous surjection. The assertion then follows from @characterization-of-openness-for-continuous-surjections.
+
+  - Since $pi : X arrow.r G backslash X$ is a  continuous open map, it follows from @neighborhood-bases-under-continuous-open-maps.
+]
+
+#lemma[Orbit Spaces Inherit Second Countability][
+  Let a group $G$ act on a topological space $X$ by homeomorphisms. If $X$ is second countable, then $G backslash X$ is also second countable.
+]
+#proof[
+  By @quotient-map-induced-by-continuous-group-action-is-open, the quotient map $pi : X arrow.r G backslash X$ is
+  surjective, continuous, and open. The assertion follows
+  immediately from
+  @surjective-continuous-open-maps-preserve-second-countability.
+]
+
+#proposition[$op("T")_(1)$ Criterion for Orbit Spaces][
+  Let $G$ be a group acting on a topological space $X$. Then $G backslash X$ is $op("T")_(1)$ if and only if each orbit $G dot.op x$ is closed in $X$.
+]
+#proof[
+  Note that
+  $
+    pi^(- 1) (pi({x})) = G dot.op x .
+  $
+]
+
+In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on $E$ by homeomorphisms, then $G backslash E$ is not necessarily Hausdorff. In fact, we have the following criterion for the Hausdorffness of $G backslash E$.
+
+#proposition[Hausdorff Criterion for Orbit Spaces][
+
+  Suppose $E$ is a topological space and $Gamma$ is a group acting $E$ by homeomorphisms. Define the orbit equivalence relation
+
+  $
+    cal(R)_G := { (e, e') in E times E mid(|) pi(e) = pi(e') } ,
+  $
+  where $pi: E arrow.r Gamma backslash E$ is the quotient map. Then the following are equivalent:
+
+  + $Gamma backslash E$ is Hausdorff.
+
+  + $cal(R)_G$ is closed in $E times E$.
+
+  + If $e\,e' in E$ lie in different orbits, there exist neighborhoods $V$ of $e$ and $V'$ of $e'$ such that $V inter g V' = nothing$ for all $g in Gamma$.
+
+] <hausdorff-criterion-for-orbit-spaces>
+
+#proof[
+  This proposition is a corollary of @criterion-for-Hausdorffness-of-quotient-space. Here we give a direct proof of (i)$<==>$(iii).
+
+  \(i)$arrow.r.double.long$(iii). Let $p : E arrow.r Gamma without E$ denote the quotient map. If $Gamma without E$ is Hausdorff, then given $e\,e' in E$ in different $Gamma$-orbits, there are disjoint neighborhoods $U$ of $p(e)$ and $U'$ of $p (e' )$. Let $V = p^(- 1) (U)$ and $V' = p^(- 1) (U' )$. Note $g p^(- 1) (U')= p^(- 1) (U')$ for all $g in Gamma$. We have.
+
+  $
+    V inter g V' = p^(- 1) (U)inter p^(- 1) (U' ) = p^(- 1) (U inter U') = nothing .
+  $
+
+  So $V$ and $V'$ satisfy the condition in (ii).
+
+  \(iii)$arrow.r.double.long$(i). Suppose the action satisfies (ii). Given distinct $x\,x' in Gamma without E$, choose $e\,e' in E$ such that $p(e)= x$ and $p (e' ) = x'$, and let $V\,V'$ be neighborhoods satisfying the condition described in (ii). Because $p$ is an open map, $p(V)$ and $p (V' )$ are neighborhoods of $x$ and $x'$, respectively. If there exists $x in p(V)inter p (V' )$, then there exist $e in V$ and $e' in V'$ such that $p(e)= p (e' )$, which implies there exists $g in Gamma$ such that $e = g e' in V inter g V'$. But this contradicts the fact that $V$ and $g V'$ are disjoint. Hence $p(V)$ and $p (V' )$ are disjoint, and so $Gamma without E$ is Hausdorff.
+]
+
+
+=== Continuous Action on Topological Group <continuous-action-on-topological-group>
+An important special case of orbit spaces is the left coset space of a topological group. Given a topological group $G$, then $G\/H$ is the orbit space of the right action of $H$ on $G$.
+
+#proposition[
+
+  Let $H$ be a subgroup of a topological group $G$. Then we have
+
+  - $H$ is closed $<==>$ $G\/H$ is $op("T")_(1)$.
+
+  - $H$ is open $<==>$ $G\/H$ is discrete.
+
+  - Suppose $G$ is compact. $H$ is open $<==>$ $G\/H$ is finite.
+
+  - If $H$ is a normal subgroup of $G$, then $G\/H$ is a topological group.
+
+  - If $H = overline({ 1_(G) })$, then $G\/H$ is a Hausdorff topological group.
+
+]
+
+#proposition[
+
+  Let $H$ be a subgroup of a Hausdorff topological group $G$. Then we have
+
+  - $G$ is locally compact $arrow.r.double.long$ $G\/H$ is locally compact.
+
+  - $H$ is closed $<==>$ $G\/H$ is Hausdorff.
+
+  - $H$ is locally compact $arrow.r.double.long$ $H$ is a closed subgroup of $G$.
+
+  - $H$ is compact $arrow.r.double.long$ $G arrow.r G\/H$ is a closed map.
+
+]
+
+
+#proposition[
+
+  Let $G$ be a second countable locally compact Hausdorff group and $X$ be a locally compact space. Given a continuous transitive topological group action $G arrow.cw.half X$, we have the following $G$-set isomorphism
+
+  $
+    G\/"Stab"_(G) (x) & -->^(tilde.op) X \
+     g "Stab"_(G) (x) & mapsto.long g x
+  $
+
+  which in the meantime is a homeomorphism.
+
+]
+
+#proof[
+  We know the map is a bijection, and it is obvious from the definitions that it is continuous, and so we only have to show that it is open. Let $U$ be an open subset of $G$, and let $g in U$; we have to show that $g x$ is an interior point of $U x$.
+
+  Consider the map
+
+  $
+     G times G & --> G\, \
+    (h \, h' ) & mapsto.long g h h'
+  $
+
+  It is continuous and maps $(e\,e)$ into $U$, and so there is a neighbourhood $V$ of $e$, which we can take to be compact, such that $V times V$ is mapped into $U$; thus $g V^(2) subset U$. After replacing $V$ with $V inter V^(- 1)$, we can assume $V^(- 1) = V$. (Here $V^(- 1) = {h^(- 1) divides h in V}\;V^(2) = {h h' divides h \, h' in V}$.)
+
+  As $e in V\,G$ is a union of the interiors of the sets $g V\,g in G$. Fix a countable base for the topology on $G$. The sets from the countable base contained in the interior of some $g V$ form a countable cover of $G$. There exists a countable set of elements $g_(1)\,g_(2)\,dots.h in G$ such that each set in the countable cover is contained in at least one set $g_(i) V$. Now $G = union.big g_(n) V$.
+
+  As $g_(n) V$ is compact, its image $g_(n) V x$ in $X$ is compact, and as $X$ is Hausdorff, this implies that $g_(n) V x$ is closed. The following lemma shows that at least one of the sets $g_(n) V x$ has an interior point. But $y mapsto g_(n) y : X arrow.r X$ is a homeomorphism mapping $V x$ onto $g_(n) V x$, and so $V x$ has interior point, i.e., there is a point $h x in V x$ and an open subset $W$ of $X$ such that $h x in W subset V x$. Now
+
+  $
+    g x = g h^(- 1) dot.op h x in g h^(- 1) W subset g V^(2) x subset U x
+  $
+
+  which shows that $g x$ is an interior point of $U x$. This completes the proof.
+]
+
+#proposition[
+
+  Let $G$ be a locally compact group acting on a topological space $X$ such that for one (hence every) point $x_(0) in X$, the stabilizer $op("Stab")_(G) (x_(0))$ is compact and the map
+
+  $
+    G\/"Stab"_(G) (x_(0)) & --> X \
+     g "Stab"_(G) (x_(0)) & mapsto.long g x_(0)
+  $
+
+  is a homeomorphism. Then the following conditions on a subgroup $Gamma$ of $G$ are equivalent:
+
+  + For any compact subsets $K_(1)$ and $K_(2)$ of $X$, ${ gamma in Gamma divides gamma K_(1) inter K_(2) eq.not nothing }$ is finite.
+
+  + $Gamma$ is a discrete subgroup of $G$.
+
+]
+
+#proposition[
+
+  Let $G$ be a locally compact group acting on a topological space $X$ such that for one (hence every) point $x_(0) in X$, the stabilizer $op("Stab")_(G) (x_(0))$ is compact and the map
+
+  $
+    G\/"Stab"_(G) (x_(0)) & --> X \
+     g "Stab"_(G) (x_(0)) & mapsto.long g x_(0)
+  $
+
+  is a homeomorphism. Suppose $Gamma$ is a discrete subgroup of $G$. Then we have
+
+  + For every $x in X$, $op("Stab")_(Gamma) (x)$ is finite.
+
+  + For any $x in X$, there is a neighbourhood $U$ of $x$ with the following property: if $gamma in Gamma$ and $U inter gamma U eq.not nothing$, then $gamma x = x$.
+
+  + For any points $x$ and $y in X$ that are not in the same $Gamma$-orbit, there exist neighbourhoods $U$ of $x$ and $V$ of $y$ such that $gamma U inter V = nothing$ for all $gamma in Gamma$.
+
+]
+
+#proof[
+  \(a) We saw in the proof of Proposition 2.4 that $p^(- 1)$ (compact) is compact, where $p(g)= g x$. Therefore $p^(- 1) (x)$ is compact, and the set we are interested in is $p^(- 1) (x)inter Gamma$. (b) Let $V$ be a compact neighbourhood of $x$. Because 2.4(a) holds, there is a finite set ${gamma_(1) \, dots.h \, gamma_(n) }$ of elements of $Gamma$ such that $V inter gamma_(i) V eq.not nothing$. Let $gamma_(1)\,dots.h\,gamma_(s)$ be the $gamma_(i)$ fixing $x$. For each $i > s$, choose disjoint neighbourhoods $V_(i)$ of $x$ and $W_(i)$ of $gamma_(i) x$, and put
+
+  $
+    U = V inter (inter.big_(i > s) V_(i) inter gamma_(i)^(- 1) W_(i) )
+  $
+
+  For $i > s\,gamma_(i) U subset W_(i)$ which is disjoint from $V_(i)$, which contains $U$.
+]
+
+#definition[Locally Finite Subset Family on Topological Space][
+
+  Suppose $X$ is a topological space and $(A_(i))_(i in I)$ is a family of subsets of $X$. We say $(A_(i))_(i in I)$ is #strong[locally finite on $X$] if each point of $X$ has a neighborhood $U$ such that ${ i in I divides U inter A_(i) eq.not nothing }$ is a finite set.
+
+] <locally-finite-subset-family>
+
+=== Proper Topological Group Action <proper-topological-group-action>
+#definition[Proper Topological Group Action][
+
+  A continuous topological group action $G$ on a topological space $X$ is said to be a #strong[proper] if the map
+
+  $
+    G times X & --> X times X \
+       (g\,x) & mapsto.long(g x\,x)
+  $
+
+  is a #statement-link(<proper-map>)[proper map].
+
+]
+
+#proposition[Equivalent Definition of Proper Action on Hausdorff Space][
+
+  Suppose topological group $G$ acts on a Hausdorff topological space $X$ continuously. Then the following conditions are equivalent:
+
+  + The action is proper.
+
+  + For every compact subset $K subset.eq X$, the set $G_(K) = {g in G divides g K inter K eq.not nothing}$ is compact.
+
+] <equivalent-definition-of-proper-action-on-Hausdorff-space>
+
+#proof[
+  \(i)$arrow.r.double.long$(ii). Define the map
+
+  $
+    Theta : G times X & --> X times X \
+               (g\,x) & mapsto.long(g x\,x)
+  $
+
+  Suppose first that $Theta$ is proper. Then for any compact set $K subset.eq X$, we have
+
+  $
+    G_(K) & = { g in G : upright(" there exists ") x in K upright(" such that ") g dot.op x in K } \
+          & = { g in G : upright(" there exists ") x in X upright(" such that ") Theta(g\,x)in K times K } \
+          & = pi_(G) (Theta^(- 1) ( K times K ))
+  $
+
+  where $pi_(G) : G times X arrow.r G$ is the projection. Thus $G_(K)$ is compact.
+
+  \(ii)$arrow.r.double.long$(i). Suppose $G_(K)$ is compact for every compact set $K subset.eq X$. Given a compact subset $L subset.eq X times X$, let $K = op("pr")_(1) (L)union op("pr")_(2) (L)subset.eq X$, where $op("pr")_(1),op("pr")_(2) : X times X arrow.r X$ are the projections onto the first and second factors, respectively. Then
+
+  $
+    Theta^(- 1) (L)subset.eq Theta^(- 1) (K times K)= {(g,x): g x in K "and" x in K } subset.eq G_(K) times K
+  $
+
+  Since $X times X$ is Hausdorff, $L$ is closed in $X times X$, and so $Theta^(- 1) (L)$ is closed in $G times X$ by continuity. Thus $Theta^(- 1) (L)$ is a closed subset of the compact set $G_(K) times K$ and is therefore compact.
+]
+
+#proposition[
+
+  Suppose topological group $G$ acts on a Hausdorff topological space $X$ continuously. If $G$ is compact, then the action is proper.
+
+]
+
+#proof[
+  Suppose $G$ is a compact group acting continuously on a Hausdorff space $X$. Define the map
+
+  $
+    Theta : G times X & --> X times X \
+               (g\,x) & mapsto.long(g x\,x)
+  $
+
+  Given a compact set $L subset.eq X times X$, let $K = op("pr")_(2) (L)$, where $op("pr")_(2) : X times X arrow.r X$ is the projection on the second factor. Since the continuous image of compact set is compact, $K$ is also compact. Because $X times X$ is Hausdorff, $L$ is closed in $X times X$. Thus $Theta^(- 1) (L)$ is a closed subset of $G times K$. By @sufficient-condition-for-compactness, $G times K$ as a product of compact spaces is compact. Hence $Theta^(- 1) (L)$ as a closed subset of a compact space is compact. Therefore $Theta$ is a proper map.
+]
+
+#proposition[
+
+  If a topological group $G$ acts continuously and properly on a locally compact Hausdorff space $E$, then the orbit space $G without E$ is Hausdorff.
+
+]
+
+#proof[
+  Let $cal(O) subset.eq X times X$ be the orbit relation defined in Problem 3-22. By the result of that problem, the orbit space is Hausdorff if and only if $cal(O)$ is closed in $X times X$. But $cal(O)$ is just the image of the map $Theta : G times X arrow.r X times X$ defined by (12.5). Since $X$ is a locally compact Hausdorff space, the same is true of $X times X$, so it follows from Theorem 4.95 that $Theta$ is a closed map. Thus the orbit relation is closed and $G backslash X$ is Hausdorff.
+]
+
+#example[Nonproper Actions can Yield Hausdorff Orbit Spaces][
+
+  If $X$ is any locally compact Hausdorff space and $G$ is any noncompact group acting trivially on $X$ (meaning that $g dot.op e = e$ for all $g$ and all $x in X$), then $G backslash X = X$ is Hausdorff but it is easy to see that the action is not proper.
+
+]
+
+#proposition[Proper Group Action Has Compact Stabilizer Groups][
+
+  A proper topological group action $G arrow.cw.half X$ has compact stabilizer groups $op("Stab")_(G) (x)$ at all points $x in X$.
+
+]
+
+#definition[Open Fundamental Domain][
+
+  Suppose $X$ is a second-countable, connected, locally connected, locally compact, Hausdorff topological space. Let $G$ be a discrete group acting properly on $X$. A #strong[fundamental domain] for the action is a subset $D subset.eq X$ such that
+
+  + $(overline(D))^(compose) = D$.
+
+  + The collection ${ g overline(D) divides g in G }$ covers $X$, i.e., $X = union.big_(g in G) g overline(D)$.
+
+  + $g D inter D = nothing$ for all $g in G - { 1_(G) }$.
+
+  + The collection ${ g overline(D) divides g in G }$ is #statement-link(<locally-finite-subset-family>)[locally finite] on $X$, i.e., each point of $X$ has a neighborhood $U$ such that ${ g in G divides U inter g overline(D) eq.not nothing }$ is a finite set.
+
+]
+
 
 == Construction <construction>
 === Quotient Object <quotient-object>
@@ -787,358 +1199,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   which is open in $G_(v)$. Hence $iota_(v)$ is continuous.
 ]
 
-== Continuous Topological Group Action <continuous-topological-group-action>
-=== Basic Definitions <basic-definitions>
-#definition[Group Action on Topological Space by Homeomorphisms][
-
-  A #strong[group action] on a topological space $X$ is a group homomorphism $rho : G arrow.r op("Aut")_(mathsf("Top")) (X)$, where $op("Aut")_(mathsf("Top")) (X)$ is the group of all homeomorphisms from $X$ to itself.
-
-]
-
-#definition[Continuous Topological Group Action on Topological Space][
-
-  A #strong[continuous topological group action] on a topological space $X$ is a group homomorphism $rho : G arrow.r op("Aut")_(mathsf("Set")) (X)$, where $G$ is a topological group, such that the following map induced by $rho$
-
-  $
-    𝜚 : G times X & --> X \
-           (g\,x) & mapsto.long rho(g)(x)
-  $
-
-  is continuous. In this case, we have $op("im") rho subset.eq op("Aut")_(mathsf("Top")) (X)$.
-
-]
-
-#proof[
-  For any $g in G$,
-
-  $
-    rho(g): X & --> X \
-            x & mapsto.long 𝜚(g\,x)
-  $
-
-  is continuous and has a continuous inverse $rho(g^(- 1))$. Hence $rho(g)in op("Aut")_(mathsf("Top")) (X)$.
-]
-
-From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topological group action on topological space $X$, it is also a group action on $X$ by homeomorphisms. If $G$ is discrete, then the converse holds.
-
-#proposition[Discrete Group Acts Continuously on Topological Space $<==>$ Acts by Homeomorphisms][
-
-  Let $G$ be a group acting on the underlying set of a topological space $X$ through a group homomorphism $rho : G arrow.r op("Aut")_(mathsf("Set")) (X)$. Then the following are equivalent:
-
-  + $G$ equipped with discrete topology acts continuously on $X$
-
-  + $G$ acts by homeomorphisms on $X$, i.e., $op("im") rho subset.eq op("Aut")_(mathsf("Top")) (X)$
-
-]
-
-#proof[
-  We only need to prove (ii)$arrow.r.double.long$ (i). For any open set $U subset.eq X$, we have
-
-  $
-    𝜚^(- 1) (U) & = {(g\,x)in G times X divides 𝜚(g\,x)in U } \
-                & = {(g\,x)in G times X divides rho(g)(x)in U } \
-                & = {(g\,x)in G times X divides x in rho(g)^(- 1) (U)} \
-                & = union.big_(g in G) ({g} times rho ( g )^(- 1) ( U ))
-  $
-
-  Since $rho(g)$ is a homeomorphism, $rho(g)^(- 1) (U)$ is open for any open set $U$. Since $G$ is discrete, each ${g} times rho(g)^(- 1) (U)$ is open in $G times X$. Hence $𝜚^(- 1) (U)$ as a union of open sets is open in $G times X$, which implies $𝜚$ is continuous.
-]
-
-=== Orbit Space <orbit-space>
-#definition[Orbit Space][
-
-  Let $G$ be a group acting on a topological space $X$. The #strong[orbit space] of $X$ under the action of $G$ is the quotient space $G without X$ obtained by identifying all points in $X$ that are in the same orbit. $G without X$ is equipped with the quotient topology: a subset $U subset.eq G without X$ is open if and only if $pi^(- 1) (U)$ is open in $X$, where $pi : X arrow.r G without X$ is the quotient map.
-
-]
-
-#proposition[Quotient Map Induced by Continuous Group Action is Open][
-
-  For any continuous action of a topological group $G$ on a topological space $E$, the quotient map $p : E arrow.r G without E$ is an open map.
-
-]
-
-#proof[
-  For any $g in G$ and any subset $U subset.eq M$, we define a set $g dot.op U subset.eq M$ by
-
-  $
-    g dot.op U = { g dot.op x : x in U } .
-  $
-
-  If $U subset.eq M$ is open, then $pi^(- 1) (pi(U))$ is equal to the union of all sets of the form $g dot.op U$ as $g$ ranges over $G$. Since $p mapsto g dot.op p$ is a homeomorphism, each such set is open, and therefore $pi^(- 1) (pi(U))$ is open in $M$. Becaues $pi$ is a quotient map, this implies that $pi(U)$ is open in $G without M$, and therefore $pi$ is an open map.
-]
-
-#lemma[Orbit Spaces Inherit Second Countability][
-
-  Given a topological space $X$ and a continuous topological group action $G arrow.cw.half X$. If $X$ is second countable, then $G without X$ is also second countable.
-
-]
-
-#proof[
-  Let $cal(U)$ be a countable topological basis for $X$. We are going to prove that $cal(V) = { pi(U): U in cal(U) }$ forms a topological basis for $G without X$. Indeed, given any open subset $V subset.eq G without X$, we can express $pi^(- 1) (V)$ as a union of elements from $cal(U)$
-
-  $
-    pi^(- 1) (V)= union.big_(i in I) U_(i) quad(U_(i) in cal(U)).
-  $
-
-  Since $pi$ is surjective, we see
-
-  $
-    V = pi (pi^(- 1) ( V )) = pi (union.big_(i in I) U_(i) ) = union.big_(i in I) pi (U_(i) )
-  $
-
-  is a union of elements from $cal(V)$.
-]
-
-In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on $E$ by homeomorphisms, then $G without E$ is not necessarily Hausdorff. In fact, we have the following criterion for the Hausdorffness of $G without E$.
-
-#proposition[Hausdorff Criterion for Orbit Spaces][
-
-  Suppose $E$ is a topological space and $Gamma$ is a group acting $E$ by homeomorphisms. Then the following are equivalent:
-
-  + $Gamma without E$ is Hausdorff.
-
-  + If $e\,e' in E$ lie in different orbits, there exist neighborhoods $V$ of $e$ and $V'$ of $e'$ such that $V inter g V' = nothing$ for all $g in Gamma$.
-
-] <hausdorff-criterion-for-orbit-spaces>
-
-#proof[
-  This proposition is a corollary of @criterion-for-Hausdorffness-of-quotient-space. Here we give a direct proof.
-
-  \(i)$arrow.r.double.long$(ii). Let $p : E arrow.r Gamma without E$ denote the quotient map. If $Gamma without E$ is Hausdorff, then given $e\,e' in E$ in different $Gamma$-orbits, there are disjoint neighborhoods $U$ of $p(e)$ and $U'$ of $p (e' )$. Let $V = p^(- 1) (U)$ and $V' = p^(- 1) (U' )$. Note $g p^(- 1) (U')= p^(- 1) (U')$ for all $g in Gamma$. We have.
-
-  $
-    V inter g V' = p^(- 1) (U)inter p^(- 1) (U' ) = p^(- 1) (U inter U') = nothing .
-  $
-
-  So $V$ and $V'$ satisfy the condition in (ii).
-
-  \(ii)$arrow.r.double.long$(i). Suppose the action satisfies (ii). Given distinct $x\,x' in Gamma without E$, choose $e\,e' in E$ such that $p(e)= x$ and $p (e' ) = x'$, and let $V\,V'$ be neighborhoods satisfying the condition described in (ii). Because $p$ is an open map, $p(V)$ and $p (V' )$ are neighborhoods of $x$ and $x'$, respectively. If there exists $x in p(V)inter p (V' )$, then there exist $e in V$ and $e' in V'$ such that $p(e)= p (e' )$, which implies there exists $g in Gamma$ such that $e = g e' in V inter g V'$. But this contradicts the fact that $V$ and $g V'$ are disjoint. Hence $p(V)$ and $p (V' )$ are disjoint, and so $Gamma without E$ is Hausdorff.
-]
-
-#proposition[
-
-  Let $G$ be a second countable locally compact Hausdorff group and $X$ be a locally compact space. Given a continuous transitive topological group action $G arrow.cw.half X$, we have the following $G$-set isomorphism
-
-  $
-    G\/"Stab"_(G) (x) & -->^(tilde.op) X \
-     g "Stab"_(G) (x) & mapsto.long g x
-  $
-
-  which in the meantime is a homeomorphism.
-
-]
-
-#proof[
-  We know the map is a bijection, and it is obvious from the definitions that it is continuous, and so we only have to show that it is open. Let $U$ be an open subset of $G$, and let $g in U$; we have to show that $g x$ is an interior point of $U x$.
-
-  Consider the map
-
-  $
-     G times G & --> G\, \
-    (h \, h' ) & mapsto.long g h h'
-  $
-
-  It is continuous and maps $(e\,e)$ into $U$, and so there is a neighbourhood $V$ of $e$, which we can take to be compact, such that $V times V$ is mapped into $U$; thus $g V^(2) subset U$. After replacing $V$ with $V inter V^(- 1)$, we can assume $V^(- 1) = V$. (Here $V^(- 1) = {h^(- 1) divides h in V}\;V^(2) = {h h' divides h \, h' in V}$.)
-
-  As $e in V\,G$ is a union of the interiors of the sets $g V\,g in G$. Fix a countable base for the topology on $G$. The sets from the countable base contained in the interior of some $g V$ form a countable cover of $G$. There exists a countable set of elements $g_(1)\,g_(2)\,dots.h in G$ such that each set in the countable cover is contained in at least one set $g_(i) V$. Now $G = union.big g_(n) V$.
-
-  As $g_(n) V$ is compact, its image $g_(n) V x$ in $X$ is compact, and as $X$ is Hausdorff, this implies that $g_(n) V x$ is closed. The following lemma shows that at least one of the sets $g_(n) V x$ has an interior point. But $y mapsto g_(n) y : X arrow.r X$ is a homeomorphism mapping $V x$ onto $g_(n) V x$, and so $V x$ has interior point, i.e., there is a point $h x in V x$ and an open subset $W$ of $X$ such that $h x in W subset V x$. Now
-
-  $
-    g x = g h^(- 1) dot.op h x in g h^(- 1) W subset g V^(2) x subset U x
-  $
-
-  which shows that $g x$ is an interior point of $U x$. This completes the proof.
-]
-
-#proposition[
-
-  Let $G$ be a locally compact group acting on a topological space $X$ such that for one (hence every) point $x_(0) in X$, the stabilizer $op("Stab")_(G) (x_(0))$ is compact and the map
-
-  $
-    G\/"Stab"_(G) (x_(0)) & --> X \
-     g "Stab"_(G) (x_(0)) & mapsto.long g x_(0)
-  $
-
-  is a homeomorphism. Then the following conditions on a subgroup $Gamma$ of $G$ are equivalent:
-
-  + For any compact subsets $K_(1)$ and $K_(2)$ of $X$, ${ gamma in Gamma divides gamma K_(1) inter K_(2) eq.not nothing }$ is finite.
-
-  + $Gamma$ is a discrete subgroup of $G$.
-
-]
-
-#proposition[
-
-  Let $G$ be a locally compact group acting on a topological space $X$ such that for one (hence every) point $x_(0) in X$, the stabilizer $op("Stab")_(G) (x_(0))$ is compact and the map
-
-  $
-    G\/"Stab"_(G) (x_(0)) & --> X \
-     g "Stab"_(G) (x_(0)) & mapsto.long g x_(0)
-  $
-
-  is a homeomorphism. Suppose $Gamma$ is a discrete subgroup of $G$. Then we have
-
-  + For every $x in X$, $op("Stab")_(Gamma) (x)$ is finite.
-
-  + For any $x in X$, there is a neighbourhood $U$ of $x$ with the following property: if $gamma in Gamma$ and $U inter gamma U eq.not nothing$, then $gamma x = x$.
-
-  + For any points $x$ and $y in X$ that are not in the same $Gamma$-orbit, there exist neighbourhoods $U$ of $x$ and $V$ of $y$ such that $gamma U inter V = nothing$ for all $gamma in Gamma$.
-
-]
-
-#proof[
-  \(a) We saw in the proof of Proposition 2.4 that $p^(- 1)$ (compact) is compact, where $p(g)= g x$. Therefore $p^(- 1) (x)$ is compact, and the set we are interested in is $p^(- 1) (x)inter Gamma$. (b) Let $V$ be a compact neighbourhood of $x$. Because 2.4(a) holds, there is a finite set ${gamma_(1) \, dots.h \, gamma_(n) }$ of elements of $Gamma$ such that $V inter gamma_(i) V eq.not nothing$. Let $gamma_(1)\,dots.h\,gamma_(s)$ be the $gamma_(i)$ fixing $x$. For each $i > s$, choose disjoint neighbourhoods $V_(i)$ of $x$ and $W_(i)$ of $gamma_(i) x$, and put
-
-  $
-    U = V inter (inter.big_(i > s) V_(i) inter gamma_(i)^(- 1) W_(i) )
-  $
-
-  For $i > s\,gamma_(i) U subset W_(i)$ which is disjoint from $V_(i)$, which contains $U$.
-]
-
-#definition[Locally Finite Subset Family on Topological Space][
-
-  Suppose $X$ is a topological space and $(A_(i))_(i in I)$ is a family of subsets of $X$. We say $(A_(i))_(i in I)$ is #strong[locally finite on $X$] if each point of $X$ has a neighborhood $U$ such that ${ i in I divides U inter A_(i) eq.not nothing }$ is a finite set.
-
-] <locally-finite-subset-family>
-
-=== Proper Topological Group Action <proper-topological-group-action>
-#definition[Proper Topological Group Action][
-
-  A continuous topological group action $G$ on a topological space $X$ is said to be a #strong[proper] if the map
-
-  $
-    G times X & --> X times X \
-       (g\,x) & mapsto.long(g x\,x)
-  $
-
-  is a #statement-link(<proper-map>)[proper map].
-
-]
-
-#proposition[Equivalent Definition of Proper Action on Hausdorff Space][
-
-  Suppose topological group $G$ acts on a Hausdorff topological space $X$ continuously. Then the following conditions are equivalent:
-
-  + The action is proper.
-
-  + For every compact subset $K subset.eq X$, the set $G_(K) = {g in G divides g K inter K eq.not nothing}$ is compact.
-
-] <equivalent-definition-of-proper-action-on-Hausdorff-space>
-
-#proof[
-  \(i)$arrow.r.double.long$(ii). Define the map
-
-  $
-    Theta : G times X & --> X times X \
-               (g\,x) & mapsto.long(g x\,x)
-  $
-
-  Suppose first that $Theta$ is proper. Then for any compact set $K subset.eq X$, we have
-
-  $
-    G_(K) & = { g in G : upright(" there exists ") x in K upright(" such that ") g dot.op x in K } \
-          & = { g in G : upright(" there exists ") x in X upright(" such that ") Theta(g\,x)in K times K } \
-          & = pi_(G) (Theta^(- 1) ( K times K ))
-  $
-
-  where $pi_(G) : G times X arrow.r G$ is the projection. Thus $G_(K)$ is compact.
-
-  \(ii)$arrow.r.double.long$(i). Suppose $G_(K)$ is compact for every compact set $K subset.eq X$. Given a compact subset $L subset.eq X times X$, let $K = op("pr")_(1) (L)union op("pr")_(2) (L)subset.eq X$, where $op("pr")_(1)\,op("pr")_(2) : X times X arrow.r X$ are the projections onto the first and second factors, respectively. Then
-
-  $
-    Theta^(- 1) (L)subset.eq Theta^(- 1) (K times K)= {(g\,x): g x in K upright(" and ") x in K } subset.eq G_(K) times K
-  $
-
-  Since $X times X$ is Hausdorff, $L$ is closed in $X times X$, and so $Theta^(- 1) (L)$ is closed in $G times X$ by continuity. Thus $Theta^(- 1) (L)$ is a closed subset of the compact set $G_(K) times K$ and is therefore compact.
-]
-
-#proposition[
-
-  Suppose topological group $G$ acts on a Hausdorff topological space $X$ continuously. If $G$ is compact, then the action is proper.
-
-]
-
-#proof[
-  Suppose $G$ is a compact group acting continuously on a Hausdorff space $X$. Define the map
-
-  $
-    Theta : G times X & --> X times X \
-               (g\,x) & mapsto.long(g x\,x)
-  $
-
-  Given a compact set $L subset.eq X times X$, let $K = op("pr")_(2) (L)$, where $op("pr")_(2) : X times X arrow.r X$ is the projection on the second factor. Since the continuous image of compact set is compact, $K$ is also compact. Because $X times X$ is Hausdorff, $L$ is closed in $X times X$. Thus $Theta^(- 1) (L)$ is a closed subset of $G times K$. By @sufficient-condition-for-compactness, $G times K$ as a product of compact spaces is compact. Hence $Theta^(- 1) (L)$ as a closed subset of a compact space is compact. Therefore $Theta$ is a proper map.
-]
-
-#proposition[
-
-  If a topological group $G$ acts continuously and properly on a locally compact Hausdorff space $E$, then the orbit space $G without E$ is Hausdorff.
-
-]
-
-#proof[
-  Let $cal(O) subset.eq X times X$ be the orbit relation defined in Problem 3-22. By the result of that problem, the orbit space is Hausdorff if and only if $cal(O)$ is closed in $X times X$. But $cal(O)$ is just the image of the map $Theta : G times X arrow.r X times X$ defined by (12.5). Since $X$ is a locally compact Hausdorff space, the same is true of $X times X$, so it follows from Theorem 4.95 that $Theta$ is a closed map. Thus the orbit relation is closed and $G without X$ is Hausdorff.
-]
-
-#example[Nonproper Actions can Yield Hausdorff Orbit Spaces][
-
-  If $X$ is any locally compact Hausdorff space and $G$ is any noncompact group acting trivially on $X$ (meaning that $g dot.op e = e$ for all $g$ and all $x in X$), then $G without X = X$ is Hausdorff but it is easy to see that the action is not proper.
-
-]
-
-#proposition[Proper Group Action Has Compact Stabilizer Groups][
-
-  A proper topological group action $G arrow.cw.half X$ has compact stabilizer groups $op("Stab")_(G) (x)$ at all points $x in X$.
-
-]
-
-#definition[Open Fundamental Domain][
-
-  Suppose $X$ is a second-countable, connected, locally connected, locally compact, Hausdorff topological space. Let $G$ be a discrete group acting properly on $X$. A #strong[fundamental domain] for the action is a subset $D subset.eq X$ such that
-
-  + $(overline(D))^(compose) = D$.
-
-  + The collection ${ g overline(D) divides g in G }$ covers $X$, i.e., $X = union.big_(g in G) g overline(D)$.
-
-  + $g D inter D = nothing$ for all $g in G - { 1_(G) }$.
-
-  + The collection ${ g overline(D) divides g in G }$ is #statement-link(<locally-finite-subset-family>)[locally finite] on $X$, i.e., each point of $X$ has a neighborhood $U$ such that ${ g in G divides U inter g overline(D) eq.not nothing }$ is a finite set.
-
-]
-
-=== Continuous Action on Topological Group <continuous-action-on-topological-group>
-An important special case of orbit spaces is the left coset space of a topological group. Given a topological group $G$, then $G\/H$ is the orbit space of the right action of $H$ on $G$.
-
-#proposition[
-
-  Let $H$ be a subgroup of a topological group $G$. Then we have
-
-  - $H$ is closed $<==>$ $G\/H$ is $op("T")_(1)$.
-
-  - $H$ is open $<==>$ $G\/H$ is discrete.
-
-  - Suppose $G$ is compact. $H$ is open $<==>$ $G\/H$ is finite.
-
-  - If $H$ is a normal subgroup of $G$, then $G\/H$ is a topological group.
-
-  - If $H = overline({ 1_(G) })$, then $G\/H$ is a Hausdorff topological group.
-
-]
-
-#proposition[
-
-  Let $H$ be a subgroup of a Hausdorff topological group $G$. Then we have
-
-  - $G$ is locally compact $arrow.r.double.long$ $G\/H$ is locally compact.
-
-  - $H$ is closed $<==>$ $G\/H$ is Hausdorff.
-
-  - $H$ is locally compact $arrow.r.double.long$ $H$ is a closed subgroup of $G$.
-
-  - $H$ is compact $arrow.r.double.long$ $G arrow.r G\/H$ is a closed map.
-
-]
 
 == Harr Measure <harr-measure>
 Recall that the Borel $sigma$-algebra on a topological space $X$ is the smallest $sigma$-algebra containing all open sets of $X$

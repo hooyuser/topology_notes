@@ -486,25 +486,18 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
   \(iii)$arrow.r.double.long$(i). Suppose $A = overline(A)$. Since $overline(A)$ is closed in $X$, it follows that $A$ is closed in $X$.
 ]
 
-#proposition[
+#proposition[Equivalent Characterizations of Open Sets][
+  Let $X$ be a topological space and $U subset.eq X$. The following propositions are equivalent:
 
-  The following propositions are equivalent:
+  + $U$ is an open set.
 
-  + $F$ is an open set.
+  + $partial U inter U = nothing$.
 
-  + $partial F inter F = nothing$.
+  + $U^(compose) = U$.
 
-  + $F^(compose) = F$.
+  + $forall x in U\,U in cal(N)(x)$.
 
-  + $forall x in F\,F in cal(N)(x)$.
-
-]
-
-#proof[
-  ~ \
-
-  + Omitted.
-]
+]<equivalent-characterizations-of-open-sets>
 
 #proposition[
 
@@ -708,6 +701,8 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 
   + $f$ is an open map.
 
+  + For any $x in X$ and for any neighborhood $N$ of $x$, $f(N)$ is a neighborhood of $f(x)$.
+
   + For any $x in X$ and for any open neighborhood $N in cal(N)(x)$, $f(N)$ is a neighborhood of $f(x)$.
 
   + For any $B in cal(B)$, $f(B)$ is open in $Y$.
@@ -715,13 +710,87 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ] <equivalent-definition-of-open-map>
 
 #proof[
-  \(i) $arrow.r.double$ (ii): Given any $x in X$ and any open neighborhood $N in cal(N)(x)$, $f(N)$ is open in $Y$. Since $f(x)in f(N)$, $f(N)$ is a neighborhood of $f(x)$. \ (ii) $arrow.r.double$ (i): Given any open set $U subset.eq X$, for any $x in U$, $U in cal(N)(x)$. By assumption, $f(U)$ is a neighborhood of $f(x)$. Therefore, for any $y in f(U)$, there exists a open neighborhood $V$ of $y$ such that $V subset.eq f(U)$, which implies $f(U)$ is open in $Y$.
+  - (i) $==>$ (ii). Given any $x in X$ and any neighborhood $N$ of $x$, there exists an open subset $U$ of $X$ such that
+    $
+      x in U subset.eq N.
+    $
+    Since $f$ is open, $f(U)$ is open in $Y$ and
+    $
+      f(x) in f(U) subset.eq f(N).
+    $
+    Thus $f(N)$ is a neighborhood of $f(x)$.
+
+  - (ii) $==>$ (iii). Immediate.
+
+  - (iii) $==>$ (iv). Given any $B in cal(B)$, $B$ is an open neighborhood of each $x in B$. By assumption, $f(B)$ is a neighborhood of each $y in f(B)$. Hence $f(B)$ is open in $Y$ by @equivalent-characterizations-of-open-sets.
+
+  - (iv) $==>$ (i). Given any open subset $U$ of $X$, there exists a subfamily $cal(B)' subset.eq cal(B)$ such that
+    $
+      U = union.big_(B in cal(B)') B.
+    $
+    Hence
+    $
+      f(U) = f(union.big_(B in cal(B)') B)=union.big_(B in cal(B)') f(B),
+    $
+    which is open in $Y$. This shows that $f$ is an open map.
 ]
 
 #proposition[
 
   Let $f : X arrow.r Y$ be an open map. If $U$ is an open subset of $X$, then $f\|_(U): U arrow.r f(U)$ is an open map.
 
+]
+
+#proposition[Characterization of Openness for Continuous Surjections][
+  Let $f : X arrow.r Y$ be a continuous surjection between
+  topological spaces. The following propositions are equivalent:
+
+  + $f$ is an open map.
+
+  + For every topological basis $cal(B)$ for $X$,
+    $
+      f(cal(B)) := { f(B) : B in cal(B) }
+    $
+    is a topological basis for $Y$.
+
+  + There exists a topological basis $cal(B)$ for $X$ such that $f(cal(B))$ is a topological basis for $Y$.
+]<characterization-of-openness-for-continuous-surjections>
+#proof[
+  - (i) $==>$ (ii). Let $cal(B)$ be a topological basis for $X$. Since $f$ is open, each $f(B)$ with $B in cal(B)$ is open in $Y$. Given any open subset $V subset.eq Y$, by continuity, there exists a subfamily $cal(B)' subset.eq cal(B)$ such that
+    $
+      f^(-1)(V) = union.big_(B in cal(B)') B.
+    $
+    By surjectivity,
+    $
+      V = f(f^(-1)(V)) = f(union.big_(B in cal(B)') B)=union.big_(B in cal(B)') f(B).
+    $
+    Thus $f(cal(B))$ is a topological basis for $Y$.
+
+  - (ii) $==>$ (iii). Immediate. \
+
+  - (iii) $==>$ (i). Since $f(B)$ is open in $Y$ for every $B in cal(B)$, the assertion follows from @equivalent-definition-of-open-map.
+]
+
+#proposition[Neighborhood Bases under Continuous Open Maps][
+  Let $f : X arrow.r Y$ be a continuous open map between
+  topological spaces. If $cal(N)_x$ is a neighborhood
+  basis of $x in X$, then
+
+  $
+    { f(N) : N in cal(N)_x }
+  $
+
+  is a neighborhood basis of $f(x)$ in $Y$.
+]<neighborhood-bases-under-continuous-open-maps>
+#proof[
+  Since $f$ is open, by @equivalent-definition-of-open-map, $f(N)$ is a neighborhood of $f(x)$ for every $N in cal(N)_x$. Let $V$ be a neighborhood of $f(x)$ in $Y$.
+  By continuity, $f^(-1)(V)$ is a neighborhood of $x$.
+  Hence there exists $N in cal(N)_x$ such that
+
+  $
+    N subset.eq f^(-1)(V),
+  $
+  which implies $f(N) subset.eq V$. This shows that for any neighborhood $V$ of $f(x)$, there exists a neighborhood of $f(x)$, namely $f(N)$, contained in $V$, which completes the proof.
 ]
 
 #definition[Closed Map][
@@ -1627,8 +1696,8 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Suppose $(pi_(i) : X_(i) arrow.r Y_(i))$ is a family of open quotient maps between topological spaces. The universal property of product spaces gives a continuous map
 
   $
-    pi : product_(i in I) X_(i) & --> product_(i in I) Y_(i)\, \
-               (x_(i))_(i in I) & mapsto.long(pi_(i) (x_(i)))_(i in I)
+    pi : product_(i in I) X_(i) & --> product_(i in I) Y_(i) \
+            (x_(i))zwj_(i in I) & mapsto.long (pi_(i) (x_(i)))zwj_(i in I)
   $
 
   Then $pi$ is an #statement-link(<open-map>)[open] quotient map.
@@ -1649,6 +1718,16 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   $
 
   According to @openness-of-product-map, since each $pi_(i)$ is a surjective open map, $pi$ is an open map. Therefore, $U$ is open in $product_(i in I) Y_(i)$, which implies $pi$ is an quotient map.
+]
+
+#proposition[$op("T")_1$ Criterion for Quotient Spaces][
+  Let $pi : X arrow.r Y$ be a quotient map. Then $Y$ is
+  $op("T")_1$ if and only if each fiber
+  $pi^(-1)({y})$ is closed in $X$.
+
+] <t1-criterion-for-quotient-spaces>
+#proof[
+  By the definition of the quotient topology, for each $y in Y$, the singleton ${y}$ is closed in $Y$ if and only if $pi^(-1)({y})$ is closed in $X$. Since $Y$ is $op("T")_1$ if and only if for each $y in Y$, ${y}$ is closed in $Y$, the assertion follows.
 ]
 
 === Product Topology
@@ -1943,7 +2022,7 @@ For finite product, the product topology and the box topology coincide. However,
 
     $
          pi_(j\,i) : X & --> X_(j) times X_(i)\, \
-      (x_(k))_(k in I) & mapsto.long(x_(j)\,x_(i)).
+      (x_(k))_(k in I) & mapsto.long (x_(j)\,x_(i)).
     $
 
     Then we have
@@ -2235,24 +2314,37 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 
 #proposition[Sujective Open Maps Preserve Second-Countability][
 
-  If $f : X arrow.r Y$ is a surjective open map and $X$ is second-countable, then $Y$ is second-countable.
+  If $f : X -> Y$ is a surjective continuous open map and $X$ is second-countable, then $Y$ is second-countable.
 
-]
+]<surjective-continuous-open-maps-preserve-second-countability>
 
 #proof[
-  Let $cal(B)$ be a countable base of $X$. We show that ${ f(B)divides B in cal(B) }$ is a countable base of $Y$. Since $f$ is surjective, for any $y in Y$, there exists $x in X$ such that $f(x)= y$. Since $cal(B)$ is a base of $X$, for any neighborhood $N$ of $x$ in $X$, there exists $B_(N) in cal(B)$ such that $x in B_(N) subset.eq N$. Since $f$ is an open map, $f(B_(N))$ is an open neighborhood of $y$ in $Y$. Moreover, since $f(B_(N))subset.eq f(N)$, we have
+  Let $cal(B)$ be a countable basis for $X$. Since $f$
+  is open, each element of
 
   $
-    y = f(x)in f(B_(N))subset.eq f(N).
+    cal(C) := { f(B) mid(|) B in cal(B) }
   $
 
-  Hence ${ f(B)divides B in cal(B) }$ is a base of $Y$. Since $cal(B)$ is countable, ${ f(B)divides B in cal(B) }$ is countable. Therefore, $Y$ is second-countable.
+  is open in $Y$. For any open subset $V subset.eq Y$,
+  since $f$ is continuous, we can write
+
+  $
+    f^(-1)(V) = union.big_(i in I) B_i,
+    quad B_i in cal(B).
+  $
+
+  Since $f$ is surjective, we have
+
+  $
+    V = f(f^(-1)(V))=f(union.big_(i in I) B_i)
+    = union.big_(i in I) f(B_i).
+  $
+  Hence $cal(C)={ f(B) mid(|) B in cal(B) }$ is a base of $Y$. Since $cal(B)$ is countable, $cal(C)$ is countable. Therefore, $Y$ is second-countable.
 ]
 
 #theorem[Urysohn's Metrization Theorem][
-
   Every Hausdorff second-countable regular space is metrizable.
-
 ]
 
 == Connectedness <connectedness>
