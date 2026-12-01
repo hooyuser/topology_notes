@@ -10,9 +10,9 @@
 
   + $nothing in tau$, $X in tau$.
 
-  + If $A_(i)  in tau(i in I)$, then $union.big_(i in I) A_(i)  in tau$,
+  + If $A_(i) in tau(i in I)$, then $union.big_(i in I) A_(i) in tau$,
 
-  + If $A_(i)  in tau(i = 1\,2\,dots.h.c\,n)$, then $inter.big_(i = 1)^(n)  A_(i)  in tau$.
+  + If $A_(i) in tau(i = 1\,2\,dots.h.c\,n)$, then $inter.big_(i = 1)^(n) A_(i) in tau$.
 
   The elements of $tau$ are called #strong[open sets] and the collection $tau$ is called a #strong[topology] on $X$.
 
@@ -39,23 +39,22 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
 
   + $nothing in cal(C)$, $X in cal(C)$.
 
-  + If $A_(i)  in cal(C)(i in I)$, then $inter.big_(i in I) A_(i)  in cal(C)$,
+  + If $A_(i) in cal(C)(i in I)$, then $inter.big_(i in I) A_(i) in cal(C)$,
 
-  + If $A_(i)  in cal(C)(i = 1\,2\,dots.h.c\,n)$, then $union.big_(i = 1)^(n)  A_(i)  in cal(C)$.
+  + If $A_(i) in cal(C)(i = 1\,2\,dots.h.c\,n)$, then $union.big_(i = 1)^(n) A_(i) in cal(C)$.
 
   We can define open set via closed set: $A in 2^(X)$ is a open set if and only if $A^(complement)$ is an close set.
 
 ]
 
 #proof[
-
   Topology $tau$ via open sets $arrow.r$ topology $cal(C)$ via closed sets. \ We can check the closed sets induced by $tau$ satisfy the closed set axioms:
 
   + $nothing in tau arrow.r.double.long nothing^(complement) = X in cal(C) med$. $X in tau arrow.r.double.long X^(complement) = nothing in cal(C)$.
 
-  + $A_(i)  in cal(C)(i in I)arrow.r.double.long A_(i)^(complement)  in tau(i in I)arrow.r.double.long union.big_(i in I) A_(i)^(complement)  in tau arrow.r.double.long (inter.big_(i in I) A_(i) )^(complement)  in tau arrow.r.double.long inter.big_(i in I) A_(i)  in cal(C)$.
+  + $A_(i) in cal(C)(i in I)arrow.r.double.long A_(i)^(complement) in tau(i in I)arrow.r.double.long union.big_(i in I) A_(i)^(complement) in tau arrow.r.double.long (inter.big_(i in I) A_(i) )^(complement) in tau arrow.r.double.long inter.big_(i in I) A_(i) in cal(C)$.
 
-  + $A_(i)  in cal(C)(i = 1\,dots.h.c\,n)arrow.r.double.long A_(i)^(complement)  in tau(i = 1\,dots.h.c\,n)arrow.r.double.long inter.big_(i = 1)^(n)  A_(i)^(complement)  in tau arrow.r.double.long (union.big_(i = 1)^(n)  A_(i) )^(complement)  in tau arrow.r.double.long union.big_(i = 1)^(n)  A_(i)  in cal(C)$.
+  + $A_(i) in cal(C)(i = 1\,dots.h.c\,n)arrow.r.double.long A_(i)^(complement) in tau(i = 1\,dots.h.c\,n)arrow.r.double.long inter.big_(i = 1)^(n) A_(i)^(complement) in tau arrow.r.double.long (union.big_(i = 1)^(n) A_(i) )^(complement) in tau arrow.r.double.long union.big_(i = 1)^(n) A_(i) in cal(C)$.
 
 ]
 
@@ -71,13 +70,13 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
   + Let $cal(B) = {B_(i) }_(i in I)$ be the collection of all finite intersections of sets in $cal(S)$
 
     $
-      cal(B) = {inter.big_(j in cal(J)) S_(j)  divides S_(j)  in cal(S) \, \| cal(J) \| < oo} .
+      cal(B) = {inter.big_(j in cal(J)) S_(j) mid(|) S_(j) in cal(S) , abs(cal(J)) < oo} .
     $
 
     Note $X in cal(B)$ because $X = inter.big_(j in nothing) S_(j)$ is the empty intersection. Then $tau(cal(S))$ is defined as
 
     $
-      tau(cal(S))= {A in 2^(X)  divides A = union.big_(i in I) B_(i) \, B_(i)  in cal(B)} .
+      tau(cal(S))= {A in 2^(X) mid(|) A = union.big_(i in I) B_(i) \, B_(i) in cal(B)} .
     $
 
 ] <generated-topology>
@@ -93,7 +92,7 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
   Suppose $(X\,tau)$ is a topological space and $cal(B) subset.eq tau$ is a collection of open sets of $X$. $cal(B)$ is a #strong[base] for $(X\,tau)$ if every open set of the topology can be represented as the union of some $B_(i)$ in $cal(B)$, namely
 
   $
-    tau = {A in 2^(X) : A = union.big_(i in I) B_(i) \, B_(i)  in cal(B)} .
+    tau = {A in 2^(X) mid(|) A = union.big_(i in I) B_(i) \, B_(i) in cal(B)} .
   $
 
 ]
@@ -114,7 +113,7 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
 
   + $cal(B)$ covers $X$,
 
-  + $forall B_(1)\,B_(2)  in cal(B)$, $forall x in B_(1)  inter B_(2)$, $exists B_(3)  in cal(B)$ such that $x in B_(3)  subset.eq B_(1)  inter B_(2)$.
+  + $forall B_(1)\,B_(2) in cal(B)$, $forall x in B_(1) inter B_(2)$, $exists B_(3) in cal(B)$ such that $x in B_(3) subset.eq B_(1) inter B_(2)$.
 
 ]
 
@@ -124,12 +123,12 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
 
   + $cal(B)$ covers $X$,
 
-  + $forall B_(1)\,B_(2)  in cal(B)$, $forall x in B_(1)  inter B_(2)$, $exists B_(3)  in cal(B)$ such that $x in B_(3)  subset.eq B_(1)  inter B_(2)$,
+  + $forall B_(1)\,B_(2) in cal(B)$, $forall x in B_(1) inter B_(2)$, $exists B_(3) in cal(B)$ such that $x in B_(3) subset.eq B_(1) inter B_(2)$,
 
   then there exists unique topology
 
   $
-    tau = {A in 2^(X) : A = union.big_(i in I) B_(i) \, B_(i)  in cal(B)}
+    tau = {A in 2^(X) mid(|) A = union.big_(i in I) B_(i) \, B_(i) in cal(B)}
   $
 
   on $X$ such that $cal(B)$ is a base for $(X\,tau)$.
@@ -161,7 +160,7 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
 
   + $N in cal(N)(x)arrow.r.double.long x in N$
 
-  + $N_(1)\,N_(2)  in cal(N)(x)arrow.r.double.long N_(1)  inter N_(2)  in cal(N)(x)$
+  + $N_(1)\,N_(2) in cal(N)(x)arrow.r.double.long N_(1) inter N_(2) in cal(N)(x)$
 
   + $N in cal(N)(x)$ and $N subset.eq U subset.eq X arrow.r.double.long U in cal(N)(x)$
 
@@ -177,7 +176,7 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
 
   + $N in cal(N)(x)arrow.r.double.long x in O subset.eq N arrow.r.double.long x in N$.
 
-  + $N_(1)\,N_(2)  in cal(N)(x)arrow.r.double.long x in O_(1)  subset.eq N_(1)$ and $x in O_(2)  subset.eq N_(2)  arrow.r.double.long x in O_(1)  inter O_(2)  subset.eq N_(1)  inter N_(2)$.
+  + $N_(1)\,N_(2) in cal(N)(x)arrow.r.double.long x in O_(1) subset.eq N_(1)$ and $x in O_(2) subset.eq N_(2) arrow.r.double.long x in O_(1) inter O_(2) subset.eq N_(1) inter N_(2)$.
 
   + $N in cal(N)(x)$ and $N subset.eq U subset.eq X arrow.r.double.long x in O subset.eq N subset.eq U arrow.r.double.long U in cal(N)(x)$.
 
@@ -288,11 +287,11 @@ We can see that for any $x in X$, neighborhood system $cal(N)(x)$ is a filter on
 
   + $(A union B)'= A' union B'$
 
-  + $A subset.eq B arrow.r.double A' subset.eq B'$
+  + $A subset.eq B ==> A' subset.eq B'$
 
   + $A'' subset.eq A' union A$
 
-  + $a in A' arrow.r.double a in(A - { a })'$
+  + $a in A' ==> a in(A - { a })'$
 
 ]
 
@@ -344,13 +343,13 @@ We can see that for any $x in X$, neighborhood system $cal(N)(x)$ is a filter on
 
 #corollary[
 
-  $X$ is a perfect topological space if and only if for any subset $A$ of $X$, $A^(compose)  subset.eq A'$.
+  $X$ is a perfect topological space if and only if for any subset $A$ of $X$, $A^(compose) subset.eq A'$.
 
 ]
 
 #proof[
 
-  If $X$ is a perfect topological space, then $A^(compose)  subset.eq(A^(compose))'subset.eq A'$. Conversely, if for any subset $A$ of $X$, $A^(compose)  subset.eq A'$, then $X = X^(compose)  subset.eq X'$. Since $X' subset.eq X$, we have $X = X'$, which implies $X$ is a perfect topological space.
+  If $X$ is a perfect topological space, then $A^(compose) subset.eq(A^(compose))'subset.eq A'$. Conversely, if for any subset $A$ of $X$, $A^(compose) subset.eq A'$, then $X = X^(compose) subset.eq X'$. Since $X' subset.eq X$, we have $X = X'$, which implies $X$ is a perfect topological space.
 
 ]
 
@@ -369,11 +368,11 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 
   + $S$ is the closure of $A$.
 
-  + $S = inter.big_(F_(alpha)  in cal(F) : A subset.eq F_(alpha)) F_(alpha)$, where $cal(F)$ is a collection of all closed sets of $X$.
+  + $S = inter.big_(F_(alpha) in cal(F) : A subset.eq F_(alpha)) F_(alpha)$, where $cal(F)$ is a collection of all closed sets of $X$.
 
   + $S = A union A'$.
 
-  + $S = { x in X : forall N in cal(N)(x)\,N inter A eq.not nothing }$.
+  + $S = { x in X mid(|) forall N in cal(N)(x)\,N inter A eq.not nothing }$.
 
 ]
 
@@ -433,11 +432,11 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 
   + $S$ is the interior of $A$.
 
-  + $S = union.big_(O_(alpha)  in tau : O_(alpha)  subset.eq A) O_(alpha)$.
+  + $S = union.big_(O_(alpha) in tau : O_(alpha) subset.eq A) O_(alpha)$.
 
   + $S = A - partial A$.
 
-  + $S = { x in X : exists N in cal(N)(x)\,N_(x)  subset.eq A }$.
+  + $S = { x in X mid(|) exists N in cal(N)(x)\,N_(x) subset.eq A }$.
 
 ]
 
@@ -572,20 +571,20 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 === Net
 #definition[Net][
 
-  A #strong[net] in a topological space $X$ is a function $x_(bullet) : I arrow.r X$, where $I$ is a directed set. The net $x_(bullet)$ is denoted by $(x_(i) )_(i in I)$, where $x_(i) = x_(bullet) (i)$ for each $i in I$.
+  A #strong[net] in a topological space $X$ is a function $x_(bullet) : I arrow.r X$, where $I$ is a directed set. The net $x_(bullet)$ is denoted by $(x_(i) )zwj_(i in I)$, where $x_(i) = x_(bullet) (i)$ for each $i in I$.
 
 ] <net>
 
 #definition[Limit of Net][
 
-  A net $(x_(i) )_(i in I)$ in a topological space $X$ is said to be #strong[eventually in a set] $A subset.eq X$ if there exists $i_(0)  in I$ such that for all $i gt.eq i_(0)$, $x_(i)  in A$. If a net $(x_(i) )_(i in I)$ is eventually in every neighborhood of a point $x in X$, we say that the net $(x_(i) )_(i in I)$ #strong[converges to] $x$ and write $x_(i)  arrow.r x$.
+  A net $(x_(i) )zwj_(i in I)$ in a topological space $X$ is said to be #strong[eventually in a set] $A subset.eq X$ if there exists $i_(0) in I$ such that for all $i gt.eq i_(0)$, $x_(i) in A$. If a net $(x_(i) )zwj_(i in I)$ is eventually in every neighborhood of a point $x in X$, we say that the net $(x_(i) )zwj_(i in I)$ #strong[converges to] $x$ and write $x_(i) arrow.r x$.
 
 ]
 
 == Basic Concepts <basic-concepts>
 #definition[Limit of Sequence of Points in Topological Space][
 
-  Let $X$ be a topological space. A point $x in X$ is the #strong[limit] of a sequence ${ x_(n) }_(n = 1)^(oo)$ in $X$ if for any neighborhood $U in cal(N)(x)$, there exists $N in NN$ such that $x_(n)  in U$ for all $n gt.eq N$. If ${ x_(n) }_(n = 1)^(oo)$ has a limit in $X$, we say that the sequence #strong[converges] in $X$.
+  Let $X$ be a topological space. A point $x in X$ is the #strong[limit] of a sequence ${ x_(n) }_(n = 1)^(oo)$ in $X$ if for any neighborhood $U in cal(N)(x)$, there exists $N in NN$ such that $x_(n) in U$ for all $n gt.eq N$. If ${ x_(n) }_(n = 1)^(oo)$ has a limit in $X$, we say that the sequence #strong[converges] in $X$.
 
 ]
 
@@ -618,7 +617,7 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 
 #definition[Coarser Topology and Finer Topology][
 
-  Let $tau_(1)$ and $tau_(2)$ be two topologies on a set $X$. If $tau_(1)  subset.eq tau_(2)$, then $tau_(1)$ is said to be #strong[coarser] than $tau_(2)$, and $tau_(2)$ is said to be #strong[finer] than $tau_(1)$.
+  Let $tau_(1)$ and $tau_(2)$ be two topologies on a set $X$. If $tau_(1) subset.eq tau_(2)$, then $tau_(1)$ is said to be #strong[coarser] than $tau_(2)$, and $tau_(2)$ is said to be #strong[finer] than $tau_(1)$.
 
 ]
 
@@ -626,17 +625,17 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 
   Let $tau_(1)$ and $tau_(2)$ be two topologies on a set $X$. For any $x in X$, let $cal(B)_(1) (x)$ and $cal(B)_(2) (x)$ be neighborhood bases of $x$ with respect to $tau_(1)$ and $tau_(2)$ respectively.
 
-  + $tau_(1)  subset.eq tau_(2)$.
+  + $tau_(1) subset.eq tau_(2)$.
 
-  + The identity map $op("id") :(X\,tau_(2))arrow.r(X\,tau_(1))$ is continuous.
+  + The identity map $op("id") :(X,tau_(2))-> (X,tau_(1))$ is continuous.
 
-  + For any $x in X$ and any $U_(1)  in cal(B)_(1) (x)$, there exists $U_(2)  in cal(B)_(2) (x)$ such that $U_(2)  subset.eq U_(1)$.
+  + For any $x in X$ and any $U_(1) in cal(B)_(1) (x)$, there exists $U_(2) in cal(B)_(2) (x)$ such that $U_(2) subset.eq U_(1)$.
 
 ] <comparison-of-the-topologies>
 
 #proposition[Topological Properties Preserved by Continuous Maps][
 
-  If $f : X arrow.r Y$ is a continuous map between topological spaces, then we have
+  If $f : X -> Y$ is a continuous map between topological spaces, then we have
 
   + If $A$ is compact, then $f(A)$ is compact.
 
@@ -650,7 +649,7 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 
 #proposition[Homeomorphisms are Open Continuous Bijections][
 
-  Let $f : X arrow.r Y$ be a continuous map between topological spaces. Then the following propositions are equivalent:
+  Let $f : X -> Y$ be a continuous map between topological spaces. Then the following propositions are equivalent:
 
   + $f$ is a homeomorphism.
 
@@ -663,13 +662,13 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 === Locally Constant Map <locally-constant-map>
 #definition[Locally Constant Function][
 
-  Let $f : X arrow.r Y$ be a function from a topological space $X$ into a set $Y$. Given $x in X$, $f$ is said to #strong[locally constant at $x$] if there exists a neighborhood $U subset.eq X$ of $x$ such that $f$ is constant on $U$. \ $f$ is called #strong[locally constant] if it is locally constant at every point $x in X$.
+  Let $f : X -> Y$ be a function from a topological space $X$ into a set $Y$. Given $x in X$, $f$ is said to #strong[locally constant at $x$] if there exists a neighborhood $U subset.eq X$ of $x$ such that $f$ is constant on $U$. \ $f$ is called #strong[locally constant] if it is locally constant at every point $x in X$.
 
 ]
 
 #proposition[Properties of Locally Constant Functions][
 
-  Let $f : X arrow.r Y$ be a map from a topological space $(X\,tau)$ into a set $Y$. Then
+  Let $f : X -> Y$ be a map from a topological space $(X\,tau)$ into a set $Y$. Then
 
   + If $f$ is locally constant, then it is constant on any connected component of $X$.
 
@@ -679,7 +678,7 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 
 #proof[
 
-  + Suppose $f$ is locally constant. It is sufficient to show Let $f$ is constant when $X$ is connected. Take some $x_(0)  in X$, and define two sets: $U = f^(- 1) (x_(0))$ and $V = X - U$. For any $a in U$, there is open neighborhood $K$ of such that $f(V)= { f(x_(0))}$, which implies $K subset.eq U$. Hence $U$ is open. Similarly, for any $b in V$, there is open neighborhood $L$ of such that $f(L)= { f(b)}$, which implies $L subset.eq V$. Hence $V$ is open. Since $U$ and $V$ are disjoint open sets and $U union V = X$, by the connectedness of $X$, either $U$ or $V$ must be empty. Since $x_(0)  in U$, we know that $V$ must be empty. Therefore, $f$ is constant on $X$.
+  + Suppose $f$ is locally constant. It is sufficient to show Let $f$ is constant when $X$ is connected. Take some $x_(0) in X$, and define two sets: $U = f^(- 1) (x_(0))$ and $V = X - U$. For any $a in U$, there is open neighborhood $K$ of such that $f(V)= { f(x_(0))}$, which implies $K subset.eq U$. Hence $U$ is open. Similarly, for any $b in V$, there is open neighborhood $L$ of such that $f(L)= { f(b)}$, which implies $L subset.eq V$. Hence $V$ is open. Since $U$ and $V$ are disjoint open sets and $U union V = X$, by the connectedness of $X$, either $U$ or $V$ must be empty. Since $x_(0) in U$, we know that $V$ must be empty. Therefore, $f$ is constant on $X$.
 
   + $arrow.r.double$ (Continuous implies Locally Constant) Let $f : X arrow.r Y$ be continuous. Take a point $x in X$. Because $Y$ is a discrete space, the singleton set ${ f(x)}$ is open in $Y$. Then $f^(- 1) (f(x))$ is open in $X$ (since $f$ is continuous). Therefore, there exists an open neighborhood $U$ of $x$ such that $U subset.eq f^(- 1) (f(x))$. This implies that $f$ is constant on $U$. Thus $f$ is locally constant. \ $arrow.l.double$ (Locally Constant implies Continuous) Assume that $f$ is locally constant. Let $V$ be an arbitrary open subset of $Y$. We need to show that $f^(- 1) (V)$ is open in $X$. Take any point $x in f^(- 1) (V)$. Then $f(x)in V$. Because $f$ is locally constant, there exists an open neighborhood $U$ of $x$ such that $f(U)= { f(x)} subset.eq V$. So we have $U subset.eq f^(- 1) (V)$. Therefore, $f^(- 1) (V)$ is open in $X$.
 
@@ -792,11 +791,11 @@ The discrete topology is the finest possible topology on the set $X$.
 
   Let $X$ be a set and $Y$ be a topological space.
 
-  - The #strong[topology of pointwise convergence] on $op("Hom")_(mathsf("Set")) (X\,Y)$ is the initial topology with respect to the family $(op("ev")_(x) )_(x in X)$, where
+  - The #strong[topology of pointwise convergence] on $op("Hom")_Set (X\,Y)$ is the initial topology with respect to the family $(op("ev")_(x) )_(x in X)$, where
 
     $
-      op("ev")_(x) : op("Hom")_(mathsf("Set")) (X\,Y) & arrow.r Y\
-      f & mapsto f(x).
+      op("ev")_(x) : op("Hom")_Set (X,Y) & --> Y \
+                                       f & mapsto.long f(x).
     $
 
     is the evaluation map at $x$. In other words, the topology of pointwise convergence is the topology generated by the subbasis
@@ -808,19 +807,19 @@ The discrete topology is the finest possible topology on the set $X$.
     where
 
     $
-      op("ev")_(x)^(- 1) (U)= { f in op("Hom")_(mathsf("Set")) (X\,Y)divides f(x)in U } .
+      op("ev")_(x)^(- 1) (U)= { f in op("Hom")_(mathsf("Set")) (X, Y) mid(|) f(x) in U } .
     $
 
-    If we identify $op("Hom")_(mathsf("Set")) (X\,Y)$ with $product_(x in X) Y$ via the bijection
+    If we identify $op("Hom")_(mathsf("Set")) (X, Y)$ with $product_(x in X) Y$ via the bijection
 
     $
-      Phi : op("Hom")_(mathsf("Set")) (X\,Y) & arrow.r^(tilde.op) product_(x in X) Y\
-      f & mapsto(f(x))_(x in X)\,
+      Phi : op("Hom")_(mathsf("Set")) (X, Y) & -->^(tilde.op) product_(x in X) Y \
+                                           f & mapsto.long (f(x))_(x in X),
     $
 
     then the topology of pointwise convergence can be indentified with the product topology on $product_(x in X) Y$.
 
-  - Suppose $A subset.eq op("Hom")_(mathsf("Set")) (X\,Y)$. The #strong[topology of pointwise convergence] on $A$ is the subspace topology induced by the topology of pointwise convergence on $op("Hom")_(mathsf("Set")) (X\,Y)$. Or equivalently, the topology of pointwise convergence on $A$ is the initial topology with respect to the family of maps
+  - Suppose $A subset.eq op("Hom")_(mathsf("Set")) (X, Y)$. The #strong[topology of pointwise convergence] on $A$ is the subspace topology induced by the topology of pointwise convergence on $op("Hom")_(mathsf("Set")) (X, Y)$. Or equivalently, the topology of pointwise convergence on $A$ is the initial topology with respect to the family of maps
 
     $
       (op("ev")_(x) \|_(A) : A arrow.r Y)_(x in X) .
@@ -833,38 +832,38 @@ The discrete topology is the finest possible topology on the set $X$.
   - We have the following commutative diagram
 
     #commutative_diagram(
-    $
-      op("Hom")_(mathsf("Set")) (X\,Y) edge("rr", Phi, ->) edge("rd", op("ev")_(x), #right, ->) &  & product_(x in X) Y edge("ld", pi_(x), ->) \
-      & Y &
-    $,
-  )
+      $
+        op("Hom")_(mathsf("Set")) (X, Y) edge("rr", Phi, ->) edge("rd", op("ev")_(x), #right, ->) & & product_(x in X) Y edge("ld", pi_(x), ->, #left) \
+        & Y &
+      $,
+    )
 
     Since the product topology on $product_(x in X) Y$ is the initial topology with respect to the family $(pi_(x) )_(x in X)$, we see $Phi (cal(S))$ is a subbasis for the product topology on $product_(x in X) Y$. Therefore, the topology of pointwise convergence can be indentified with the product topology on $product_(x in X) Y$.
 
-  - Supoose $iota : A arrow.r.hook op("Hom")_(mathsf("Set")) (X\,Y)$ is the inclusion map and $tau$ is the topology of pointwise convergence on $op("Hom")_(mathsf("Set")) (X\,Y)$. The subspace topology $tau_(A)$ is the initial topology with respect to $iota$. By @transitivity-of-initial-topology, $tau_(A)$ coincides with the initial topology with respect to the family $(op("ev")_(x)  compose iota)_(x in X)$.
+  - Supoose $iota : A arrow.r.hook op("Hom")_(mathsf("Set")) (X, Y)$ is the inclusion map and $tau$ is the topology of pointwise convergence on $op("Hom")_(mathsf("Set")) (X, Y)$. The subspace topology $tau_(A)$ is the initial topology with respect to $iota$. By @transitivity-of-initial-topology, $tau_(A)$ coincides with the initial topology with respect to the family $(op("ev")_(x) compose iota)_(x in X)$.
 
 ]
 
 === Compact-open Topology
 #definition[Compact-open Topology][
 
-  Let $X\,Y$ be topological spaces. Given a compact set $K subset.eq X$ and an open set $U subset.eq Y$, define
+  Let $X, Y$ be topological spaces. Given a compact set $K subset.eq X$ and an open set $U subset.eq Y$, define
 
   $
-    S(K\,U):= { f in op("Hom")_(mathsf("Top")) (X\,Y)divides f(K)subset.eq U } .
+    S(K, U):= { f in op("Hom")_(mathsf("Top")) (X, Y)mid(|) f(K)subset.eq U } .
   $
 
-  The #strong[compact-open topology] on $op("Hom")_(mathsf("Top")) (X\,Y)$ is the topology generated by the subbasis
+  The #strong[compact-open topology] on $op("Hom")_(mathsf("Top")) (X, Y)$ is the topology generated by the subbasis
 
   $
-    cal(S) := { S(K\,U)divides K subset.eq X upright(" is compact")\,U subset.eq Y upright(" is open") } .
+    cal(S) := { S(K, U)divides K subset.eq X "is compact", U subset.eq Y "is open" } .
   $
 
 ] <compact-open-topology>
 
 #proposition[Compact-open Topology from Discrete Space][
 
-  If $X$ is a discrete space and $Y$ is a topological space, then the compact-open topology on $op("Hom")_(mathsf("Top")) (X\,Y)= op("Hom")_(mathsf("Set")) (X\,Y)$ coincides with the #statement-link(<topology-of-pointwise-convergence>)[topology of pointwise convergence].
+  If $X$ is a discrete space and $Y$ is a topological space, then the compact-open topology on $op("Hom")_(mathsf("Top")) (X, Y)= op("Hom")_(mathsf("Set")) (X, Y)$ coincides with the #statement-link(<topology-of-pointwise-convergence>)[topology of pointwise convergence].
 
 ]
 
@@ -873,29 +872,28 @@ The discrete topology is the finest possible topology on the set $X$.
   Note that compact sets in $X$ are exactly the finite subsets of $X$. Given a finite set $K subset.eq X$ and an open set $U subset.eq Y$, we have
 
   $
-    S(K\,U)= { f in op("Hom")_(mathsf("Set")) (X\,Y)divides f(K)subset.eq U } = inter.big_(x in K) { f in op("Hom")_(mathsf("Set")) (X\,Y)divides f(x)in U } = inter.big_(x in K) P(x\,U).
+    S(K, U)= { f in op("Hom")_(mathsf("Set")) (X, Y)divides f(K)subset.eq U } = inter.big_(x in K) { f in op("Hom")_(mathsf("Set")) (X, Y)divides f(x)in U } = inter.big_(x in K) P(x, U).
   $
 
-  Therefore the topologies generated by all $P(x\,U)$ and all $W(K\,U)$ are the same.
+  Therefore the topologies generated by all $P(x, U)$ and all $W(K, U)$ are the same.
 
 ]
 
 #proposition[Compact-open Topology from Compact Space to Metric Space][
 
-  Let $X$ be a compact topological space, and $(Y\,d)$ is a metric space, then the compact-open topology on $op("Hom")_(mathsf("Top")) (X\,Y)$ is metrizable, and a metric for it is given by
+  Let $X$ be a compact topological space, and $(Y, d)$ is a metric space, then the compact-open topology on $op("Hom")_(mathsf("Top")) (X, Y)$ is metrizable, and a metric for it is given by
 
   $
-    e : op("Hom")_(mathsf("Top")) (X\,Y)times op("Hom")_(mathsf("Top")) (X\,Y) & arrow.r RR_(gt.eq 0)\
-    (f\,g) & mapsto sup_(x in X) d (f ( x ) \, g ( x ))
+    e : op("Hom")_(mathsf("Top")) (X, Y) times op("Hom")_(mathsf("Top")) (X, Y) & --> RR_(gt.eq 0) \
+    (f, g) & mapsto.long sup_(x in X) d (f ( x ) , g ( x ))
   $
 
 ]
 
 #proof[
+  Since $x mapsto d(f(x), g(x))$ is a continuous function from $X$ to $RR_(gt.eq 0)$, and $X$ is compact, $e(f, g)$ is well-defined. It is easy to check that $e$ is a metric on $op("Hom")_(mathsf("Top")) (X, Y)$.
 
-  Since $x mapsto d(f(x)\,g(x))$ is a continuous function from $X$ to $RR_(gt.eq 0)$, and $X$ is compact, $e(f\,g)$ is well-defined. It is easy to check that $e$ is a metric on $op("Hom")_(mathsf("Top")) (X\,Y)$.
-
-  - #emph[Non-negativity]. For all $f\,g in op("Hom")_(mathsf("Top")) (X\,Y)$, we have $e(f\,g)gt.eq 0$, and
+  - #emph[Non-negativity]. For all $f, g in op("Hom")_(mathsf("Top")) (X\,Y)$, we have $e(f\,g)gt.eq 0$, and
 
     $
       e(f\,g)= 0 arrow.l.r.double d (f ( x ) \, g ( x )) = 0\,forall x in X arrow.l.r.double f(x)= g(x)\,forall x in X arrow.l.r.double f = g .
@@ -916,10 +914,10 @@ The discrete topology is the finest possible topology on the set $X$.
     take the supremum and we obtain
 
     $
-      e(f\,h) & = sup_(x in X) d (f ( x ) \, h ( x ))\
-      & lt.eq sup_(x in X) (d (f ( x ) \, g ( x )) + d (g ( x ) \, h ( x )))\
-      & lt.eq sup_(x in X) d (f ( x ) \, g ( x )) + sup_(x in X) d (g ( x ) \, h ( x ))\
-      & = e(f\,g)+ e(g\,h).
+      e(f\,h) & = sup_(x in X) d (f ( x ) \, h ( x )) \
+              & lt.eq sup_(x in X) (d (f ( x ) \, g ( x )) + d (g ( x ) \, h ( x ))) \
+              & lt.eq sup_(x in X) d (f ( x ) \, g ( x )) + sup_(x in X) d (g ( x ) \, h ( x )) \
+              & = e(f\,g)+ e(g\,h).
     $
 
   Let $tau_(op("met"))$ be the topology induced by $e$ and $tau_(op("co"))$ be the compact-open topology on $op("Hom")_(mathsf("Top")) (X\,Y)$. We will show that $tau_(op("met")) = tau_(op("co"))$.
@@ -939,8 +937,8 @@ The discrete topology is the finest possible topology on the set $X$.
     Now given any $f in S(K\,V)$, according to @properties-of-distance-to-set, we can define a continuous function on the compact set $f(K)$
 
     $
-      phi.alt : f(K) & arrow.r RR_(gt.eq 0)\
-      y & mapsto d(y\,Y - V)
+      phi.alt : f(K) & arrow.r RR_(gt.eq 0) \
+                   y & mapsto d(y\,Y - V)
     $
 
     By @properties-of-distance-to-set, since $(Y - V)$ is closed, we have $phi.alt(y)= 0 arrow.l.r.double y in Y - V$. Note $f(K)inter(Y - V)= nothing$. There must be $phi.alt(y)> 0$ for any $y in f(K)$. Thus, $phi.alt$ has a positive minimum
@@ -960,7 +958,7 @@ The discrete topology is the finest possible topology on the set $X$.
   + $tau_(op("met")) subset.eq tau_(op("co"))$. By @comparison-of-the-topologies, it is sufficient to show that for any $f in op("Hom")_(mathsf("Top")) (X\,Y)$ and any $epsilon > 0$, there is a neighborhood $U$ of $f$ in $tau_(op("co"))$ such that $U subset.eq B(f\,epsilon)$. Because $f(X)$ is compact in $Y$, the open cover ${ B(y\,epsilon\/3)}_(y in g(X))$ of $f(X)$ has a finite subcover
 
     $
-      f(X)subset.eq union.big_(i = 1)^(n)  B (y_(i) \, epsilon \/ 3) quad (y_(i)  in f ( X )) .
+      f(X)subset.eq union.big_(i = 1)^(n) B (y_(i) \, epsilon \/ 3) quad (y_(i) in f ( X )) .
     $
 
     Define compact subsets of $X$
@@ -984,10 +982,10 @@ The discrete topology is the finest possible topology on the set $X$.
     which implies
 
     $
-      f in inter.big_(i = 1)^(n)  S(K_(i)\,V_(i)).
+      f in inter.big_(i = 1)^(n) S(K_(i)\,V_(i)).
     $
 
-    Let $U = inter.big_(i = 1)^(n)  S(K_(i)\,V_(i))$, then $U$ is a neighborhood of $f$ in $tau_(op("co"))$. Now take any $g in U$. For a given $x in X$, choose $i$ with $f(x)in B (y_(i) \, epsilon \/ 3)$. Then $x in f^(- 1) (B (y_(i) \, epsilon \/ 3)) subset.eq K_(i)$, hence by $g in S(K_(i)\,V_(i))$ we get $g(x)in V_(i) = B (y_(i) \, 2 epsilon \/ 3)$. Therefore
+    Let $U = inter.big_(i = 1)^(n) S(K_(i)\,V_(i))$, then $U$ is a neighborhood of $f$ in $tau_(op("co"))$. Now take any $g in U$. For a given $x in X$, choose $i$ with $f(x)in B (y_(i) \, epsilon \/ 3)$. Then $x in f^(- 1) (B (y_(i) \, epsilon \/ 3)) subset.eq K_(i)$, hence by $g in S(K_(i)\,V_(i))$ we get $g(x)in V_(i) = B (y_(i) \, 2 epsilon \/ 3)$. Therefore
 
     $
       d(g(x)\,f(x))lt.eq d (g ( x ) \, y_(i) ) + d (y_(i) \, f ( x )) < frac(2 epsilon, 3) + epsilon / 3 = epsilon .
@@ -1037,8 +1035,8 @@ The discrete topology is the finest possible topology on the set $X$.
   + The initial topology with respect to the maps
 
     $
-      op("res")_(K) : op("Hom")_(mathsf("Top")) (X\,Y) & arrow.r op("Hom")_(mathsf("Top")) (K\,Y)\
-      f & mapsto f\|_(K)
+      op("res")_(K) : op("Hom")_(mathsf("Top")) (X\,Y) & arrow.r op("Hom")_(mathsf("Top")) (K\,Y) \
+                                                     f & mapsto f\|_(K)
     $
 
     for all compact subsets $K subset.eq X$, where $op("Hom")_(mathsf("Top")) (K\,Y)$ is equipped with the compact-open topology, i.e. the topology induced by the metric
@@ -1067,7 +1065,7 @@ The discrete topology is the finest possible topology on the set $X$.
     Fix compact subset $K subset.eq X$ and open set $V subset.eq Y$. If $f in S(K\,V)$, then $f(K)subset.eq V$. For each $y in f(K)$, choose $epsilon.alt_(y) > 0$ such that $B(y\,2 epsilon.alt_(y))subset.eq V$. Because $f(K)$ is compact in $Y$, the open cover ${ B(y\,epsilon.alt_(y))}_(y in f(K))$ of $f(K)$ has a finite subcover
 
     $
-      f(X)subset.eq union.big_(i = 1)^(n)  B (y_(i) \, epsilon.alt_(y_(i))) quad (y_(i)  in f ( K )) .
+      f(X)subset.eq union.big_(i = 1)^(n) B (y_(i) \, epsilon.alt_(y_(i))) quad (y_(i) in f ( K )) .
     $
 
     Let $epsilon.alt = min_(1 lt.eq i lt.eq n) epsilon.alt_(y_(i)) > 0$. For any $g in B(f\;K\,epsilon.alt)$, we have
@@ -1100,7 +1098,7 @@ The discrete topology is the finest possible topology on the set $X$.
 
     $
       op("res")_(K)^(- 1) (U) & = {g in op("Hom")_(mathsf("Top")) ( X \, Y ) divides op("res")_(K) ( g ) in B_(K) ( f \|_(K) \, epsilon.alt )}\
-      & = {g in op("Hom")_(mathsf("Top")) ( X \, Y ) divides g \|_(K)  in B_(K) ( f \|_(K) \, epsilon.alt )}\
+      & = {g in op("Hom")_(mathsf("Top")) ( X \, Y ) divides g \|_(K) in B_(K) ( f \|_(K) \, epsilon.alt )}\
       & = {g in op("Hom")_(mathsf("Top")) ( X \, Y ) divides e_(K) ( g \|_(K) \, f \|_(K) ) < epsilon.alt}\
       & = {g in op("Hom")_(mathsf("Top")) ( X \, Y ) divides sup_(x in K) d (g \|_(K) \, f \|_(K) ) < epsilon.alt}\
       & = B(f\;K\,epsilon.alt).
@@ -1164,14 +1162,13 @@ The discrete topology is the finest possible topology on the set $X$.
   + For any net $(x_(alpha) )_(alpha in A)$ in $X$ and every $x in X$,
 
     $
-      x_(alpha)  arrow.r x upright(" in ")(X\,tau)arrow.l.r.double forall i in I\,f_(i) (x_(alpha))arrow.r f_(i) (x)upright(" in ") Y_(i) .
+      x_(alpha) arrow.r x upright(" in ")(X\,tau)arrow.l.r.double forall i in I\,f_(i) (x_(alpha))arrow.r f_(i) (x)upright(" in ") Y_(i) .
     $
 
 ]
 
 #proof[
-
-  \(i)$arrow.r.double.long$(ii). If $tau$ is the initial topology on $X$ with respect to $(f_(i) )_(i in I)$, then for each $i in I$, $f_(i)$ is continuous. Therefore, if $x_(alpha)  arrow.r x$ in $(X\,tau)$, then for each $i in I$, $f_(i) (x_(alpha))arrow.r f_(i) (x)$ in $Y_(i)$. Conversely, if for each $i in I$, $f_(i) (x_(alpha))arrow.r f_(i) (x)$ in $Y_(i)$, then for any open set $U in tau$, there exists an index $i in I$ such that $f_(i)^(- 1) (U)$ is open in $(X\,tau)$. Since $f_(i) (x_(alpha))arrow.r f_(i) (x)$, there exists $alpha_(0)  in A$ such that for all $alpha gt.eq alpha_(0)$, $f_(i) (x_(alpha))in U$. Hence, $x_(alpha)  arrow.r x$ in $(X\,tau)$. \ (ii)$arrow.r.double.long$(i). Omitted.
+  \(i)$arrow.r.double.long$(ii). If $tau$ is the initial topology on $X$ with respect to $(f_(i) )_(i in I)$, then for each $i in I$, $f_(i)$ is continuous. Therefore, if $x_(alpha) arrow.r x$ in $(X\,tau)$, then for each $i in I$, $f_(i) (x_(alpha))arrow.r f_(i) (x)$ in $Y_(i)$. Conversely, if for each $i in I$, $f_(i) (x_(alpha))arrow.r f_(i) (x)$ in $Y_(i)$, then for any open set $U in tau$, there exists an index $i in I$ such that $f_(i)^(- 1) (U)$ is open in $(X\,tau)$. Since $f_(i) (x_(alpha))arrow.r f_(i) (x)$, there exists $alpha_(0) in A$ such that for all $alpha gt.eq alpha_(0)$, $f_(i) (x_(alpha))in U$. Hence, $x_(alpha) arrow.r x$ in $(X\,tau)$. \ (ii)$arrow.r.double.long$(i). Omitted.
 
 ]
 
@@ -1183,20 +1180,20 @@ The discrete topology is the finest possible topology on the set $X$.
 
   + $tau_(X)$ is the initial topology on $X$ with respect to the family $(f_(i) )_(i in I)$.
 
-  + A map $g : Z arrow.r X$ is continuous iff $f_(i)  compose g$ is continuous for all $i in I$.
+  + A map $g : Z arrow.r X$ is continuous iff $f_(i) compose g$ is continuous for all $i in I$.
 
     #commutative_diagram(
-    $
-      X edge("r", f_(i), ->) & Y_(i) \
-      Z edge("u", g, ->) edge("ru", f_(i)  compose g, #right, ->) &
-    $,
-  )
+      $
+                                            X edge("r", f_(i), ->) & Y_(i) \
+        Z edge("u", g, ->) edge("ru", f_(i) compose g, #right, ->) &
+      $,
+    )
 
 ]
 
 #proof[
 
-  - \(i) $arrow.r.double.long$ (ii): Suppose $tau_(X)$ is the initial topology on $X$ with respect to the family $(f_(i) )_(i in I)$. For any $U in tau_(i)$, $f_(i)^(- 1) (U)in tau_(X)$. If $g$ is continuous, then the composition $f_(i)  compose g$ is continuous. Conversely, if $f_(i)  compose g$ is continuous for each $i in I$, then $g^(- 1) (f_(i)^(- 1) (U))in tau_(Z)$ for any $U in tau_(i)$. Since $tau_(X)$ is generated by the subbase
+  - \(i) $arrow.r.double.long$ (ii): Suppose $tau_(X)$ is the initial topology on $X$ with respect to the family $(f_(i) )_(i in I)$. For any $U in tau_(i)$, $f_(i)^(- 1) (U)in tau_(X)$. If $g$ is continuous, then the composition $f_(i) compose g$ is continuous. Conversely, if $f_(i) compose g$ is continuous for each $i in I$, then $g^(- 1) (f_(i)^(- 1) (U))in tau_(Z)$ for any $U in tau_(i)$. Since $tau_(X)$ is generated by the subbase
 
     $
       cal(S) = {f_(i)^(- 1) ( U ) divides U in tau_(i) \, i in I}\,
@@ -1216,13 +1213,13 @@ The discrete topology is the finest possible topology on the set $X$.
 
 #proposition[Transitivity of the Initial Topology][
 
-  Suppose $(f_(i) : X arrow.r Y_(i) )_(i in I)$ is a collection of maps between topological spaces, and for each $i in I$, $(g_(i j) : Y_(i)  arrow.r Z_(i j))_(j in J_(i))$ is a collection of maps between topological spaces. Let
+  Suppose $(f_(i) : X arrow.r Y_(i) )_(i in I)$ is a collection of maps between topological spaces, and for each $i in I$, $(g_(i j) : Y_(i) arrow.r Z_(i j))_(j in J_(i))$ is a collection of maps between topological spaces. Let
 
   $
     K = product.co_(i in I) J_(i) = {(i\,j): i in I\,j in J_(i) } .
   $
 
-  If for each $i in I$, the topology of $Y_(i)$ is the initial topology with respect to the family $(g_(i j) : Y_(i)  arrow.r Z_(i j))_(j in J_(i))$, then the initial topology on $X$ with respect to the family $(g_(i j) compose f_(i) )_((i\,j)in K)$ is the same as the initial topology on $X$ with respect to the family $(f_(i) )_(i in I)$.
+  If for each $i in I$, the topology of $Y_(i)$ is the initial topology with respect to the family $(g_(i j) : Y_(i) arrow.r Z_(i j))_(j in J_(i))$, then the initial topology on $X$ with respect to the family $(g_(i j) compose f_(i) )_((i\,j)in K)$ is the same as the initial topology on $X$ with respect to the family $(f_(i) )_(i in I)$.
 
 ] <transitivity-of-initial-topology>
 
@@ -1231,7 +1228,7 @@ The discrete topology is the finest possible topology on the set $X$.
   Given a set $X$ and an indexed family $(Y_(i) \, sigma_(i) )_(i in I)$ of topological spaces with functions
 
   $
-    f_(i) : Y_(i)  arrow.r X\,
+    f_(i) : Y_(i) arrow.r X\,
   $
 
   the #strong[final topology] $tau$ on $X$ is the finest topology on $X$ such that each
@@ -1283,7 +1280,7 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
     i^(- 1) (U)= U inter A in tau'\,
   $
 
-  which implies $tau\|_(A)  subset.eq tau'$.
+  which implies $tau\|_(A) subset.eq tau'$.
 
 ]
 
@@ -1354,12 +1351,11 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ]
 
 #proof[
-
   $
-    op("cl")_(B) (A) & = inter.big { F subset.eq B divides F upright(" is closed in ") B upright(" and ") A subset.eq F }\
-    & = inter.big { F' inter B subset.eq B divides F' upright(" is closed in ") X upright(" and ") A subset.eq F' }\
-    & = B inter (inter.big { F' subset.eq B divides F' upright(" is closed in ") X upright(" and ") A subset.eq F' })\
-    & = B inter op("cl")_(X) (A).
+    op("cl")_(B) (A) & = inter.big { F subset.eq B mid(|) F "is closed in" B "and" A subset.eq F } \
+                     & = inter.big { F' inter B subset.eq B mid(|) F' "is closed in" X "and" A subset.eq F' } \
+                     & = B inter (inter.big { F' subset.eq B mid(|) F' "is closed in" X "and" A subset.eq F' }) \
+                     & = B inter op("cl")_(X) (A).
   $
 
 ]
@@ -1371,7 +1367,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ]
 
 #proof[
-
   If $B$ is dense in $X$ and $A$ is dense in $B$, then we have $overline(B) = X$ and $overline(A) inter B = B$. Since $B subset.eq overline(A)$ and $overline(A)$ is closed in $X$, we have $overline(B) subset.eq overline(A)$, which implies $X subset.eq overline(A)$. Since $overline(A) subset.eq X$, we have $overline(A) = X$.
 
 ]
@@ -1383,7 +1378,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ] <closed-subset-of-closed-subspace-is-closed>
 
 #proof[
-
   If $A$ is closed in $X$, since $A = B inter A$, it follows that $A$ is closed in $B$.
 
   Conversely, if $A$ is closed in $B$, then $A = B inter C$ for some closed set $C$ in $X$. Since $B$ is closed in $X$, we have $A$ is closed in $X$.
@@ -1497,7 +1491,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 
   #commutative_diagram(
     $
-      X edge("r", f quad, ->) edge("d", pi, #right, ->) & Y \
+              X edge("r", f quad, ->) edge("d", pi, #right, ->) & Y \
       X\/tilde.op edge("ru", exists ! macron(f), #right, "-->") &
     $,
   )
@@ -1509,8 +1503,8 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Define
 
   $
-    macron(f) : X\/tilde.op & arrow.r Y\,\
-    [x] & mapsto f(x).
+    macron(f) : X\/tilde.op & arrow.r Y\, \
+                        [x] & mapsto f(x).
   $
 
   It is clear that $macron(f)$ is well-defined. Since for all $B in sigma$,
@@ -1538,7 +1532,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   A map $pi :(X\,tau)arrow.r(Y\,sigma)$ between topological spaces is a #strong[quotient map] if $pi$ is surjective and $sigma$ is the final topology on $Y$ with respect to $pi$, namely
 
   $
-    sigma = { U in 2^(Y)  divides pi^(- 1) (U)in tau } .
+    sigma = { U in 2^(Y) divides pi^(- 1) (U)in tau } .
   $
 
 ] <quotient-map>
@@ -1597,7 +1591,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 
   First assume $Y$ is Hausdorff. If $(x_(1) \, x_(2) ) in.not cal(R)$, then there are disjoint neighborhoods $V_(1)$ of $pi (x_(1) )$ and $V_(2)$ of $pi (x_(2) )$, and it follows that $pi^(- 1) (V_(1) ) times pi^(- 1) (V_(2) )$ is a neighborhood of $(x_(1) \, x_(2) )$ that is disjoint from $cal(R)$. Thus $cal(R)$ is closed. (This implication does not require the assumption that $pi$ is open.)
 
-  Conversely, assume $cal(R)$ is closed. Given distinct points $y_(1)\,y_(2)  in Y$, choose $x_(1)\,x_(2)  in$ $X$ such that $pi (x_(i) ) = y_(i)$. Because $(x_(1) \, x_(2) ) in.not cal(R)$, there is a product neighborhood $U_(1)  times U_(2)$ of $(x_(1) \, x_(2) )$ in $X times X$ that is disjoint from $cal(R)$. Since $pi$ is open, $pi (U_(1) )$ and $pi (U_(2) )$ are disjoint neighborhoods of $y_(1)$ and $y_(2)$, respectively.
+  Conversely, assume $cal(R)$ is closed. Given distinct points $y_(1)\,y_(2) in Y$, choose $x_(1)\,x_(2) in$ $X$ such that $pi (x_(i) ) = y_(i)$. Because $(x_(1) \, x_(2) ) in.not cal(R)$, there is a product neighborhood $U_(1) times U_(2)$ of $(x_(1) \, x_(2) )$ in $X times X$ that is disjoint from $cal(R)$. Since $pi$ is open, $pi (U_(1) )$ and $pi (U_(2) )$ are disjoint neighborhoods of $y_(1)$ and $y_(2)$, respectively.
 
 ]
 
@@ -1615,11 +1609,11 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 
 #proposition[
 
-  Suppose $(pi_(i) : X_(i)  arrow.r Y_(i))$ is a family of open quotient maps between topological spaces. The universal property of product spaces gives a continuous map
+  Suppose $(pi_(i) : X_(i) arrow.r Y_(i))$ is a family of open quotient maps between topological spaces. The universal property of product spaces gives a continuous map
 
   $
-    pi : product_(i in I) X_(i) & arrow.r product_(i in I) Y_(i)\,\
-    (x_(i))_(i in I) & mapsto(pi_(i) (x_(i)))_(i in I)
+    pi : product_(i in I) X_(i) & arrow.r product_(i in I) Y_(i)\, \
+               (x_(i))_(i in I) & mapsto(pi_(i) (x_(i)))_(i in I)
   $
 
   Then $pi$ is an #statement-link(<open-map>)[open] quotient map.
@@ -1631,7 +1625,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Since $pi$ is a continuous surjection, it is sufficient to show that for any subset $U in product_(i in I) Y_(i)$,
 
   $
-    pi^(- 1) (U)upright(" is open in ") product_(i in I) X_(i)  arrow.r.double.long U upright(" is open in ") product_(i in I) Y_(i) .
+    pi^(- 1) (U)upright(" is open in ") product_(i in I) X_(i) arrow.r.double.long U upright(" is open in ") product_(i in I) Y_(i) .
   $
 
   Suppose that $U subset.eq product_(i in I) Y_(i)$ and $pi^(- 1) (U)$ is open in $product_(i in I) X_(i)$. The surjectivity of $pi$ implies that
@@ -1650,7 +1644,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Let ${( X_(alpha) \, tau_(alpha) )}_(alpha in I)$ be a collection of topological spaces. Let $X = product_(alpha in I) X_(alpha)$ and $pi_(alpha) : X arrow.r X_(alpha)$ be the projections. The #strong[product] of ${( X_(alpha) \, tau_(alpha) )}_(alpha in I)$ is the set $X$ equiped with the topology #statement-link(<generated-topology>)[generated] by
 
   $
-    {pi_(alpha)^(- 1) ( U_(alpha) ) subset.eq product_(alpha in I) X_(alpha) mid(bar.v) U_(alpha)  in tau_(alpha)  upright(" for some ") alpha in I}\,
+    {pi_(alpha)^(- 1) ( U_(alpha) ) subset.eq product_(alpha in I) X_(alpha) mid(bar.v) U_(alpha) in tau_(alpha) upright(" for some ") alpha in I}\,
   $
 
   which is called #strong[product topology].
@@ -1662,7 +1656,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Let ${( X_(alpha) \, tau_(alpha) )}_(alpha in I)$ be a collection of topological spaces. The #strong[natural subbasis] of the product topology on $product_(alpha in I) X_(alpha)$ is the collection of sets
 
   $
-    {pi_(alpha)^(- 1) ( U_(alpha) ) subset.eq product_(alpha in I) X_(alpha) mid(bar.v) U_(alpha)  in tau_(alpha)  upright(" for some ") alpha in I} .
+    {pi_(alpha)^(- 1) ( U_(alpha) ) subset.eq product_(alpha in I) X_(alpha) mid(bar.v) U_(alpha) in tau_(alpha) upright(" for some ") alpha in I} .
   $
 
   The #strong[natural basis] of the product topology on $product_(alpha in I) X_(alpha)$ is the base generated by the natural subbasis, which are precisely sets of the form
@@ -1671,7 +1665,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
     product_(alpha in I) U_(alpha)\,
   $
 
-  where $U_(alpha)  in tau_(alpha)$ for all $alpha in I$ and $U_(alpha) = X_(alpha)$ for all but finitely many $alpha in I$.
+  where $U_(alpha) in tau_(alpha)$ for all $alpha in I$ and $U_(alpha) = X_(alpha)$ for all but finitely many $alpha in I$.
 
 ] <basis-of-product-topology>
 
@@ -1683,10 +1677,10 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
     x =(x_(alpha))_(alpha in I)in product_(alpha in I) X_(alpha)\,
   $
 
-  and $cal(V)_(alpha) = (V_(alpha\,j_(alpha)))_(j_(alpha)  in J_(alpha))$ is a neighborhood basis of $x_(alpha)$ in $X_(alpha)$ for each $alpha in I$, then the collection
+  and $cal(V)_(alpha) = (V_(alpha\,j_(alpha)))_(j_(alpha) in J_(alpha))$ is a neighborhood basis of $x_(alpha)$ in $X_(alpha)$ for each $alpha in I$, then the collection
 
   $
-    cal(N)_(x) = {product_(alpha in I) U_(alpha) mid(bar.v) U_(alpha)  in cal(V)_(alpha)  union { X_(alpha) } \, upright(" and ") U_(alpha) = X_(alpha)  upright(" for all but finitely many ") alpha in I}
+    cal(N)_(x) = {product_(alpha in I) U_(alpha) mid(bar.v) U_(alpha) in cal(V)_(alpha) union { X_(alpha) } \, upright(" and ") U_(alpha) = X_(alpha) upright(" for all but finitely many ") alpha in I}
   $
 
   is a neighborhood basis of $x$ in $product_(alpha in I) X_(alpha)$.
@@ -1698,7 +1692,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Let ${( X_(alpha) \, tau_(alpha) )}_(alpha in I)$ be a collection of topological spaces and $(product_(alpha in I) X_(alpha) \, tau)$ be the product space. Then the projections
 
   $
-    op("pr")_(alpha) : product_(alpha in I) X_(alpha)  arrow.r X_(alpha)
+    op("pr")_(alpha) : product_(alpha in I) X_(alpha) arrow.r X_(alpha)
   $
 
   are #statement-link(<open-map>)[open maps] for all $alpha in I$.
@@ -1722,10 +1716,10 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Then we have
 
   $
-    "pr"_(alpha) (U) & = union.big_(j in J) "pr"_(alpha)  (inter.big_(k = 1)^(n_(j)) "pr"_(alpha_(k\,j))^(- 1) (U_(k\,j)))\
-    & = union.big_(j in J) "pr"_(alpha)  (inter.big_(k = 1)^(n_(j)) product_(alpha in I) V_(alpha\,k\,j))\
-    & = union.big_(j in J) "pr"_(alpha)  (product_(alpha in I) inter.big_(k = 1)^(n_(j)) V_(alpha\,k\,j))\
-    & = union.big_(j in J) inter.big_(k = 1)^(n_(j)) V_(alpha\,k\,j) in tau_(alpha) .
+    "pr"_(alpha) (U) & = union.big_(j in J) "pr"_(alpha) (inter.big_(k = 1)^(n_(j)) "pr"_(alpha_(k\,j))^(- 1) (U_(k\,j))) \
+                     & = union.big_(j in J) "pr"_(alpha) (inter.big_(k = 1)^(n_(j)) product_(alpha in I) V_(alpha\,k\,j)) \
+                     & = union.big_(j in J) "pr"_(alpha) (product_(alpha in I) inter.big_(k = 1)^(n_(j)) V_(alpha\,k\,j)) \
+                     & = union.big_(j in J) inter.big_(k = 1)^(n_(j)) V_(alpha\,k\,j) in tau_(alpha) .
   $
 
 ]
@@ -1748,11 +1742,11 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 
 #proposition[
 
-  Suppose $(pi_(i) : X_(i)  arrow.r Y_(i))$ is a family of open maps between topological spaces. Define
+  Suppose $(pi_(i) : X_(i) arrow.r Y_(i))$ is a family of open maps between topological spaces. Define
 
   $
-    pi : product_(i in I) X_(i) & arrow.r product_(i in I) Y_(i)\,\
-    (x_(i))_(i in I) & mapsto(pi_(i) (x_(i)))_(i in I)
+    pi : product_(i in I) X_(i) & arrow.r product_(i in I) Y_(i)\, \
+               (x_(i))_(i in I) & mapsto(pi_(i) (x_(i)))_(i in I)
   $
 
   If all but finitely many $pi_(i)$ are surjective, then $pi$ is an open map.
@@ -1767,7 +1761,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
     B = product_(i in I) U_(i)\,
   $
 
-  where $U_(i)  in tau_(i)$ for all $alpha in I$ and $U_(i) = X_(i)$ for all but finitely many $alpha in I$. We have
+  where $U_(i) in tau_(i)$ for all $alpha in I$ and $U_(i) = X_(i)$ for all but finitely many $alpha in I$. We have
 
   $
     pi(B) & = pi (product_(i in I) U_(i) ) = product_(i in I) pi_(i) (U_(i))
@@ -1779,7 +1773,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 
 #proposition[Closure of Product of Subsets][
 
-  Let $(X_(i))_(i in I)$ be a family of topological spaces, and let $A_(i)  subset.eq X_(i)$ for each $i in I$. Equip $product_(i in I) X_(i)$ with the product topology. Then
+  Let $(X_(i))_(i in I)$ be a family of topological spaces, and let $A_(i) subset.eq X_(i)$ for each $i in I$. Equip $product_(i in I) X_(i)$ with the product topology. Then
 
   $
     overline(product_(i in I) A_(i)) = product_(i in I) overline(A_(i))\,
@@ -1791,10 +1785,10 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 
 #proof[
 
-  First, since $A_(i)  subset.eq overline(A_(i))$ for each $i in I$, we have
+  First, since $A_(i) subset.eq overline(A_(i))$ for each $i in I$, we have
 
   $
-    product_(i in I) A_(i)  subset.eq product_(i in I) overline(A_(i)) .
+    product_(i in I) A_(i) subset.eq product_(i in I) overline(A_(i)) .
   $
 
   Moreover, $product_(i in I) overline(A_(i))$ is closed in $product_(i in I) X_(i)$, because each $overline(A_(i))$ is closed in $X_(i)$, and arbitrary products of closed sets are closed in the product topology. Hence
@@ -1815,19 +1809,19 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
     product_(i in I) U_(i)\,
   $
 
-  where each $U_(i)  subset.eq X_(i)$ is open and $U_(i) = X_(i)$ for all but finitely many $i$, there exists a basic open set $product_(i in I) U_(i)$ such that
+  where each $U_(i) subset.eq X_(i)$ is open and $U_(i) = X_(i)$ for all but finitely many $i$, there exists a basic open set $product_(i in I) U_(i)$ such that
 
   $
-    x in product_(i in I) U_(i)  subset.eq U .
+    x in product_(i in I) U_(i) subset.eq U .
   $
 
   Let
 
   $
-    F = { i in I : U_(i)  eq.not X_(i) } .
+    F = { i in I : U_(i) eq.not X_(i) } .
   $
 
-  Then $F$ is finite. For each $i in F$, we have $x_(i)  in U_(i)$ and $x_(i)  in overline(A_(i))$, which implies $U_(i)  inter A_(i)  eq.not nothing$. Hence, for each $i in F$, we can choose $a_(i)  in U_(i)  inter A_(i)$. For each $i in I - F$, we can choose $a_(i)  in A_(i) = U_(i)  inter A_(i)$. Then we have
+  Then $F$ is finite. For each $i in F$, we have $x_(i) in U_(i)$ and $x_(i) in overline(A_(i))$, which implies $U_(i) inter A_(i) eq.not nothing$. Hence, for each $i in F$, we can choose $a_(i) in U_(i) inter A_(i)$. For each $i in I - F$, we can choose $a_(i) in A_(i) = U_(i) inter A_(i)$. Then we have
 
   $
     a =(a_(i))_(i in I)in product_(i in I) A_(i)
@@ -1836,7 +1830,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   and also
 
   $
-    a in product_(i in I) U_(i)  subset.eq U .
+    a in product_(i in I) U_(i) subset.eq U .
   $
 
   Thus every open neighbourhood $U$ of $x$ intersects $product_(i in I) A_(i)$, so $x in overline(product_(i in I) A_(i))$. Therefore
@@ -1858,7 +1852,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Let ${( X_(alpha) \, tau_(alpha) )}_(alpha in I)$ be a collection of topological spaces. The #strong[box topology] on the Cartesian product $product_(alpha in I) X_(alpha)$ is the topology generated by the base
 
   $
-    {product_(alpha in I) U_(alpha)  divides U_(alpha)  in tau_(alpha)  upright(" for each ") alpha in I} .
+    {product_(alpha in I) U_(alpha) divides U_(alpha) in tau_(alpha) upright(" for each ") alpha in I} .
   $
 
 ]
@@ -1868,10 +1862,10 @@ For finite product, the product topology and the box topology coincide. However,
 === Disjoint Union Topology <disjoint-union-topology>
 #definition[Disjoint Union Topology][
 
-  Let ${( X_(alpha) \, tau_(alpha) )}_(alpha in I)$ be a collection of topological spaces. Let $X = union.sq_(alpha in I) X_(alpha)$ and $i_(alpha) : X_(alpha)  arrow.r X$ be the inclusions. The #strong[disjoint union] of ${( X_(alpha) \, tau_(alpha) )}_(alpha in I)$ is the set $X$ equiped with the following topology
+  Let ${( X_(alpha) \, tau_(alpha) )}_(alpha in I)$ be a collection of topological spaces. Let $X = union.sq_(alpha in I) X_(alpha)$ and $i_(alpha) : X_(alpha) arrow.r X$ be the inclusions. The #strong[disjoint union] of ${( X_(alpha) \, tau_(alpha) )}_(alpha in I)$ is the set $X$ equiped with the following topology
 
   $
-    tau := {U in 2^(X)  divides i_(alpha)^(- 1) ( U ) in tau_(alpha)  upright(" for any ") alpha in I}\,
+    tau := {U in 2^(X) divides i_(alpha)^(- 1) ( U ) in tau_(alpha) upright(" for any ") alpha in I}\,
   $
 
   which is called #strong[disjoint union topology].
@@ -1886,7 +1880,7 @@ For finite product, the product topology and the box topology coincide. However,
   #commutative_diagram(
     $
       { * } edge("r", c_(y), ->) edge("d", c_(x), #right, ->) & Y edge("d", ->) \
-      X edge("r", ->) & X or Y
+                                              X edge("r", ->) & X or Y
     $,
   )
 
@@ -1927,7 +1921,7 @@ For finite product, the product topology and the box topology coincide. However,
 
 #proof[
 
-  \(ii) $arrow.r.double.long$ (i). Let $(( X_(i) )_(i in I) \, ( f_(j\,i) : X_(i)  arrow.l X_(j) )_(i lt.eq j))$ be an inverse system of finite discrete spaces and
+  \(ii) $arrow.r.double.long$ (i). Let $(( X_(i) )_(i in I) \, ( f_(j\,i) : X_(i) arrow.l X_(j) )_(i lt.eq j))$ be an inverse system of finite discrete spaces and
 
   $
     X := varprojlim_(i in I) X_(i)
@@ -1935,16 +1929,16 @@ For finite product, the product topology and the box topology coincide. However,
 
   be the inverse limit of them.
 
-  - #emph[Compact:] Since each $X_(i)$ is finite, it is compact. According to @sufficient-condition-for-compactness, $product_(i in I) X_(i)$ is compact. For any $i lt.eq j$ in $I$, the graph of $f_(j i) : X_(j)  arrow.r X_(i)$ is
+  - #emph[Compact:] Since each $X_(i)$ is finite, it is compact. According to @sufficient-condition-for-compactness, $product_(i in I) X_(i)$ is compact. For any $i lt.eq j$ in $I$, the graph of $f_(j i) : X_(j) arrow.r X_(i)$ is
 
     $
-      Gamma_(j i) = {(x\,f_(j i) (x))divides x in X_(j) } subset.eq X_(j)  times X_(i) .
+      Gamma_(j i) = {(x\,f_(j i) (x))divides x in X_(j) } subset.eq X_(j) times X_(i) .
     $
 
-    Since $X_(j)  times X_(i)$ is a finite discrete space, any subset of it is closed. So $Gamma_(j i)$ is closed in $X_(j)  times X_(i)$. Consider the map
+    Since $X_(j) times X_(i)$ is a finite discrete space, any subset of it is closed. So $Gamma_(j i)$ is closed in $X_(j) times X_(i)$. Consider the map
 
     $
-      pi_(j\,i) : X & arrow.r X_(j)  times X_(i)\,\
+         pi_(j\,i) : X & arrow.r X_(j) times X_(i)\, \
       (x_(k))_(k in I) & mapsto(x_(j)\,x_(i)).
     $
 
@@ -2034,11 +2028,11 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
     is a neighborhood of $x$ in $X$. On the one hand, we have
 
     $
-      (N inter ( X - F )) inter(A - { x }) & = N inter(X - F)inter A inter(X - { x })\
-      & =(N inter A inter(X - { x }))inter(X - F)\
-      & =((N inter A)- { x })inter(X - F)\
-      & = F inter(X - F)\
-      & = nothing .
+      (N inter ( X - F )) inter(A - { x }) & = N inter(X - F)inter A inter(X - { x }) \
+                                           & =(N inter A inter(X - { x }))inter(X - F) \
+                                           & =((N inter A)- { x })inter(X - F) \
+                                           & = F inter(X - F) \
+                                           & = nothing .
     $
 
     On the other hand, since $x$ is a limit point of $A$ in $X$, and $N inter(X - F)$ is a neighborhood of $x$ in $X$, we have
@@ -2085,28 +2079,28 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 
 #proof[
 
-  + Let $K$ be a compact subset of $X$. Fixed some $x in X - K$. For any $y in K$, there exist open neighborhoods $U_(y)$ of $x$ and $V_(y)$ of $y$ such that $U_(y)  inter V_(y) = nothing$. ${ V_(y) }_(y in K)$ is an open cover of $K$. Since $K$ is compact, there exists a finite subcover ${ V_(y_(i)) }_(i = 1)^(n)$ of $K$. Let
+  + Let $K$ be a compact subset of $X$. Fixed some $x in X - K$. For any $y in K$, there exist open neighborhoods $U_(y)$ of $x$ and $V_(y)$ of $y$ such that $U_(y) inter V_(y) = nothing$. ${ V_(y) }_(y in K)$ is an open cover of $K$. Since $K$ is compact, there exists a finite subcover ${ V_(y_(i)) }_(i = 1)^(n)$ of $K$. Let
 
     $
-      U_(x) = inter.big_(i = 1)^(n)  U_(y_(i)) .
+      U_(x) = inter.big_(i = 1)^(n) U_(y_(i)) .
     $
 
-    Then $U_(x)$ is an open neighborhood of $x$ and $U_(x)  inter K = nothing$. Since $x$ is arbitrary, $X - K$ is open, which implies $K$ is closed.
+    Then $U_(x)$ is an open neighborhood of $x$ and $U_(x) inter K = nothing$. Since $x$ is arbitrary, $X - K$ is open, which implies $K$ is closed.
 
-  + Suppose $(x_(i))_(i = 1)^(oo)$ is a convergent sequence in $X$ and $x\,y$ are two limits of $(x_(i))_(i = 1)^(oo)$. Then there exist open neighborhoods $U$ of $x$ and $V$ of $y$ such that $U inter V = nothing$. Since $(x_(i))_(i = 1)^(oo)$ converges to $x$, there exists $N in NN$ such that $x_(i)  in U$ for all $i gt.eq N$. Since $(x_(i))_(i = 1)^(oo)$ converges to $y$, there exists $M in NN$ such that $x_(i)  in V$ for all $i gt.eq M$. Let $K = max { N\,M }$, then $x_(K)  in U inter V = nothing$, which is a contradiction. Therefore, the limit of $(x_(i))_(i = 1)^(oo)$ is unique.
+  + Suppose $(x_(i))_(i = 1)^(oo)$ is a convergent sequence in $X$ and $x\,y$ are two limits of $(x_(i))_(i = 1)^(oo)$. Then there exist open neighborhoods $U$ of $x$ and $V$ of $y$ such that $U inter V = nothing$. Since $(x_(i))_(i = 1)^(oo)$ converges to $x$, there exists $N in NN$ such that $x_(i) in U$ for all $i gt.eq N$. Since $(x_(i))_(i = 1)^(oo)$ converges to $y$, there exists $M in NN$ such that $x_(i) in V$ for all $i gt.eq M$. Let $K = max { N\,M }$, then $x_(K) in U inter V = nothing$, which is a contradiction. Therefore, the limit of $(x_(i))_(i = 1)^(oo)$ is unique.
 
   + Omitted.
 
-  + Since $X$ is Hausdorff, for every $y in Y$ there is a neighborhood $V_(y)$ of $y$ and a neighborhood $U_(y)$ of $x$ such that $U_(y)  inter V_(y) = nothing$. Note ${ V_(y) }_(y in Y)$ is an open cover of $Y$. By compactness of $Y$, there exists a finite subcover ${ V_(y_(j)) }_(j = 1)^(n)$ of $Y$. Let
+  + Since $X$ is Hausdorff, for every $y in Y$ there is a neighborhood $V_(y)$ of $y$ and a neighborhood $U_(y)$ of $x$ such that $U_(y) inter V_(y) = nothing$. Note ${ V_(y) }_(y in Y)$ is an open cover of $Y$. By compactness of $Y$, there exists a finite subcover ${ V_(y_(j)) }_(j = 1)^(n)$ of $Y$. Let
 
     $
-      U = inter.big_(j = 1)^(n)  U_(y_(j))\,#h(2em) V = union.big_(j = 1)^(n)  V_(y_(j)) .
+      U = inter.big_(j = 1)^(n) U_(y_(j))\,#h(2em) V = union.big_(j = 1)^(n) V_(y_(j)) .
     $
 
-    Then $x in U$ and $Y subset.eq V$. Since $U_(y)  inter V_(y) = nothing$, we have
+    Then $x in U$ and $Y subset.eq V$. Since $U_(y) inter V_(y) = nothing$, we have
 
     $
-      V = union.big_(j = 1)^(n)  V_(y_(j)) subset.eq union.big_(j = 1)^(n)  (X - U_(y_(j))) = X - inter.big_(j = 1)^(n)  U_(y_(j)) = X - U\,
+      V = union.big_(j = 1)^(n) V_(y_(j)) subset.eq union.big_(j = 1)^(n) (X - U_(y_(j))) = X - inter.big_(j = 1)^(n) U_(y_(j)) = X - U\,
     $
 
     which means $U inter V = nothing$ and we complete the proof.
@@ -2161,10 +2155,10 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 
 #proof[
 
-  Let $X$ be a compact Hausdorff topological space and let $A$ and $B$ be disjoint closed sets in $X$. By @sufficient-condition-for-compactness, the compactness of $X$ implies the compactness of $A$ and $B$. By @properties-of-hausdorff-space, for any $y in B$ there exists an open set $U_(y)$ containing $X$ and an open neighborhood $V_(y)  in.rev y$ such that $U_(y)  inter V_(y) = nothing$. Since $B$ is compact, the open cover ${V_(y) }_(y in B)$ of $B$ has a finite subcover ${ V_(y_(j)) }_(j = 1)^(n)$. The open sets
+  Let $X$ be a compact Hausdorff topological space and let $A$ and $B$ be disjoint closed sets in $X$. By @sufficient-condition-for-compactness, the compactness of $X$ implies the compactness of $A$ and $B$. By @properties-of-hausdorff-space, for any $y in B$ there exists an open set $U_(y)$ containing $X$ and an open neighborhood $V_(y) in.rev y$ such that $U_(y) inter V_(y) = nothing$. Since $B$ is compact, the open cover ${V_(y) }_(y in B)$ of $B$ has a finite subcover ${ V_(y_(j)) }_(j = 1)^(n)$. The open sets
 
   $
-    U = inter.big_(j = 1)^(n)  U_(y_(j)) supset.eq A\,#h(2em) V = union.big_(j = 1)^(n)  V_(y_(j)) supset.eq B\,
+    U = inter.big_(j = 1)^(n) U_(y_(j)) supset.eq A\,#h(2em) V = union.big_(j = 1)^(n) V_(y_(j)) supset.eq B\,
   $
 
   are then disjoint open sets, proving that $X$ is normal.
@@ -2204,21 +2198,21 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 
 #proof[
 
-  Let $X$ be a second-countable space with a countable base $cal(B)$. For any $x in X$, and any neighborhood $N in cal(N)(x)$, there exists an open set $B_(N)  in cal(B)$ such that $x in B_(N)  subset.eq N$. Hence
+  Let $X$ be a second-countable space with a countable base $cal(B)$. For any $x in X$, and any neighborhood $N in cal(N)(x)$, there exists an open set $B_(N) in cal(B)$ such that $x in B_(N) subset.eq N$. Hence
 
   $
-    R_(x) := {B_(N)  divides N in cal(N) ( x )} subset.eq cal(B)
+    R_(x) := {B_(N) divides N in cal(N) ( x )} subset.eq cal(B)
   $
 
   is a countable #statement-link(<neighborhood-base>)[neighborhood base] at $x$. Therefore $X$ is first-countable.
 
-  For any $B in cal(B)$, there exists $x_(B)  in B$. Hence
+  For any $B in cal(B)$, there exists $x_(B) in B$. Hence
 
   $
-    D := { x_(B)  divides B in cal(B) }
+    D := { x_(B) divides B in cal(B) }
   $
 
-  is a countable subset of $X$. To see $D$ is dense in $X$, for any point $x in X$ and for any neighborhood $N in cal(N)(x)$, we have $x_(B_(N)) in B_(N)  inter D subset.eq N inter D$. Therefore $D$ is dense in $X$.
+  is a countable subset of $X$. To see $D$ is dense in $X$, for any point $x in X$ and for any neighborhood $N in cal(N)(x)$, we have $x_(B_(N)) in B_(N) inter D subset.eq N inter D$. Therefore $D$ is dense in $X$.
 
 ]
 
@@ -2230,7 +2224,7 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 
 #proof[
 
-  Let $cal(B)$ be a countable base of $X$. We show that ${ f(B)divides B in cal(B) }$ is a countable base of $Y$. Since $f$ is surjective, for any $y in Y$, there exists $x in X$ such that $f(x)= y$. Since $cal(B)$ is a base of $X$, for any neighborhood $N$ of $x$ in $X$, there exists $B_(N)  in cal(B)$ such that $x in B_(N)  subset.eq N$. Since $f$ is an open map, $f(B_(N))$ is an open neighborhood of $y$ in $Y$. Moreover, since $f(B_(N))subset.eq f(N)$, we have
+  Let $cal(B)$ be a countable base of $X$. We show that ${ f(B)divides B in cal(B) }$ is a countable base of $Y$. Since $f$ is surjective, for any $y in Y$, there exists $x in X$ such that $f(x)= y$. Since $cal(B)$ is a base of $X$, for any neighborhood $N$ of $x$ in $X$, there exists $B_(N) in cal(B)$ such that $x in B_(N) subset.eq N$. Since $f$ is an open map, $f(B_(N))$ is an open neighborhood of $y$ in $Y$. Moreover, since $f(B_(N))subset.eq f(N)$, we have
 
   $
     y = f(x)in f(B_(N))subset.eq f(N).
@@ -2340,7 +2334,7 @@ $
 
 #proof[
 
-  \(i) $arrow.r.double$ (ii): Let ${ U_(alpha) }_(alpha in I)$ be an open cover of $K$ in $X$. Then ${ U_(alpha)  inter K }$ is an open cover of $K$ in $K$. Since $K$ is compact, there exists a finite subcover ${ U_(alpha_(i)) inter K }_(i = 1)^(n)$ of $K$. \ (ii) $arrow.r.double$ (i): Let ${ V_(alpha) }$ be an open cover of $K$. Then ${ V_(alpha) }$ restricts to a collection of sets ${ V_(alpha)  inter K }$ open in $K$ that still covers $K$. Since ${ V_(alpha) }$ has a finite subcover ${ V_(alpha_(i)) }_(i = 1)^(n)$ that covers $K$, ${ V_(alpha_(i)) inter K }_(i = 1)^(n)$ is a finite subcover of $K$.
+  \(i) $arrow.r.double$ (ii): Let ${ U_(alpha) }_(alpha in I)$ be an open cover of $K$ in $X$. Then ${ U_(alpha) inter K }$ is an open cover of $K$ in $K$. Since $K$ is compact, there exists a finite subcover ${ U_(alpha_(i)) inter K }_(i = 1)^(n)$ of $K$. \ (ii) $arrow.r.double$ (i): Let ${ V_(alpha) }$ be an open cover of $K$. Then ${ V_(alpha) }$ restricts to a collection of sets ${ V_(alpha) inter K }$ open in $K$ that still covers $K$. Since ${ V_(alpha) }$ has a finite subcover ${ V_(alpha_(i)) }_(i = 1)^(n)$ that covers $K$, ${ V_(alpha_(i)) inter K }_(i = 1)^(n)$ is a finite subcover of $K$.
 
 ]
 
@@ -2372,7 +2366,7 @@ we see that compactness is an inherent notion to the topological space and does 
     A times { b } subset.eq (U_((a_(1) \, b)) union dots.h union U_((a_(n) \, b))) times (V_((a_(1) \, b)) inter dots.h inter V_((a_(n) \, b))) subset.eq W
   $
 
-  Thus for every $b in B$ there exists opens $U_(b)  subset.eq X$ and $V_(b)  subset.eq Y$ such that $A times { b } subset.eq U_(b)  times V_(b)  subset.eq W$. As above there exist a finite number $b_(1)\,dots.h\,b_(m)$ such that $B subset.eq V_(b_(1)) union dots.h union V_(b_(m))$. Then we win because $A times B subset.eq (U_(b_(1)) inter dots.h inter U_(b_(m))) times (V_(b_(1)) union dots.h union V_(b_(m)))$.
+  Thus for every $b in B$ there exists opens $U_(b) subset.eq X$ and $V_(b) subset.eq Y$ such that $A times { b } subset.eq U_(b) times V_(b) subset.eq W$. As above there exist a finite number $b_(1)\,dots.h\,b_(m)$ such that $B subset.eq V_(b_(1)) union dots.h union V_(b_(m))$. Then we win because $A times B subset.eq (U_(b_(1)) inter dots.h inter U_(b_(m))) times (V_(b_(1)) union dots.h union V_(b_(m)))$.
 
 ]
 
@@ -2402,7 +2396,7 @@ we see that compactness is an inherent notion to the topological space and does 
     M = {( x \, J ) divides x in inter.big_(i in J) U_(i)^(complement) \, J in Z}
   $
 
-  If $(x\,J)in.not M$, then $x in U_(i)$ for some $i in J$. Hence $U_(i)  times U_({ i }) subset.eq X times Z$ is an open subset containing $(x\,J)$ and not intersecting $M$. Hence $M$ is closed. The projection of $M$ to $Z$ is $Z - { I }$ which is not closed. Hence $X times Z arrow.r Z$ is not closed.
+  If $(x\,J)in.not M$, then $x in U_(i)$ for some $i in J$. Hence $U_(i) times U_({ i }) subset.eq X times Z$ is an open subset containing $(x\,J)$ and not intersecting $M$. Hence $M$ is closed. The projection of $M$ to $Z$ is $Z - { I }$ which is not closed. Hence $X times Z arrow.r Z$ is not closed.
 
   Assume $X$ is compact. Let $Z$ be a topological space. Let $M subset.eq X times Z$ be any closed set. Let $z in Z$ be a point which is not in $op("pr")_(2) (M)$. By the @tube-lemma, there exists an open $U subset.eq Z$ such that $X times U$ is contained in the complement of $M$. Hence $op("pr")_(2) (M)$ is closed.
 
@@ -2423,25 +2417,25 @@ we see that compactness is an inherent notion to the topological space and does 
     For every $x in X$, since $x$ is not a limit point of $A$, there exists an open neighborhood $U_(x)$ of $x$ in $X$ such that
 
     $
-      U_(x)  inter(A - { x })= nothing .
+      U_(x) inter(A - { x })= nothing .
     $
 
-    Note $U_(x)  inter(A - { x })=(U_(x)  inter A)- { x }$. This means
+    Note $U_(x) inter(A - { x })=(U_(x) inter A)- { x }$. This means
 
     $
-      U_(x)  inter A subset.eq { x } .
+      U_(x) inter A subset.eq { x } .
     $
 
-    Note that ${ U_(x) }_(x in A)$ is an open cover of $A$, there exist a finite number of points $x_(1)\,dots.h.c\,x_(n)  in A$ such that
+    Note that ${ U_(x) }_(x in A)$ is an open cover of $A$, there exist a finite number of points $x_(1)\,dots.h.c\,x_(n) in A$ such that
 
     $
-      A subset.eq union.big_(i = 1)^(n)  U_(x_(i)) .
+      A subset.eq union.big_(i = 1)^(n) U_(x_(i)) .
     $
 
     Thus
 
     $
-      A subset.eq A inter union.big_(i = 1)^(n)  U_(x_(i)) = union.big_(i = 1)^(n) (A inter U_(x_(i)))subset.eq union.big_(i = 1)^(n) { x_(i) } = { x_(1)\,dots.h.c\,x_(n) }\,
+      A subset.eq A inter union.big_(i = 1)^(n) U_(x_(i)) = union.big_(i = 1)^(n) (A inter U_(x_(i)))subset.eq union.big_(i = 1)^(n) { x_(i) } = { x_(1)\,dots.h.c\,x_(n) }\,
     $
 
     which contradicts the assumption that $A$ is infinite. Therefore, $A$ has at least one limit point in $X$.
@@ -2468,7 +2462,7 @@ we see that compactness is an inherent notion to the topological space and does 
 
 #proof[
 
-  + Let $X$ be a compact topological space and $A$ be a closed subset of $X$. Suppose ${ U_(alpha) }$ is collection of open sets that covers $A$. Then ${ U_(alpha) } union { X - A }$ is an open cover of $X$. Since $X$ is compact, there exists a finite subcover ${ U_(alpha_(i)) }_(i = 1)^(n)  union {(X - A)}$ that covers $X$. Then ${ U_(alpha_(i)) }_(i = 1)^(n)$ is a finite subcover of $A$. Therefore, $A$ is compact.
+  + Let $X$ be a compact topological space and $A$ be a closed subset of $X$. Suppose ${ U_(alpha) }$ is collection of open sets that covers $A$. Then ${ U_(alpha) } union { X - A }$ is an open cover of $X$. Since $X$ is compact, there exists a finite subcover ${ U_(alpha_(i)) }_(i = 1)^(n) union {(X - A)}$ that covers $X$. Then ${ U_(alpha_(i)) }_(i = 1)^(n)$ is a finite subcover of $A$. Therefore, $A$ is compact.
 
 ]
 
@@ -2512,19 +2506,19 @@ we see that compactness is an inherent notion to the topological space and does 
 
 #proposition[Properties of Locally Compact Space][
 
-  Suppose $X_(1)\,X_(2)\,dots.h.c\,X_(n)$ are locally compact spaces. Then the product space $X_(1)  times X_(2)  times dots.h.c times X_(n)$ is locally compact.
+  Suppose $X_(1)\,X_(2)\,dots.h.c\,X_(n)$ are locally compact spaces. Then the product space $X_(1) times X_(2) times dots.h.c times X_(n)$ is locally compact.
 
 ] <properties-of-locally-compact-space>
 
 #proof[
 
-  Fix $x =(x_(1)\,x_(2)\,dots.h.c\,x_(n))in X_(1)  times X_(2)  times dots.h.c times X_(n)$. For each $i = 1\,2\,dots.h.c\,n$, since $X_(i)$ is locally compact, there exists an open set $U_(i)$ and a compact set $K_(i)$ such that
+  Fix $x =(x_(1)\,x_(2)\,dots.h.c\,x_(n))in X_(1) times X_(2) times dots.h.c times X_(n)$. For each $i = 1\,2\,dots.h.c\,n$, since $X_(i)$ is locally compact, there exists an open set $U_(i)$ and a compact set $K_(i)$ such that
 
   $
-    x_(i)  in U_(i)  subset.eq K_(i) .
+    x_(i) in U_(i) subset.eq K_(i) .
   $
 
-  Let $U = U_(1)  times U_(2)  times dots.h.c times U_(n)$ and $K = K_(1)  times K_(2)  times dots.h.c times K_(n)$. By Tychonoff's theorem, $K$ is compact. Thus $U$ is an open neighborhood of $(x_(1)\,x_(2)\,dots.h.c\,x_(n))$ and $K$ is a compact neighborhood of $(x_(1)\,x_(2)\,dots.h.c\,x_(n))$. Hence the product space is locally compact.
+  Let $U = U_(1) times U_(2) times dots.h.c times U_(n)$ and $K = K_(1) times K_(2) times dots.h.c times K_(n)$. By Tychonoff's theorem, $K$ is compact. Thus $U$ is an open neighborhood of $(x_(1)\,x_(2)\,dots.h.c\,x_(n))$ and $K$ is a compact neighborhood of $(x_(1)\,x_(2)\,dots.h.c\,x_(n))$. Hence the product space is locally compact.
 
 ]
 
@@ -2553,23 +2547,23 @@ we see that compactness is an inherent notion to the topological space and does 
 
   + $f$ is a closed map and for any $y in Y$, $f^(- 1) (y)$ is compact.
 
-  + For any topological space $Z$ and any continuous map $g : Z arrow.r Y$, the map $f' : X times_(Y)  Z arrow.r Z$ defined by $f'(x\,z)= z$ is a closed map.
+  + For any topological space $Z$ and any continuous map $g : Z arrow.r Y$, the map $f' : X times_(Y) Z arrow.r Z$ defined by $f'(x\,z)= z$ is a closed map.
 
     #commutative_diagram(
-    $
-      X times_(Y)  Z edge("r", f', ->) edge("d", g', #right, ->) & Z edge("d", g, ->) \
-      X edge("r", f, #right, ->) & Y
-    $,
-  )
+      $
+        X times_(Y) Z edge("r", f', ->) edge("d", g', #right, ->) & Z edge("d", g, ->) \
+                                       X edge("r", f, #right, ->) & Y
+      $,
+    )
 
   + For any topological space $Z$, the map $f times op("id")_(Z) : X times Z arrow.r Y times Z$ is a closed map.
 
     #commutative_diagram(
-    $
-      X edge("d", f, #right, ->) & X times Z edge("r", ->) edge("l", ->) edge("d", f times op("id")_(Z), ->) & Z edge("d", op("id")_(Z), ->) \
-      Y & Y times Z edge("r", ->) edge("l", ->) & Z
-    $,
-  )
+      $
+        X edge("d", f, #right, ->) & X times Z edge("r", ->) edge("l", ->) edge("d", f times op("id")_(Z), ->) & Z edge("d", op("id")_(Z), ->) \
+        Y & Y times Z edge("r", ->) edge("l", ->) & Z
+      $,
+    )
 
   + $f$ is a closed and proper map.
 
@@ -2577,7 +2571,7 @@ we see that compactness is an inherent notion to the topological space and does 
 
 #proof[
 
-  \(iv)$arrow.r.double.long$(i): Suppose $f$ is proper. For any $y in Y$, since ${ y }$ is compact, $f^(- 1) (y)$ is compact. \ (ii)$arrow.r.double.long$(iii): Take $g : Y times Z arrow.r Y$ to be the projection. \ (iii)$arrow.r.double.long$(iv): First we show $f$ is closed. By taking $Z = { * }$, $f$ can be identified with the map $X times { * } arrow.r Y times { * }$ which is assumed closed. Choose any compact subset $K subset.eq Y$. Let $Z$ be any topological space. Because $Z times X arrow.r Z times Y$ is closed we see the map $Z times f^(- 1) (K)arrow.r Z times K quad$ is closed $quad$ (if $quad T quad$ is closed in $Z times f^(- 1) (K)$, write $T = Z times f^(- 1) (K)inter T'$ for some closed $T'  subset.eq Z times X$ ). Because $K$ is compact, $K times Z arrow.r Z$ is closed by @equivalent-characterization-of-compactness. Hence the composition $Z times f^(- 1) (K)arrow.r Z times K arrow.r Z$ is closed and therefore $f^(- 1) (K)$ must be compact by @equivalent-characterization-of-compactness again.
+  \(iv)$arrow.r.double.long$(i): Suppose $f$ is proper. For any $y in Y$, since ${ y }$ is compact, $f^(- 1) (y)$ is compact. \ (ii)$arrow.r.double.long$(iii): Take $g : Y times Z arrow.r Y$ to be the projection. \ (iii)$arrow.r.double.long$(iv): First we show $f$ is closed. By taking $Z = { * }$, $f$ can be identified with the map $X times { * } arrow.r Y times { * }$ which is assumed closed. Choose any compact subset $K subset.eq Y$. Let $Z$ be any topological space. Because $Z times X arrow.r Z times Y$ is closed we see the map $Z times f^(- 1) (K)arrow.r Z times K quad$ is closed $quad$ (if $quad T quad$ is closed in $Z times f^(- 1) (K)$, write $T = Z times f^(- 1) (K)inter T'$ for some closed $T' subset.eq Z times X$ ). Because $K$ is compact, $K times Z arrow.r Z$ is closed by @equivalent-characterization-of-compactness. Hence the composition $Z times f^(- 1) (K)arrow.r Z times K arrow.r Z$ is closed and therefore $f^(- 1) (K)$ must be compact by @equivalent-characterization-of-compactness again.
 
 ]
 
@@ -2770,7 +2764,7 @@ This suggests us to study sequences in metric spaces since limits of sequences i
     lim_(n arrow.r oo) d(x_(n)\,x)= 0\,
   $
 
-  then $x$ is called the #strong[limit] of ${ x_(n) }$, denoted as $lim_(x arrow.r oo) x_(n) = x$ or $x_(n)  arrow.r x(n arrow.r oo)$.
+  then $x$ is called the #strong[limit] of ${ x_(n) }$, denoted as $lim_(x arrow.r oo) x_(n) = x$ or $x_(n) arrow.r x(n arrow.r oo)$.
 
 ] <metric-space-limit>
 
@@ -2782,7 +2776,7 @@ This suggests us to study sequences in metric spaces since limits of sequences i
 
   + ${ x_(n) }$ is bounded,
 
-  + if $x_(n)  arrow.r x$, then any subsequence of ${ x_(n) }$ also converges to $x$.
+  + if $x_(n) arrow.r x$, then any subsequence of ${ x_(n) }$ also converges to $x$.
 
 ] <properties-of-convergent-sequences>
 
@@ -2791,7 +2785,7 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   Given a metric space $(X\,d)$, the metric $d : X times X arrow.r RR$ is continuous, that is,
 
   $
-    x_(n)  arrow.r x\,y_(n)  arrow.r y arrow.r.double.long d(x_(n)\,y_(n))arrow.r d(x\,y).
+    x_(n) arrow.r x\,y_(n) arrow.r y arrow.r.double.long d(x_(n)\,y_(n))arrow.r d(x\,y).
   $
 
 ] <continuity-of-metric>
@@ -2889,8 +2883,8 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   + Lipschitz Continuity: the function
 
     $
-      d(dot.op\,S): X & arrow.r RR_(gt.eq 0)\
-      x & mapsto d(x\,S).
+      d(dot.op\,S): X & arrow.r RR_(gt.eq 0) \
+                    x & mapsto d(x\,S).
     $
 
     is $1$-Lipschitz continuous. That is,
@@ -2948,13 +2942,13 @@ This suggests us to study sequences in metric spaces since limits of sequences i
 
 #proof[
 
-  Let ${ x_(n) }$ be a Cauchy sequence in $X$. Since $S$ is dense in $X$, for any $n in NN$, there exsits $y_(n)  in S$ such that $d(x_(n)\,y_(n))< 1 / n$. Note that
+  Let ${ x_(n) }$ be a Cauchy sequence in $X$. Since $S$ is dense in $X$, for any $n in NN$, there exsits $y_(n) in S$ such that $d(x_(n)\,y_(n))< 1 / n$. Note that
 
   $
     d(y_(n)\,y_(m))lt.eq d(y_(n)\,x_(n))+ d(x_(n)\,x_(m))+ d(x_(m)\,y_(m))< d(x_(n)\,x_(m))+ 2 / n + 2 / m
   $
 
-  We see ${ y_(n) }$ is a Cauchy sequence in $S$ and converges to some $y in X$. Since $d(x_(n)\,y_(n))arrow.r 0$, we have $x_(n)  arrow.r y$.
+  We see ${ y_(n) }$ is a Cauchy sequence in $S$ and converges to some $y in X$. Since $d(x_(n)\,y_(n))arrow.r 0$, we have $x_(n) arrow.r y$.
 
 ]
 
@@ -2964,16 +2958,16 @@ This suggests us to study sequences in metric spaces since limits of sequences i
 
   #commutative_diagram(
     $
-      I (hat(X)) edge("rr", I (hat(f)), "-->") &  & I(Y) \
-      & X edge("lu", iota, ->) edge("ru", f, #right, ->) &
+      I (hat(X)) edge("rr", I (hat(f)), "-->") &                                                  & I(Y) \
+                                               & X edge("lu", iota, ->) edge("ru", f, #right, ->) &     
     $,
   )
 
   #strong[$bullet$ Explicit construction] \ The existence of the completion of $(X\,d)$ can be proved by explicit construction. Denote by $op("CauSeq")[X]$ the set of all Cauchy sequences in $X$. Define a map
 
   $
-    d_(c) : op("CauSeq")[X]times op("CauSeq")[X] & arrow.r RR_(gt.eq 0)\
-    ({ x_(n) } \, { y_(n) }) & mapsto lim_(n arrow.r oo) d(x_(n)\,y_(n)).
+    d_(c) : op("CauSeq")[X]times op("CauSeq")[X] & arrow.r RR_(gt.eq 0) \
+                        ({ x_(n) } \, { y_(n) }) & mapsto lim_(n arrow.r oo) d(x_(n)\,y_(n)).
   $
 
   Since
@@ -2993,15 +2987,15 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   The pseudometric $d_(c)$ induces a metric $hat(d) := d_(c)^(*)$ on $hat(X) := op("CauSeq")[X]\/tilde.op$
 
   $
-    hat(d) : hat(X) times hat(X) & arrow.r RR_(gt.eq 0)\
+      hat(d) : hat(X) times hat(X) & arrow.r RR_(gt.eq 0) \
     ([ {x_(n) } ] \, [ {y_(n) } ]) & mapsto lim_(n arrow.r oo) d(x_(n)\,y_(n)).
   $
 
   Define
 
   $
-    iota : X & arrow.r hat(X)\
-    x & mapsto[{x \, x \, x \, dots.h.c}].
+    iota : X & arrow.r hat(X) \
+           x & mapsto[{x \, x \, x \, dots.h.c}].
   $
 
   $iota$ is an isometry because
@@ -3045,14 +3039,14 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   - Let $Y$ be a complete metric space and $f : X arrow.r I(Y)$ be a morphism in $mathsf("Met")$. Define a map
 
     $
-      hat(f) : hat(X) & arrow.r Y\
-      [{x_(n) }] & mapsto lim_(n arrow.r oo) f(x_(n))
+      hat(f) : hat(X) & arrow.r Y \
+           [{x_(n) }] & mapsto lim_(n arrow.r oo) f(x_(n))
     $
 
     We can check that $hat(f)$ is well-defined. Suppose $[{x_(n) }]=[{y_(n) }]$, then $lim_(n arrow.r oo) d(x_(n)\,y_(n))= 0$. Since $f$ is a short map, we have
 
     $
-      d_(Y)  (hat(f) ([ {x_(n) } ]) \, hat(f) ([ {y_(n) } ])) & = d_(Y)  (lim_(n arrow.r oo) f ( x_(n) ) \, lim_(n arrow.r oo) f ( y_(n) ))\
+      d_(Y) (hat(f) ([ {x_(n) } ]) \, hat(f) ([ {y_(n) } ])) & = d_(Y) (lim_(n arrow.r oo) f ( x_(n) ) \, lim_(n arrow.r oo) f ( y_(n) ))\
       & = lim_(n arrow.r oo) d_(Y) (f(x_(n))\,f(y_(n)))\
       & lt.eq lim_(n arrow.r oo) d(x_(n)\,y_(n))= 0\,
     $
@@ -3060,9 +3054,9 @@ This suggests us to study sequences in metric spaces since limits of sequences i
     which implies $hat(f) ([ {x_(n) } ]) = hat(f) ([ {y_(n) } ])$. It is straightforward to check that $hat(f)$ is a short map. The commutative diagram holds because
 
     $
-      hat(f) compose iota(x) & = hat(f) ([ {x \, x \, x \, dots.h.c} ])\
-      & = lim_(n arrow.r oo) f(x)\
-      & = f(x).
+      hat(f) compose iota(x) & = hat(f) ([ {x \, x \, x \, dots.h.c} ]) \
+                             & = lim_(n arrow.r oo) f(x) \
+                             & = f(x).
     $
 
     Suppose there exists another short map $g : hat(X) arrow.r Y$ such that $g compose iota = f$. Then $g$ and $hat(f)$ coincide on $iota(X)$, which is dense in $hat(X)$. Since $g$ and $hat(f)$ are continuous, they must coincide on $hat(X)$. So $hat(f)$ is unique.
@@ -3074,7 +3068,7 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   A metric space $(X\,d)$ is said to be #strong[totally bounded] if for every $epsilon.alt > 0$, there exists a finite collection of open balls ${ B_(epsilon.alt) (x_(i))}_(i = 1)^(n)$ such that
 
   $
-    X subset.eq union.big_(i = 1)^(n)  B_(epsilon.alt) (x_(i))\,
+    X subset.eq union.big_(i = 1)^(n) B_(epsilon.alt) (x_(i))\,
   $
 
   where $B_(epsilon.alt) (x_(i))= { x in X divides d(x\,x_(i))< epsilon.alt }$.
@@ -3097,7 +3091,7 @@ A collection $cal(F)$ of sets is said to have the #strong[finite intersection pr
 
   + Every collection of closed sets in $X$ with the finite intersection property has a nonempty intersection.
 
-  + If $F_(1)  supset.eq F_(2)  supset.eq F_(3)  supset.eq dots.h$ is a decreasing sequence of nonempty closed sets in $X$, then $inter.big_(n = 1)^(oo)  F_(n)$ is nonempty.
+  + If $F_(1) supset.eq F_(2) supset.eq F_(3) supset.eq dots.h$ is a decreasing sequence of nonempty closed sets in $X$, then $inter.big_(n = 1)^(oo) F_(n)$ is nonempty.
 
   + $X$ is sequentially compact, i.e. every sequence in $X$ has a convergent subsequence.
 
