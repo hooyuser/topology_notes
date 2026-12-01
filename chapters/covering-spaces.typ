@@ -20,7 +20,7 @@
   Let $X$ be a topological space. A #strong[covering] of $X$ is a continuous map
 
   $
-    p : E arrow.r X
+    p : E --> X
   $
 
   such that there exists a discrete space $D$ and for every $x in X$ an open neighborhood $U subset.eq X$, such that $p^(- 1) (U)= union.sq.big_(d in D) V_(d)$ and $p\|_(V_(d)) : V_(d)  arrow.r U$ is a homeomorphism for every $d in D$. Such open neighborhood $U$ is called a #strong[fundamental neighborhood] for $x$. The open sets $V_(d)$ are called #strong[sheets].
@@ -43,8 +43,8 @@ A covering space is a fiber bundle with discrete fiber $D$, illustrated as follo
   Let $S^(1) = { z in CC divides\|z\|= 1 }$. The map
 
   $
-    p : RR & arrow.r S^(1)\
-    t & mapsto e^(2 pi i t)
+    p : RR & --> S^(1)\
+    t & mapsto.long e^(2 pi i t)
   $
 
   is a covering map, which wraps $RR$ around $S^(1)$.
@@ -74,8 +74,8 @@ Covering maps are local homeomorphisms, but the converse is not true in general.
   Let $S^(1) = { z in CC divides\|z\|= 1 }$. The map
 
   $
-    f : (0 \, 3 / 2) & arrow.r S^(1)\
-    t & mapsto e^(2 pi i t)
+    f : (0 \, 3 / 2) & --> S^(1)\
+    t & mapsto.long e^(2 pi i t)
   $
 
   is a sujective local homeomorphism, but not a covering map because fibers have different cardinalities:
@@ -153,8 +153,8 @@ The following proposition gives a sufficient condition for a local homeomorphism
   Let $mathsf("E")$ and $mathsf("B")$ be two groupoids. A functor $p : mathsf("E") arrow.r mathsf("B")$ is a #strong[covering of groupoid] if it is surjective on objects and for each object $e$ of $mathsf("E")$, the map
 
   $
-    p^(e) : op("St")(e) & arrow.r op("St")(p(e))\
-    (e arrow.r^(gamma) e') & mapsto (p ( e ) arrow.r^(p(gamma)) p ( e' ))
+    p^(e) : op("St")(e) & --> op("St")(p(e))\
+    (e -->^(gamma) e') & mapsto.long (p ( e ) -->^(p(gamma)) p ( e' ))
   $
 
   is a bijection. In this case, the preimage of $theta in op("St")(p(e))$ under $p^(e)$ is denoted by $tilde(theta)^(e)$.
@@ -191,8 +191,8 @@ In this chapter, we assume all group actions on topological spaces are continuou
   Consider the orbit map
 
   $
-    alpha_(x) : G & arrow.r X\,\
-    g & mapsto g dot.op x .
+    alpha_(x) : G & --> X\,\
+    g & mapsto.long g dot.op x .
   $
 
   Since the action is continuous, $alpha_(x)$ is continuous. Because $U$ is an open neighborhood of $x = alpha_(x) (1_(G))$, there exists an open neighborhood $W$ of $1_(G)$ in $G$ such that
@@ -274,8 +274,8 @@ In some literature, Hausdorff even actions are also called #strong[properly disc
   Define a map
 
   $
-    F : Gamma_(K) & arrow.r K times K\
-    g & mapsto(g e_(g)\,e_(g))
+    F : Gamma_(K) & --> K times K\
+    g & mapsto.long(g e_(g)\,e_(g))
   $
 
   We first claim that $F$ is injective. Indeed, suppose $F(g)= F(h)$ for some $g\,h in Gamma_(K)$. Then
@@ -335,7 +335,7 @@ In some literature, Hausdorff even actions are also called #strong[properly disc
   + Since the action is even, the quotient map
 
     $
-      p : E arrow.r Gamma without E
+      p : E --> Gamma without E
     $
 
     is a covering map. By part (i), $Gamma without E$ is Hausdorff. Hence $E$ is Hausdorff by @covering-space-over-Hausdorff.
@@ -378,7 +378,7 @@ In some literature, Hausdorff even actions are also called #strong[properly disc
   Let $G arrow.cw.half E$ be an even continuous topological group action. If $p : E arrow.r G without E$ is a covering, it is a $G$-principal covering. So @relation-between-even-action-and-covering can be restated as follows:
 
   $
-    G arrow.cw.half E upright(" is an even action ") arrow.l.r.double p : E arrow.r G without E upright(" is a ") G upright("-principal covering") .
+    G arrow.cw.half E upright(" is an even action ") arrow.l.r.double p : E --> G without E upright(" is a ") G upright("-principal covering") .
   $
 
 ]
@@ -465,8 +465,8 @@ In some literature, Hausdorff even actions are also called #strong[properly disc
   Suppose $Z = {(e_(1)\,e_(2))in E times E divides p(e_(1))= p(e_(2))}$ and $D = {(e\,e)in E times E divides e in E }$. We can define a continuous map
 
   $
-    g : Y & arrow.r Z\
-    y & mapsto (tilde(f)_(1) ( y ) \, tilde(f)_(2) ( y ))
+    g : Y & --> Z\
+    y & mapsto.long (tilde(f)_(1) ( y ) \, tilde(f)_(2) ( y ))
   $
 
   By assumption, $g(y^(*))in D$, which guarantees $g^(- 1) (D)$ is nonempty. By @lemma-for-uniqueness-of-liftings, we see $g^(- 1) (D)$ is open and closed in $Y$. If $Y$ is connected, then $g^(- 1) (D)= Y arrow.r.double.long g(Y)subset.eq D$. In other words, we have
@@ -591,8 +591,8 @@ Taking $Y = { * }$ in the homotopy lifting property gives the following corollar
   This a corollary of @Lifting. Suppose $p : E arrow.r X$ is a covering of spaces and $p_(*) : Pi_(1) (E)arrow.r Pi_(1) (X)$ is the induced functor between fundamental groupoids. It is clear that $p_(*)$ is surjective on objects. Given any $e in E$, we have to prove the map $p_(*)^(e) : op("St")(e)arrow.r op("St")(p(e))$ is a bijection. Let's define
 
   $
-    q^(e) : op("St")(p(e)) & arrow.r op("St")(e)\
-    [gamma] & mapsto[tilde(gamma)^(e)]
+    q^(e) : op("St")(p(e)) & --> op("St")(e)\
+    [gamma] & mapsto.long[tilde(gamma)^(e)]
   $
 
   which is well-defined since homotopic paths with the same starting point lift to homotopic paths with the same starting point. Then we can check that
@@ -635,8 +635,8 @@ Taking $Y = { * }$ in the homotopy lifting property gives the following corollar
   For the converse, define a map
 
   $
-    tilde(f) : Y & arrow.r E\
-    y' & mapsto accent(f compose gamma, ̃)(1)
+    tilde(f) : Y & --> E\
+    y' & mapsto.long accent(f compose gamma, ̃)(1)
   $
 
   where $gamma$ is a path from $y$ to $y'$, and $accent(f compose gamma, ̃)$ is the unique lifting of $f compose gamma$ with initial condition $e$. To show that $f$ is well-defined, we need to show that $f(y')$ does not depend on the choice of $gamma$. Suppose $gamma_(1)$ and $gamma_(2)$ are two paths from $y$ to $y'$. Since $f_(*) (pi_(1)  (Y \, y)) subset.eq p_(*) (pi_(1)  (E \, e))$ and $gamma_(1)  dot.op gamma_(2)^(-) in pi_(1)  (Y \, y)$, there exists a loop $psi$ based at $e$ such that
@@ -690,8 +690,8 @@ Given a covering $p :(E\,e)arrow.r(X\,x)$, the fundamental group $pi_(1) (E\,e)$
   Let $p : mathsf("E") arrow.r mathsf("B")$ be a covering of groupoid with $mathsf("E")$ being connected. Suppose $e_(1)\,e_(2)$ are two objects of $mathsf("E")$ such that $p(e_(1))= p(e_(2))= x$, then $p(op("Aut")_(mathsf("E")) (e_(1)))$ and $p(op("Aut")_(mathsf("E")) (e_(2)))$ are conjugate subgroups in $op("Aut")_(mathsf("B")) (x)$. This gives a bijection between $p^(- 1) (x)$ and the conjugacy class of the subgroup $p(op("Aut")_(mathsf("E")) (e_(1)))$ in $op("Aut")_(mathsf("B")) (x)$.
 
   $
-    p^(- 1) (x) & arrow.r op("Cl")(p(op("Aut")_(mathsf("E")) (e_(1))))\
-    e & mapsto p(op("Aut")_(mathsf("E")) (e))
+    p^(- 1) (x) & --> op("Cl")(p(op("Aut")_(mathsf("E")) (e_(1))))\
+    e & mapsto.long p(op("Aut")_(mathsf("E")) (e))
   $
 
 ] <change-basepoint-in-fiber-groupoid-version>
@@ -723,8 +723,8 @@ Given a covering $p :(E\,e)arrow.r(X\,x)$, the fundamental group $pi_(1) (E\,e)$
   Let $E$ be a path-connected topological space and $p : E arrow.r X$ be a covering. Suppose $x in X$ and $e_(1)\,e_(2)  in p^(- 1) (x)$. Then we have a bijection between the fiber over $x$ and the conjugacy class of the subgroup $p_(*) (pi_(1) (E\,e_(1)))$ in $pi_(1) (X\,x)$.
 
   $
-    Psi : p^(- 1) (x) & arrow.r^(tilde.op) op("Cl")(p_(*) (pi_(1) (E\,e_(1))))\
-    e & mapsto p_(*) (pi_(1) (E\,e))
+    Psi : p^(- 1) (x) & -->^(tilde.op) op("Cl")(p_(*) (pi_(1) (E\,e_(1))))\
+    e & mapsto.long p_(*) (pi_(1) (E\,e))
   $
 
   If $gamma$ is a path in $E$ from $e_(1)$ to $e_(2)$, then
@@ -782,8 +782,8 @@ Given a covering $p :(E\,e)arrow.r(X\,x)$, the fundamental group $pi_(1) (E\,e)$
 If we restricts $op("Fib")_(mathsf("E"))$ to one object $x in mathsf("B")$, then we get a group action $op("Aut")_(mathsf("B")) (x)arrow.r op("Aut")_(mathsf("Set")) (p^(- 1) (x))$, which can also be written as
 
 $
-  op("Aut")_(mathsf("B")) (x)times p^(- 1) (x) & arrow.r p^(- 1) (x)\
-  (gamma\,e) & mapsto gamma dot.op e := op("Fib")_(mathsf("E")) (gamma)(e)
+  op("Aut")_(mathsf("B")) (x)times p^(- 1) (x) & --> p^(- 1) (x)\
+  (gamma\,e) & mapsto.long gamma dot.op e := op("Fib")_(mathsf("E")) (gamma)(e)
 $
 
 #proposition[Stabilizer of Monodromy Action (Groupoid Version)][
@@ -791,8 +791,8 @@ $
   Let $p : mathsf("E") arrow.r mathsf("B")$ be a covering of groupoids. Given any $x in op("Ob") (mathsf("B"))$ and $e in p^(- 1) (x)$, we have $op("Stab")_(op("Aut")_(mathsf("B")) (x)) (e)= p(op("Aut")_(mathsf("E")) (e))$ and the following $op("Aut")_(mathsf("B")) (x)$-set isomorphism
 
   $
-    op("Aut")_(mathsf("B")) (x)\/p(op("Aut")_(mathsf("E")) (e)) & arrow.r^(tilde.op) op("Aut")_(mathsf("B")) (x)e\
-    gamma p(op("Aut")_(mathsf("E")) (e)) & mapsto gamma dot.op e
+    op("Aut")_(mathsf("B")) (x)\/p(op("Aut")_(mathsf("E")) (e)) & -->^(tilde.op) op("Aut")_(mathsf("B")) (x)e\
+    gamma p(op("Aut")_(mathsf("E")) (e)) & mapsto.long gamma dot.op e
   $
 
 ] <monodromy-action-isomorphism-groupoid-version>
@@ -828,8 +828,8 @@ $
   For the converse, given any object $y'$ of $mathsf("Y")$ and a morphism $alpha : y arrow.r y'$ in $mathsf("Y")$, let $tilde(alpha)$ be the unique element of $op("St") (e)$ such that $p(tilde(alpha))= f(alpha)$ and we can define a map
 
   $
-    tilde(f) : op("St")(y) & arrow.r op("St")(e)\
-    (y arrow.r^(alpha) y') & mapsto (e arrow.r^(tilde(alpha)) op("Fib")_(mathsf("E")) ( f ( alpha ) ) (e))
+    tilde(f) : op("St")(y) & --> op("St")(e)\
+    (y -->^(alpha) y') & mapsto.long (e -->^(tilde(alpha)) op("Fib")_(mathsf("E")) ( f ( alpha ) ) (e))
   $
 
   The inclusion $f (op("Aut")_(mathsf("Y")) ( y )) subset.eq p (op("Aut")_(mathsf("E")) ( e ))$ ensures that given $y$ and $y'$, $op("Fib")_(mathsf("E")) (f(alpha))(e)$ is independent of the choice of $alpha$ which connects $y$ and $y'$. In fact, given another map $beta : y arrow.r y'$, $alpha^(- 1) compose beta$ is an element of $op("Aut")_(mathsf("Y")) (x)$. Therefore
@@ -1065,8 +1065,8 @@ We say a connected groupoid action $F : Pi_(1) (X)arrow.r mathsf("Set")$ is tran
   and we have the following $pi_(1) (X\,x)$-set isomorphism
 
   $
-    pi_(1) (X\,x)\/p_(*) (pi_(1) ( E \, e )) & arrow.r^(tilde.op) pi_(1) (X\,x)e\
-    [gamma]p_(*) (op("Aut")_(mathsf("E")) (e)) & mapsto gamma dot.op e
+    pi_(1) (X\,x)\/p_(*) (pi_(1) ( E \, e )) & -->^(tilde.op) pi_(1) (X\,x)e\
+    [gamma]p_(*) (op("Aut")_(mathsf("E")) (e)) & mapsto.long gamma dot.op e
   $
 
   The index of $p_(*) (pi_(1) (E\,e))$ in $pi_(1) (X\,x)$ is the cardinality of the orbit of $e$ under the monodromy action, i.e.
@@ -1106,8 +1106,8 @@ If $X$ is a topological space with certain connectedness conditions, then any $P
   Then we can define
 
   $
-    p : E(rho) & arrow.r X\
-    (x\,rho(e)) & mapsto x .
+    p : E(rho) & --> X\
+    (x\,rho(e)) & mapsto.long x .
   $
 
   and check $p$ is actually a covering. The #strong[reconstructing functor] $op("Rec")$ is defined as
@@ -1171,8 +1171,8 @@ If $X$ is a topological space with certain connectedness conditions, then any $P
   If $p : mathsf("E") arrow.r mathsf("B")$ is a universal covering of connected groupoids, then for any $x in mathsf("B")$, $op("Aut")_(mathsf("B")) (x)$ is isomorphic to $p^(- 1) (x)$ as $op("Aut")_(mathsf("B")) (x)$-sets. For any $e in E$, we can define a $op("Aut")_(mathsf("B")) (x)$-equivariant isomorphism:
 
   $
-    op("Aut")_(mathsf("B")) (x) & arrow.r^(tilde.op) p^(- 1) (x)\
-    gamma & mapsto gamma dot.op e
+    op("Aut")_(mathsf("B")) (x) & -->^(tilde.op) p^(- 1) (x)\
+    gamma & mapsto.long gamma dot.op e
   $
 
   For any $gamma\,psi in op("Aut")_(mathsf("B")) (x)$, we have $gamma dot.op(psi dot.op e)=(gamma compose psi)dot.op e$, which is illustrated by the following equivaraint diagram
@@ -1263,8 +1263,8 @@ The group of deck transformations of a covering $p : E arrow.r X$ acts on $E$ fa
   If $p : E arrow.r X$ is a $G$-principal covering and $G$ acts on $E$ through $sigma : G arrow.r op("Aut")_(mathsf("Top")) (E)$, then $sigma(G)subset.eq op("Aut")_(mathsf("Cov")_(X)) (p)$. Thus $G$ acts on $p$ through $l : G arrow.r op("Aut")_(mathsf("Top")) (E)arrow.r.hook op("Aut")_(mathsf("Cov")_(X)) (p)$
 
   $
-    l : G & arrow.r op("Aut")_(mathsf("Cov")_(X)) (p)\
-    g & mapsto (e mapsto g dot.op e)
+    l : G & --> op("Aut")_(mathsf("Cov")_(X)) (p)\
+    g & mapsto.long (e mapsto.long g dot.op e)
   $
 
   If $E$ is connected, then $l$ is an isomorphism.

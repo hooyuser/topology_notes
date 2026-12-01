@@ -34,7 +34,7 @@ $
 By taking colimit over directed set category
 
 $
-  nothing = X_(- 1) arrow.r X_(0)  arrow.r X_(1)  arrow.r X_(2)  arrow.r dots.h.c
+  nothing = X_(- 1) --> X_(0)  --> X_(1)  --> X_(2)  --> dots.h.c
 $
 
 we obtain the CW complex $X$
@@ -80,13 +80,13 @@ with a weak topology satisfying a subset $U subset.eq X$ is closed iff $U inter 
   is a #strong[$G$-atlas] for the bundle $(E\,B\,pi\,F)$, if for any $phi.alt_(i)\,phi.alt_(j)$ corresponding to the overlapping charts $(U_(i)\,phi.alt_(i))$ and $(U_(j)\,phi.alt_(j))$, there exists a continuous map
 
   $
-    t_(i j) : U_(i)  inter U_(j) arrow.r G
+    t_(i j) : U_(i)  inter U_(j) --> G
   $
 
   such that the function
 
   $
-    phi.alt_(i)  compose phi.alt_(j)^(- 1) :(U_(i)  inter U_(j))times F arrow.r(U_(i)  inter U_(j))times F
+    phi.alt_(i)  compose phi.alt_(j)^(- 1) :(U_(i)  inter U_(j))times F -->(U_(i)  inter U_(j))times F
   $
 
   is given by
@@ -160,8 +160,8 @@ with a weak topology satisfying a subset $U subset.eq X$ is closed iff $U inter 
 Since the map
 
 $
-  op("kv") : X & arrow.r ZZ_(gt.eq 0)\
-  x & mapsto dim pi^(- 1) (x)
+  op("kv") : X & --> ZZ_(gt.eq 0)\
+  x & mapsto.long dim pi^(- 1) (x)
 $
 
 is locally constant, it must be constant on each connected component of $X$. If $op("kv")(x)= k$ for all $x in X$, then $k$ is called the #strong[rank] of the vector bundle, and $E$ is said to be a #strong[vector bundle of rank $k$].
@@ -171,21 +171,21 @@ is locally constant, it must be constant on each connected component of $X$. If 
   Let $bb(K) = RR upright(" or ") CC$. Let $E$ be a $bb(K)$-vector bundle of rank $k$ over a topological space $X$ with local trivializations $phi.alt_(i) : pi^(- 1) (U_(i))arrow.r U_(i)  times bb(K)^(k)$. Suppose $U_(i)  inter U_(j)  eq.not nothing$, then for each $x in U_(i)  inter U_(j)$, the following map
 
   $
-    g_(i j) : U_(i)  inter U_(j) & arrow.r op("GL")_(k) (bb(K))\
-    x & mapsto (phi.alt_(j) \|_(pi^(- 1) (x))) compose (phi.alt_(i) \|_(pi^(- 1) (x)))^(- 1)
+    g_(i j) : U_(i)  inter U_(j) & --> op("GL")_(k) (bb(K))\
+    x & mapsto.long (phi.alt_(j) \|_(pi^(- 1) (x))) compose (phi.alt_(i) \|_(pi^(- 1) (x)))^(- 1)
   $
 
   is called a #strong[transition function] of the vector bundle $E$, where
 
   $
-    (phi.alt_(j) \|_(pi^(- 1) (x))) compose (phi.alt_(i) \|_(pi^(- 1) (x)))^(- 1) : bb(K)^(k) & arrow.r bb(K)^(k)\
-    v & mapsto upright(p r_(bb(K)^(k))) (phi.alt_(j)  (phi.alt_(i)^(- 1) ( x \, v )))
+    (phi.alt_(j) \|_(pi^(- 1) (x))) compose (phi.alt_(i) \|_(pi^(- 1) (x)))^(- 1) : bb(K)^(k) & --> bb(K)^(k)\
+    v & mapsto.long upright(p r_(bb(K)^(k))) (phi.alt_(j)  (phi.alt_(i)^(- 1) ( x \, v )))
   $
 
   Consider the bijection
 
   $
-    phi.alt_(j)  compose phi.alt_(i)^(- 1) :(U_(i)  inter U_(j))times bb(K)^(k) & arrow.r(U_(i)  inter U_(j))times bb(K)^(k) .
+    phi.alt_(j)  compose phi.alt_(i)^(- 1) :(U_(i)  inter U_(j))times bb(K)^(k) & -->(U_(i)  inter U_(j))times bb(K)^(k) .
   $
 
   Its permutation action on $(x\,v)in(U_(i)  inter U_(j))times bb(K)^(k)$ is given by
@@ -222,7 +222,7 @@ All vector bundles together with bundle morphisms forms a category, denoted by $
   Let $bb(K) = RR upright(" or ") CC$. Let $pi : E arrow.r X$ be a $bb(K)$-vector bundle of rank $k$ over a topological space $X$. A #strong[frame] at a point $x in X$ is an ordered basis of the fiber $pi^(- 1) (x)$. Equivalently, a frame can be viewed as a linear isomorphism $f : bb(K)^(k)  arrow.r pi^(- 1) (x)$. The set of all frames at $x$ is denoted by
 
   $
-    op("Fr")(E)_(x)= {phi.alt : bb(K)^(k)  arrow.r pi^(- 1) ( x ) divides phi.alt upright(" is a linear isomorphism")} .
+    op("Fr")(E)_(x)= {phi.alt : bb(K)^(k)  --> pi^(- 1) ( x ) divides phi.alt upright(" is a linear isomorphism")} .
   $
 
   The #strong[frame bundle] of $E$ is defined as
@@ -238,7 +238,7 @@ All vector bundles together with bundle morphisms forms a category, denoted by $
   Let $pi : E arrow.r X$ be a real vector bundle of rank $k$ over a topological space $X$. Let $cal(O)_(X)$ be the sheaf of continuous real-valued functions on $X$. For any open set $U$, let $Gamma(U)$ be the set of continuous sections of $E$ over $U$
 
   $
-    Gamma(U)= {s : U arrow.r E divides s upright(" is continuous and ") pi compose s = op("id")_(U) } .
+    Gamma(U)= {s : U --> E divides s upright(" is continuous and ") pi compose s = op("id")_(U) } .
   $
 
   $Gamma(U)$ is a finitely generated free $cal(O)_(X) (U)$-module of rank $k$. Then $Gamma$ is a sheaf of $cal(O)_(X)$-modules. The sheaf $Gamma$ is called the #strong[sheaf of continuous sections] of the vector bundle $E$.

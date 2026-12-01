@@ -791,7 +791,7 @@ The discrete topology is the finest possible topology on the set $X$.
   - Suppose $A subset.eq op("Hom")_(mathsf("Set")) (X, Y)$. The #strong[topology of pointwise convergence] on $A$ is the subspace topology induced by the topology of pointwise convergence on $op("Hom")_(mathsf("Set")) (X, Y)$. Or equivalently, the topology of pointwise convergence on $A$ is the initial topology with respect to the family of maps
 
     $
-      (op("ev")_(x) \|_(A) : A arrow.r Y)_(x in X) .
+      (op("ev")_(x) \|_(A) : A --> Y)_(x in X) .
     $
 
 ] <topology-of-pointwise-convergence>
@@ -904,8 +904,8 @@ The discrete topology is the finest possible topology on the set $X$.
     Now given any $f in S(K\,V)$, according to @properties-of-distance-to-set, we can define a continuous function on the compact set $f(K)$
 
     $
-      phi.alt : f(K) & arrow.r RR_(gt.eq 0) \
-                   y & mapsto d(y\,Y - V)
+      phi.alt : f(K) & --> RR_(gt.eq 0) \
+                   y & mapsto.long d(y\,Y - V)
     $
 
     By @properties-of-distance-to-set, since $(Y - V)$ is closed, we have $phi.alt(y)= 0 arrow.l.r.double y in Y - V$. Note $f(K)inter(Y - V)= nothing$. There must be $phi.alt(y)> 0$ for any $y in f(K)$. Thus, $phi.alt$ has a positive minimum
@@ -969,7 +969,7 @@ The discrete topology is the finest possible topology on the set $X$.
   Let $X$ be a topological space and $(Y\,d)$ be a metric space. A sequence of maps $(f_(n) : X arrow.r Y)_(n gt.eq 1)$ is said to #strong[converge compactly] to a map $f : X arrow.r Y$ if for every compact subset $K$ of $X$, $(f_(n) \|_(K) )_(n gt.eq 1)$ converges uniformly to $f\|_(K)$, i.e.
 
   $
-    lim_(n arrow.r oo) sup_(x in K) d (f_(n) ( x ) \, f ( x )) = 0 .
+    lim_(n --> oo) sup_(x in K) d (f_(n) ( x ) \, f ( x )) = 0 .
   $
 
 ]
@@ -1001,15 +1001,15 @@ The discrete topology is the finest possible topology on the set $X$.
   + The initial topology with respect to the maps
 
     $
-      op("res")_(K) : op("Hom")_(mathsf("Top")) (X\,Y) & arrow.r op("Hom")_(mathsf("Top")) (K\,Y) \
-                                                     f & mapsto f\|_(K)
+      op("res")_(K) : op("Hom")_(mathsf("Top")) (X\,Y) & --> op("Hom")_(mathsf("Top")) (K\,Y) \
+                                                     f & mapsto.long f\|_(K)
     $
 
     for all compact subsets $K subset.eq X$, where $op("Hom")_(mathsf("Top")) (K\,Y)$ is equipped with the compact-open topology, i.e. the topology induced by the metric
 
     $
-      e_(K) : op("Hom")_(mathsf("Top")) (K\,Y)times op("Hom")_(mathsf("Top")) (K\,Y) & arrow.r RR_(gt.eq 0)\
-      (f\,g) & mapsto sup_(x in K) d (f ( x ) \, g ( x ))
+      e_(K) : op("Hom")_(mathsf("Top")) (K\,Y)times op("Hom")_(mathsf("Top")) (K\,Y) & --> RR_(gt.eq 0)\
+      (f\,g) & mapsto.long sup_(x in K) d (f ( x ) \, g ( x ))
     $
 
 ]
@@ -1100,13 +1100,13 @@ The discrete topology is the finest possible topology on the set $X$.
   Given a set $X$ and an indexed family $(Y_(i) \, sigma_(i) )_(i in I)$ of topological spaces with functions
 
   $
-    f_(i) : X arrow.r Y_(i)\,
+    f_(i) : X --> Y_(i)\,
   $
 
   the #strong[initial topology] $tau$ on $X$ is the coarsest topology on $X$ such that each
 
   $
-    f_(i) :(X\,tau)arrow.r(Y_(i)\,sigma_(i))
+    f_(i) :(X\,tau)-->(Y_(i)\,sigma_(i))
   $
 
   is continuous. More explicitly, initial topology is the topology #statement-link(<generated-topology>)[generated] by
@@ -1126,7 +1126,7 @@ The discrete topology is the finest possible topology on the set $X$.
   + For any net $(x_(alpha) )_(alpha in A)$ in $X$ and every $x in X$,
 
     $
-      x_(alpha) arrow.r x upright(" in ")(X\,tau)arrow.l.r.double forall i in I\,f_(i) (x_(alpha))arrow.r f_(i) (x)upright(" in ") Y_(i) .
+      x_(alpha) --> x upright(" in ")(X\,tau)arrow.l.r.double forall i in I\,f_(i) (x_(alpha))--> f_(i) (x)upright(" in ") Y_(i) .
     $
 
 ]
@@ -1189,13 +1189,13 @@ The discrete topology is the finest possible topology on the set $X$.
   Given a set $X$ and an indexed family $(Y_(i) \, sigma_(i) )_(i in I)$ of topological spaces with functions
 
   $
-    f_(i) : Y_(i) arrow.r X\,
+    f_(i) : Y_(i) --> X\,
   $
 
   the #strong[final topology] $tau$ on $X$ is the finest topology on $X$ such that each
 
   $
-    f_(i) :(Y_(i)\,sigma_(i))arrow.r(X\,tau)
+    f_(i) :(Y_(i)\,sigma_(i))-->(X\,tau)
   $
 
   is continuous. More explicitly, final topology is the topology defined by
@@ -1446,8 +1446,8 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Define
 
   $
-    macron(f) : X\/tilde.op & arrow.r Y\, \
-                        [x] & mapsto f(x).
+    macron(f) : X\/tilde.op & --> Y\, \
+                        [x] & mapsto.long f(x).
   $
 
   It is clear that $macron(f)$ is well-defined. Since for all $B in sigma$,
@@ -1548,8 +1548,8 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Suppose $(pi_(i) : X_(i) arrow.r Y_(i))$ is a family of open quotient maps between topological spaces. The universal property of product spaces gives a continuous map
 
   $
-    pi : product_(i in I) X_(i) & arrow.r product_(i in I) Y_(i)\, \
-               (x_(i))_(i in I) & mapsto(pi_(i) (x_(i)))_(i in I)
+    pi : product_(i in I) X_(i) & --> product_(i in I) Y_(i)\, \
+               (x_(i))_(i in I) & mapsto.long(pi_(i) (x_(i)))_(i in I)
   $
 
   Then $pi$ is an #statement-link(<open-map>)[open] quotient map.
@@ -1626,7 +1626,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Let ${( X_(alpha) \, tau_(alpha) )}_(alpha in I)$ be a collection of topological spaces and $(product_(alpha in I) X_(alpha) \, tau)$ be the product space. Then the projections
 
   $
-    op("pr")_(alpha) : product_(alpha in I) X_(alpha) arrow.r X_(alpha)
+    op("pr")_(alpha) : product_(alpha in I) X_(alpha) --> X_(alpha)
   $
 
   are #statement-link(<open-map>)[open maps] for all $alpha in I$.
@@ -1661,7 +1661,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Let $X$, $Y$ be topological spaces and $X times Y$ be the product space. If $A subset.eq X$ and $B subset.eq Y$, then
 
   $
-    A times B upright(" is open in ") X times Y arrow.l.r.double A upright(" is open in ") X upright(" and ") B upright(" is open in ") Y .
+    A times B upright(" is open in ") X times Y <==> A upright(" is open in ") X upright(" and ") B upright(" is open in ") Y .
   $
 
 ]
@@ -1675,8 +1675,8 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   Suppose $(pi_(i) : X_(i) arrow.r Y_(i))$ is a family of open maps between topological spaces. Define
 
   $
-    pi : product_(i in I) X_(i) & arrow.r product_(i in I) Y_(i)\, \
-               (x_(i))_(i in I) & mapsto(pi_(i) (x_(i)))_(i in I)
+    pi : product_(i in I) X_(i) & --> product_(i in I) Y_(i)\, \
+               (x_(i))_(i in I) & mapsto.long (pi_(i) (x_(i)))_(i in I)
   $
 
   If all but finitely many $pi_(i)$ are surjective, then $pi$ is an open map.
@@ -1822,7 +1822,7 @@ For finite product, the product topology and the box topology coincide. However,
   Let $F : mathsf("J") arrow.r mathsf("Top")$ be a diagram of topological spaces and $U : mathsf("Top") arrow.r mathsf("Set")$ be the forgetful functor. Since $U$ creates limits, the underlying set of the $varprojlim F$ is the same as the limit of $varprojlim U compose F$, that is
 
   $
-    varprojlim F = {( x_(i) )_(i in I) in product_(i in I) F ( i ) divides forall i arrow.r j in op("Hom")_(mathsf("J")) (i \, j) \, F ( i arrow.r j ) ( x_(i) ) = x_(j) } .
+    varprojlim F = {( x_(i) )_(i in I) in product_(i in I) F ( i ) divides forall i --> j in op("Hom")_(mathsf("J")) (i \, j) \, F ( i --> j ) ( x_(i) ) = x_(j) } .
   $
 
   The topology of $varprojlim F$ is the initial topology with respect to the family of projections $(pi_(i) : varprojlim F arrow.r F ( i ))_(i in op("Ob")(mathsf("J")))$.
@@ -1863,8 +1863,8 @@ For finite product, the product topology and the box topology coincide. However,
     Since $X_(j) times X_(i)$ is a finite discrete space, any subset of it is closed. So $Gamma_(j i)$ is closed in $X_(j) times X_(i)$. Consider the map
 
     $
-         pi_(j\,i) : X & arrow.r X_(j) times X_(i)\, \
-      (x_(k))_(k in I) & mapsto(x_(j)\,x_(i)).
+         pi_(j\,i) : X & --> X_(j) times X_(i)\, \
+      (x_(k))_(k in I) & mapsto.long(x_(j)\,x_(i)).
     $
 
     Then we have
@@ -2008,20 +2008,20 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 
     Then $U_(x)$ is an open neighborhood of $x$ and $U_(x) inter K = nothing$. Since $x$ is arbitrary, $X - K$ is open, which implies $K$ is closed.
 
-  + Suppose $(x_(i))_(i = 1)^(oo)$ is a convergent sequence in $X$ and $x\,y$ are two limits of $(x_(i))_(i = 1)^(oo)$. Then there exist open neighborhoods $U$ of $x$ and $V$ of $y$ such that $U inter V = nothing$. Since $(x_(i))_(i = 1)^(oo)$ converges to $x$, there exists $N in NN$ such that $x_(i) in U$ for all $i gt.eq N$. Since $(x_(i))_(i = 1)^(oo)$ converges to $y$, there exists $M in NN$ such that $x_(i) in V$ for all $i gt.eq M$. Let $K = max { N\,M }$, then $x_(K) in U inter V = nothing$, which is a contradiction. Therefore, the limit of $(x_(i))_(i = 1)^(oo)$ is unique.
+  + Suppose $(x_(i))_(i = 1)^(oo)$ is a convergent sequence in $X$ and $x,y$ are two limits of $(x_(i))_(i = 1)^(oo)$. Then there exist open neighborhoods $U$ of $x$ and $V$ of $y$ such that $U inter V = nothing$. Since $(x_(i))_(i = 1)^(oo)$ converges to $x$, there exists $N in NN$ such that $x_(i) in U$ for all $i gt.eq N$. Since $(x_(i))_(i = 1)^(oo)$ converges to $y$, there exists $M in NN$ such that $x_(i) in V$ for all $i gt.eq M$. Let $K = max { N, M }$, then $x_(K) in U inter V = nothing$, which is a contradiction. Therefore, the limit of $(x_(i))_(i = 1)^(oo)$ is unique.
 
   + Omitted.
 
   + Since $X$ is Hausdorff, for every $y in Y$ there is a neighborhood $V_(y)$ of $y$ and a neighborhood $U_(y)$ of $x$ such that $U_(y) inter V_(y) = nothing$. Note ${ V_(y) }_(y in Y)$ is an open cover of $Y$. By compactness of $Y$, there exists a finite subcover ${ V_(y_(j)) }_(j = 1)^(n)$ of $Y$. Let
 
     $
-      U = inter.big_(j = 1)^(n) U_(y_(j))\,#h(2em) V = union.big_(j = 1)^(n) V_(y_(j)) .
+      U = inter.big_(j = 1)^(n) U_(y_(j)),quad V = union.big_(j = 1)^(n) V_(y_(j)) .
     $
 
     Then $x in U$ and $Y subset.eq V$. Since $U_(y) inter V_(y) = nothing$, we have
 
     $
-      V = union.big_(j = 1)^(n) V_(y_(j)) subset.eq union.big_(j = 1)^(n) (X - U_(y_(j))) = X - inter.big_(j = 1)^(n) U_(y_(j)) = X - U\,
+      V = union.big_(j = 1)^(n) V_(y_(j)) subset.eq union.big_(j = 1)^(n) (X - U_(y_(j))) = X - inter.big_(j = 1)^(n) U_(y_(j)) = X - U,
     $
 
     which means $U inter V = nothing$ and we complete the proof.
@@ -2077,7 +2077,7 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
   Let $X$ be a compact Hausdorff topological space and let $A$ and $B$ be disjoint closed sets in $X$. By @sufficient-condition-for-compactness, the compactness of $X$ implies the compactness of $A$ and $B$. By @properties-of-hausdorff-space, for any $y in B$ there exists an open set $U_(y)$ containing $X$ and an open neighborhood $V_(y) in.rev y$ such that $U_(y) inter V_(y) = nothing$. Since $B$ is compact, the open cover ${V_(y) }_(y in B)$ of $B$ has a finite subcover ${ V_(y_(j)) }_(j = 1)^(n)$. The open sets
 
   $
-    U = inter.big_(j = 1)^(n) U_(y_(j)) supset.eq A\,#h(2em) V = union.big_(j = 1)^(n) V_(y_(j)) supset.eq B\,
+    U = inter.big_(j = 1)^(n) U_(y_(j)) supset.eq A, #h(2em) V = union.big_(j = 1)^(n) V_(y_(j)) supset.eq B,
   $
 
   are then disjoint open sets, proving that $X$ is normal.
@@ -2098,7 +2098,7 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 
 #example[Metric Space is First-Countable][
 
-  Let $(X\,d)$ be a metric space. For any $x in X$, we can choose a countable neighborhood base ${ B_(1\/n) (x)}_(n = 1)^(oo)$ at $x$.
+  Let $(X, d)$ be a metric space. For any $x in X$, we can choose a countable neighborhood base ${ B_(1\/n) (x)}_(n = 1)^(oo)$ at $x$.
 
 ]
 
@@ -2170,12 +2170,12 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 Local connectedness does not imply connectedness, e.g. two disjoint open intervals in $RR$ for example; and connectedness does not imply local connectedness, e.g. the topologist's sine curve
 
 $
-  {(x \, sin 1 / x) : x in \( 0 \, 1 \]} union {(0\,0)} .
+  {(x , sin 1 / x) : x in \( 0 , 1 \]} union {(0,0)} .
 $
 
 #definition[Path-Connected Topological Space][
 
-  A topological space $X$ is #strong[path-connected] if for every $x\,y in X$, there is a continuous function $f :[0\,1]arrow.r X$ such that $f(0)= x$ and $f(1)= y$.
+  A topological space $X$ is #strong[path-connected] if for every $x,y in X$, there is a continuous function $f :[0,1]arrow.r X$ such that $f(0)= x$ and $f(1)= y$.
 
 ]
 
@@ -2269,13 +2269,13 @@ we see that compactness is an inherent notion to the topological space and does 
 ] <tube-lemma>
 
 #proof[
-  For every $a in A$ and $b in B$ there exist opens $U_((a\,b))$ of $X$ and $V_((a\,b))$ of $Y$ such that $(a\,b)in U_((a\,b)) times V_((a\,b)) subset.eq W$. Fix $b$ and we see there exist a finite number $a_(1)\,dots.h\,a_(n)$ such that $A subset.eq U_((a_(1) \, b)) union dots.h union U_((a_(n) \, b))$. Hence
+  For every $a in A$ and $b in B$ there exist opens $U_((a,b))$ of $X$ and $V_((a,b))$ of $Y$ such that $(a,b)in U_((a,b)) times V_((a,b)) subset.eq W$. Fix $b$ and we see there exist a finite number $a_(1),dots.h,a_(n)$ such that $A subset.eq U_((a_(1) , b)) union dots.h union U_((a_(n) , b))$. Hence
 
   $
-    A times { b } subset.eq (U_((a_(1) \, b)) union dots.h union U_((a_(n) \, b))) times (V_((a_(1) \, b)) inter dots.h inter V_((a_(n) \, b))) subset.eq W
+    A times { b } subset.eq (U_((a_(1) , b)) union dots.h union U_((a_(n) , b))) times (V_((a_(1) , b)) inter dots.h inter V_((a_(n) , b))) subset.eq W
   $
 
-  Thus for every $b in B$ there exists opens $U_(b) subset.eq X$ and $V_(b) subset.eq Y$ such that $A times { b } subset.eq U_(b) times V_(b) subset.eq W$. As above there exist a finite number $b_(1)\,dots.h\,b_(m)$ such that $B subset.eq V_(b_(1)) union dots.h union V_(b_(m))$. Then we win because $A times B subset.eq (U_(b_(1)) inter dots.h inter U_(b_(m))) times (V_(b_(1)) union dots.h union V_(b_(m)))$.
+  Thus for every $b in B$ there exists opens $U_(b) subset.eq X$ and $V_(b) subset.eq Y$ such that $A times { b } subset.eq U_(b) times V_(b) subset.eq W$. As above there exist a finite number $b_(1),dots.h,b_(m)$ such that $B subset.eq V_(b_(1)) union dots.h union V_(b_(m))$. Then we win because $A times B subset.eq (U_(b_(1)) inter dots.h inter U_(b_(m))) times (V_(b_(1)) union dots.h union V_(b_(m)))$.
 ]
 
 #proposition[Equivalent Characterization of Compactness][
@@ -2295,15 +2295,15 @@ we see that compactness is an inherent notion to the topological space and does 
 
   + All subsets of $Z - { I }$.
 
-  + For every finite subset $K$ of $I$ the set $U_(K) := { J subset.eq I divides J in Z\,K subset.eq J }$.
+  + For every finite subset $K$ of $I$ the set $U_(K) := { J subset.eq I divides J in Z,K subset.eq J }$.
 
   It is easy to check this is the basis for a topology. Consider the subset of $X times Z$ defined by the formula
 
   $
-    M = {( x \, J ) divides x in inter.big_(i in J) U_(i)^(complement) \, J in Z}
+    M = {( x , J ) divides x in inter.big_(i in J) U_(i)^(complement) , J in Z}
   $
 
-  If $(x\,J)in.not M$, then $x in U_(i)$ for some $i in J$. Hence $U_(i) times U_({ i }) subset.eq X times Z$ is an open subset containing $(x\,J)$ and not intersecting $M$. Hence $M$ is closed. The projection of $M$ to $Z$ is $Z - { I }$ which is not closed. Hence $X times Z arrow.r Z$ is not closed.
+  If $(x,J)in.not M$, then $x in U_(i)$ for some $i in J$. Hence $U_(i) times U_({ i }) subset.eq X times Z$ is an open subset containing $(x,J)$ and not intersecting $M$. Hence $M$ is closed. The projection of $M$ to $Z$ is $Z - { I }$ which is not closed. Hence $X times Z arrow.r Z$ is not closed.
 
   Assume $X$ is compact. Let $Z$ be a topological space. Let $M subset.eq X times Z$ be any closed set. Let $z in Z$ be a point which is not in $op("pr")_(2) (M)$. By the @tube-lemma, there exists an open $U subset.eq Z$ such that $X times U$ is contained in the complement of $M$. Hence $op("pr")_(2) (M)$ is closed.
 ]
@@ -2331,7 +2331,7 @@ we see that compactness is an inherent notion to the topological space and does 
       U_(x) inter A subset.eq { x } .
     $
 
-    Note that ${ U_(x) }_(x in A)$ is an open cover of $A$, there exist a finite number of points $x_(1)\,dots.h.c\,x_(n) in A$ such that
+    Note that ${ U_(x) }_(x in A)$ is an open cover of $A$, there exist a finite number of points $x_(1),dots.h.c,x_(n) in A$ such that
 
     $
       A subset.eq union.big_(i = 1)^(n) U_(x_(i)) .
@@ -2340,7 +2340,7 @@ we see that compactness is an inherent notion to the topological space and does 
     Thus
 
     $
-      A subset.eq A inter union.big_(i = 1)^(n) U_(x_(i)) = union.big_(i = 1)^(n) (A inter U_(x_(i)))subset.eq union.big_(i = 1)^(n) { x_(i) } = { x_(1)\,dots.h.c\,x_(n) }\,
+      A subset.eq A inter union.big_(i = 1)^(n) U_(x_(i)) = union.big_(i = 1)^(n) (A inter U_(x_(i)))subset.eq union.big_(i = 1)^(n) { x_(i) } = { x_(1),dots.h.c,x_(n) },
     $
 
     which contradicts the assumption that $A$ is infinite. Therefore, $A$ has at least one limit point in $X$.
@@ -2384,7 +2384,7 @@ we see that compactness is an inherent notion to the topological space and does 
 
   Let $X$ be a topological space. Let $E subset.eq X$ be a subset of $X$.
 
-  + We say $E$ is #strong[constructible] in $X$ if $E$ is a finite union of subsets of the form $U inter V^(complement)$ where $U\,V subset.eq X$ are open and retrocompact in $X$.
+  + We say $E$ is #strong[constructible] in $X$ if $E$ is a finite union of subsets of the form $U inter V^(complement)$ where $U,V subset.eq X$ are open and retrocompact in $X$.
 
   + We say $E$ is #strong[locally constructible] in $X$ if there exists an open covering $X = union.big V_(i)$ such that each $E inter V_(i)$ is constructible in $V_(i)$.
 
@@ -2408,7 +2408,7 @@ we see that compactness is an inherent notion to the topological space and does 
 
 #proposition[Properties of Locally Compact Space][
 
-  Suppose $X_(1)\,X_(2)\,dots.h.c\,X_(n)$ are locally compact spaces. Then the product space $X_(1) times X_(2) times dots.h.c times X_(n)$ is locally compact.
+  Suppose $X_(1),X_(2),dots.h.c,X_(n)$ are locally compact spaces. Then the product space $X_(1) times X_(2) times dots.h.c times X_(n)$ is locally compact.
 
 ] <properties-of-locally-compact-space>
 
@@ -2451,7 +2451,7 @@ we see that compactness is an inherent notion to the topological space and does 
 
     #commutative_diagram(
       $
-        X times_(Y) Z edge("r", f', ->) edge("d", g', #right, ->) & Z edge("d", g, ->) \
+        X times_(Y) Z edge("r", f', ->) edge("d", g', #right, ->) & Z edge("d", g, ->, #left) \
                                        X edge("r", f, #right, ->) & Y
       $,
     )
@@ -2605,17 +2605,13 @@ Note metric is a special case of pseudometric. The topology induced by a metric 
 ]
 
 #proposition[
-
-  Let $(X\,d)$ be a pseudometric space and $(hat(X)\,d^(*))$ be the metric space induced by the pseudometric $d$. Let $pi : X arrow.r hat(X)$ be the quotient map. Then a subset $U subset.eq hat(X)$ is open in $hat(X)$ if and only if its preimage $pi^(- 1) (U)$ is open in $X$.
-
+  Let $(X\,d)$ be a pseudometric space and $(hat(X),d^(*))$ be the metric space induced by the pseudometric $d$. Let $pi : X arrow.r hat(X)$ be the quotient map. Then a subset $U subset.eq hat(X)$ is open in $hat(X)$ if and only if its preimage $pi^(- 1) (U)$ is open in $X$.
 ]
 
 The difference between pseudometrics and metrics is entirely topological.
 
 #proposition[
-
   A pseudometric is a metric if and only if the topology induced by the pseudometric is $op("T")_(0)$.
-
 ]
 
 #proposition[Properties of Metric Space][
@@ -2651,7 +2647,7 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   Let ${ x_(n) }$ be a sequence in $X$ and $x in X$. If
 
   $
-    lim_(n arrow.r oo) d(x_(n)\,x)= 0\,
+    lim_(n --> oo) d(x_(n)\,x)= 0\,
   $
 
   then $x$ is called the #strong[limit] of ${ x_(n) }$, denoted as $lim_(x arrow.r oo) x_(n) = x$ or $x_(n) arrow.r x(n arrow.r oo)$.
@@ -2675,7 +2671,7 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   Given a metric space $(X\,d)$, the metric $d : X times X arrow.r RR$ is continuous, that is,
 
   $
-    x_(n) arrow.r x\,y_(n) arrow.r y arrow.r.double.long d(x_(n)\,y_(n))arrow.r d(x\,y).
+    x_(n) --> x\,y_(n) --> y arrow.r.double.long d(x_(n)\,y_(n))--> d(x\,y).
   $
 
 ] <continuity-of-metric>
@@ -2771,8 +2767,8 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   + Lipschitz Continuity: the function
 
     $
-      d(dot.op\,S): X & arrow.r RR_(gt.eq 0) \
-                    x & mapsto d(x\,S).
+      d(dot.op\,S): X & --> RR_(gt.eq 0) \
+                    x & mapsto.long d(x\,S).
     $
 
     is $1$-Lipschitz continuous. That is,
@@ -2852,8 +2848,8 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   #strong[$bullet$ Explicit construction] \ The existence of the completion of $(X\,d)$ can be proved by explicit construction. Denote by $op("CauSeq")[X]$ the set of all Cauchy sequences in $X$. Define a map
 
   $
-    d_(c) : op("CauSeq")[X]times op("CauSeq")[X] & arrow.r RR_(gt.eq 0) \
-                        ({ x_(n) } \, { y_(n) }) & mapsto lim_(n arrow.r oo) d(x_(n)\,y_(n)).
+    d_(c) : op("CauSeq")[X]times op("CauSeq")[X] & --> RR_(gt.eq 0) \
+                        ({ x_(n) } \, { y_(n) }) & mapsto.long lim_(n --> oo) d(x_(n)\,y_(n)).
   $
 
   Since
@@ -2873,21 +2869,21 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   The pseudometric $d_(c)$ induces a metric $hat(d) := d_(c)^(*)$ on $hat(X) := op("CauSeq")[X]\/tilde.op$
 
   $
-      hat(d) : hat(X) times hat(X) & arrow.r RR_(gt.eq 0) \
-    ([ {x_(n) } ] \, [ {y_(n) } ]) & mapsto lim_(n arrow.r oo) d(x_(n)\,y_(n)).
+      hat(d) : hat(X) times hat(X) & --> RR_(gt.eq 0) \
+    ([ {x_(n) } ] \, [ {y_(n) } ]) & mapsto.long lim_(n --> oo) d(x_(n)\,y_(n)).
   $
 
   Define
 
   $
-    iota : X & arrow.r hat(X) \
-           x & mapsto[{x \, x \, x \, dots.h.c}].
+    iota : X & --> hat(X) \
+           x & mapsto.long[{x \, x \, x \, dots.h.c}].
   $
 
   $iota$ is an isometry because
 
   $
-    hat(d) (iota (x) \, iota (y)) = lim_(k arrow.r oo) d(x\,y)= d(x\,y)\,quad forall x\,y in X .
+    hat(d) (iota (x) \, iota (y)) = lim_(k --> oo) d(x\,y)= d(x\,y)\,quad forall x\,y in X .
   $
 
 ] <completion-of-metric-space>
@@ -2898,25 +2894,25 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   - We can utilize lemma to show $hat(X)$ is complete. Suppose $[{x_(n) }] in hat(X)$. Since ${x_(n) }$ is a Cauchy sequence, there exists a $N > 0$ such that for all $n\,m > N$, $d(x_(m)\,x_(n))< epsilon.alt$. So whenever $m > N$, we have
 
     $
-      hat(d) (iota (x_(m) ) \, [ {x_(n) } ]) = lim_(n arrow.r oo) d(x_(m)\,x_(n))< epsilon.alt .
+      hat(d) (iota (x_(m) ) \, [ {x_(n) } ]) = lim_(n --> oo) d(x_(m)\,x_(n))< epsilon.alt .
     $
 
     Thus we see there exists a sequence ${iota ( x_(n) )}$ in $iota(X)$ such that
 
     $
-      lim_(m arrow.r oo) hat(d) (iota (x_(m) ) \, [ {x_(n) } ]) lt.eq epsilon.alt .
+      lim_(m --> oo) hat(d) (iota (x_(m) ) \, [ {x_(n) } ]) lt.eq epsilon.alt .
     $
 
     That implies
 
     $
-      lim_(m arrow.r oo) iota (x_(m) ) =[{x_(n) }]
+      lim_(m --> oo) iota (x_(m) ) =[{x_(n) }]
     $
 
     and accordingly $iota (X)$ is dense in $hat(X)$. \ To show $hat(X)$ is complete, it is sufficient to show every Cauchy sequence in $iota(X)$ converges in $hat(X)$. Suppose ${iota ( x_(n) )}$ is a Cauchy sequence in $hat(X)$. Given that $iota$ is an isometry, ${x_(n) }$ must be a Cauchy sequence in $X$. Hence for the same reason as above, we have
 
     $
-      lim_(m arrow.r oo) iota (x_(m) ) =[{x_(n) }]in hat(X) .
+      lim_(m --> oo) iota (x_(m) ) =[{x_(n) }]in hat(X) .
     $
 
     Therefore, we show that $hat(X)$ is complete.
@@ -2924,23 +2920,23 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   - Let $Y$ be a complete metric space and $f : X arrow.r I(Y)$ be a morphism in $mathsf("Met")$. Define a map
 
     $
-      hat(f) : hat(X) & arrow.r Y \
-           [{x_(n) }] & mapsto lim_(n arrow.r oo) f(x_(n))
+      hat(f) : hat(X) & --> Y \
+           [{x_(n) }] & mapsto.long lim_(n --> oo) f(x_(n))
     $
 
     We can check that $hat(f)$ is well-defined. Suppose $[{x_(n) }]=[{y_(n) }]$, then $lim_(n arrow.r oo) d(x_(n)\,y_(n))= 0$. Since $f$ is a short map, we have
 
     $
-      d_(Y) (hat(f) ([ {x_(n) } ]) \, hat(f) ([ {y_(n) } ])) & = d_(Y) (lim_(n arrow.r oo) f ( x_(n) ) \, lim_(n arrow.r oo) f ( y_(n) ))\
-      & = lim_(n arrow.r oo) d_(Y) (f(x_(n))\,f(y_(n)))\
-      & lt.eq lim_(n arrow.r oo) d(x_(n)\,y_(n))= 0\,
+      d_(Y) (hat(f) ([ {x_(n) } ]) \, hat(f) ([ {y_(n) } ])) & = d_(Y) (lim_(n --> oo) f ( x_(n) ) \, lim_(n --> oo) f ( y_(n) ))\
+      & = lim_(n --> oo) d_(Y) (f(x_(n))\,f(y_(n)))\
+      & lt.eq lim_(n --> oo) d(x_(n)\,y_(n))= 0\,
     $
 
     which implies $hat(f) ([ {x_(n) } ]) = hat(f) ([ {y_(n) } ])$. It is straightforward to check that $hat(f)$ is a short map. The commutative diagram holds because
 
     $
       hat(f) compose iota(x) & = hat(f) ([ {x \, x \, x \, dots.h.c} ]) \
-                             & = lim_(n arrow.r oo) f(x) \
+                             & = lim_(n --> oo) f(x) \
                              & = f(x).
     $
 

@@ -8,15 +8,15 @@
   A #strong[topological group] is a group $G$ equipped with a topology $tau$ such that the group multiplication map
 
   $
-    mu : G times G & arrow.r G \
-            (g\,h) & mapsto g h
+    mu : G times G & --> G \
+            (g\,h) & mapsto.long g h
   $
 
   and the inversion map
 
   $
-    sigma : G & arrow.r G \
-            g & mapsto g^(- 1)
+    sigma : G & --> G \
+            g & mapsto.long g^(- 1)
   $
 
   are continuous maps.
@@ -63,7 +63,7 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   Since $H$ is a subgroup of $G$, the group multiplication map $mu : G times G arrow.r G$ restricts to a map $mu\|_(H times H): H times H arrow.r H$. Since the inclusion $i : H arrow.r.hook G$ is continuous,
 
   $
-    mu\|_(H times H): H times H arrow.r^(i times i) G times G arrow.r^(mu) mu(G)arrow.r^(i') H
+    mu\|_(H times H): H times H -->^(i times i) G times G -->^(mu) mu(G)-->^(i') H
   $
 
   is also continuous. Similarly, the inversion map $sigma : G arrow.r G$ restricts to a map $sigma\|_(H): H arrow.r H$ and $sigma\|_(H)$ is continuous. Hence $H$ is a topological group.
@@ -74,8 +74,8 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   Let $G$ be a topological group. The map
 
   $
-     m : G times G & arrow.r G \
-    (g_(1)\,g_(2)) & mapsto g_(1) g_(2)^(- 1)
+     m : G times G & --> G \
+    (g_(1)\,g_(2)) & mapsto.long g_(1) g_(2)^(- 1)
   $
 
   is continuous. And we have the following property:
@@ -144,8 +144,8 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   Define a continuous map
 
   $
-    m : G times G & arrow.r G \
-           (g\,h) & mapsto g h^(- 1)
+    m : G times G & --> G \
+           (g\,h) & mapsto.long g h^(- 1)
   $
 
   Let $a\,b in overline(H)$ and $W$ be a neighborhood of $a b^(- 1)$. According to @shrink-the-neighborhood-of-ab, there exists an open neighborhood $U$ of $a$ and an open neighborhood $V$ of $b$ such that $m(U times V)subset.eq W$. Since $a in overline(H)$ and $V$ is a neighborhood of $b$, we have $U inter H eq.not nothing$. Similarly, $V inter H eq.not nothing$. Therefore, there exists $x in U inter H$ and $y in V inter H$. Since $H$ is a subgroup, $x y^(- 1) in H$. Since $m(U times V)subset.eq W$, we have $x y^(- 1) in W$. Hence $x y^(- 1) in W inter H$. Thus for any neighborhood $W$ of $a b^(- 1)$, $W inter H eq.not nothing$. Therefore, $a b^(- 1) in overline(H)$, which implies $overline(H)$ is a subgroup of $G$.
@@ -161,8 +161,8 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   For any $g in G$, the map
 
   $
-    lambda_(g) : G & arrow.r G \
-                 h & mapsto g h g^(- 1)
+    lambda_(g) : G & --> G \
+                 h & mapsto.long g h g^(- 1)
   $
 
   is continuous. According to @continuous-map-equivalent-definition,
@@ -190,15 +190,15 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   Given any $a in G$, let
 
   $
-    L_(a) = mu(a\,dot.op): G & arrow.r G \
-                           g & mapsto a g
+    L_(a) = mu(a\,dot.op): G & --> G \
+                           g & mapsto.long a g
   $
 
   be the left multiplication map and
 
   $
-    R_(a) = mu(dot.op\,a): G & arrow.r G \
-                           g & mapsto g a
+    R_(a) = mu(dot.op\,a): G & --> G \
+                           g & mapsto.long g a
   $
 
   be the right multiplication map. Since the group multiplication map $mu : G times G arrow.r G$ is continuous, $L_(a)$ and $R_(a)$ must be continuous. Note that $L_(a)^(- 1) = L_(a^(- 1))$ and $R_(a)^(- 1) = R_(a^(- 1))$. Then we see $L_(a)^(- 1)$ and $R_(a)^(- 1)$ are also continuous maps. Hence $L_(a)$ and $R_(a)$ are homeomorphisms.
@@ -288,8 +288,8 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   \(iii)$arrow.r.double.long$(i). Suppose ${ 1_(G) }$ is closed. Since the map
 
   $
-     m : G times G & arrow.r G \
-    (g_(1)\,g_(2)) & mapsto g_(1) g_(2)^(- 1)
+     m : G times G & --> G \
+    (g_(1)\,g_(2)) & mapsto.long g_(1) g_(2)^(- 1)
   $
 
   is continuous, the diagonal $Delta_(G) = {(g_(1)\,g_(2))in G times G : g_(1) = g_(2) } = m^(- 1) (1_(G))$ is closed in $G times G$. By @equivalent-definitions-of-hausdorff-space, $G$ is Hausdorff.
@@ -347,22 +347,22 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   Let $G$ be a topological group and $N$ be a normal subgroup of $G$. The #strong[quotient topological group] $G\/N$ is quotient group $G\/N$ endowed with the quotient topology, that is, the #statement-link(<final-topology>)[final topology] with respect to the canonical projection map
 
   $
-    pi : G & arrow.r G\/N \
-         g & mapsto g N
+    pi : G & --> G\/N \
+         g & mapsto.long g N
   $
 
   The group operation is defined by
 
   $
-    m' : G\/N times G\/N & arrow.r G\/N \
-              (g N\,h N) & mapsto g h N
+    m' : G\/N times G\/N & --> G\/N \
+              (g N\,h N) & mapsto.long g h N
   $
 
   and the inversion map is defined by
 
   $
-    v' : G\/N & arrow.r G\/N \
-          g N & mapsto g^(- 1) N
+    v' : G\/N & --> G\/N \
+          g N & mapsto.long g^(- 1) N
   $
 
   Under the quotient topology, the group multiplication map $mu$ and the inversion map $sigma$ are continuous, which makes $G\/N$ a topological group.
@@ -430,8 +430,8 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   Let $F : mathsf("J") arrow.r mathsf("TopGrp")$ be a functor and $U_(mathsf("Grp")) : mathsf("TopGrp") arrow.r mathsf("Grp")$. The underlying group of $varprojlim F$ is $varprojlim U_(mathsf("Grp")) compose F$. The topology on $varprojlim F$ is the initial topology with respect to the collection of canonical projection maps ${ op("pr")_(j) }_(j in op("Ob") (mathsf("J")))$, where $op("pr")_(i)$ is the projection map
 
   $
-              op("pr")_(j) : varprojlim F & arrow.r F(j) \
-    (x_(j))_(j in op("Ob") (mathsf("J"))) & mapsto x_(j)
+              op("pr")_(j) : varprojlim F & --> F(j) \
+    (x_(j))_(j in op("Ob") (mathsf("J"))) & mapsto.long x_(j)
   $
 
 ]
@@ -461,8 +461,8 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   Let $F : mathsf("J") arrow.r mathsf("TopGrp")$ be a functor and $U_(mathsf("Grp")) : mathsf("TopGrp") arrow.r mathsf("Grp")$. The underlying group of $varinjlim F$ is $varinjlim U_(mathsf("Grp")) compose F$. The topology on $varinjlim F$ is the final topology with respect to the collection of canonical projection maps ${ ell_(j) }_(j in op("Ob") (mathsf("J")))$, where $ell_(j)$ is the projection map
 
   $
-                      ell_(j) : F(j) & arrow.r varinjlim F \
-    (x_(j))_(op("Ob") (mathsf("J"))) & mapsto x_(j)
+                      ell_(j) : F(j) & --> varinjlim F \
+    (x_(j))_(op("Ob") (mathsf("J"))) & mapsto.long x_(j)
   $
 
 ]
@@ -650,14 +650,14 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   #strong[\3. Universal property.] \ Let $H$ be a topological group and suppose we are given a compatible family of continuous homomorphisms
 
   $
-    (phi_(S) : G_(S) arrow.r H)_(S in cal(S))\,#h(2em) phi_(T) compose i_(S\,T) = phi_(S) upright(" whenever ") S subset.eq T .
+    (phi_(S) : G_(S) --> H)_(S in cal(S))\,#h(2em) phi_(T) compose i_(S\,T) = phi_(S) upright(" whenever ") S subset.eq T .
   $
 
   - #emph[Definition of the candidate map.] Define a map
 
     $
-      Phi : G & arrow.r H \
-            g & mapsto phi_(S_(g)) (g)
+      Phi : G & --> H \
+            g & mapsto.long phi_(S_(g)) (g)
     $
 
     For any $g\,h in G$, let $T := S_(g) union S_(h)$. Then we have
@@ -720,8 +720,8 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   Let $I$ be an index set and $F subset.eq I$ a finite subset of $I$. Suppose $G_(i)$ is a locally compact group for each $i in I$, and $K_(i) subset.eq G_(i)$ is an open compact subgroup for each $i in I - F$. Then for any $v in I$, the group homomorphism
 
   $
-    iota_(v) : G_(v) & arrow.r product_(i in I)^(') G_(i) \
-                   x & mapsto(
+    iota_(v) : G_(v) & --> product_(i in I)^(') G_(i) \
+                   x & mapsto.long(
                          dots.h.c\,1\,1\,x_(arrow.t\
                          v upright("th component"))\,1\,1\,dots.h.c
                        )
@@ -760,8 +760,8 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   A #strong[continuous topological group action] on a topological space $X$ is a group homomorphism $rho : G arrow.r op("Aut")_(mathsf("Set")) (X)$, where $G$ is a topological group, such that the following map induced by $rho$
 
   $
-    𝜚 : G times X & arrow.r X \
-           (g\,x) & mapsto rho(g)(x)
+    𝜚 : G times X & --> X \
+           (g\,x) & mapsto.long rho(g)(x)
   $
 
   is continuous. In this case, we have $op("im") rho subset.eq op("Aut")_(mathsf("Top")) (X)$.
@@ -772,8 +772,8 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   For any $g in G$,
 
   $
-    rho(g): X & arrow.r X \
-            x & mapsto 𝜚(g\,x)
+    rho(g): X & --> X \
+            x & mapsto.long 𝜚(g\,x)
   $
 
   is continuous and has a continuous inverse $rho(g^(- 1))$. Hence $rho(g)in op("Aut")_(mathsf("Top")) (X)$.
@@ -880,8 +880,8 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   Let $G$ be a second countable locally compact Hausdorff group and $X$ be a locally compact space. Given a continuous transitive topological group action $G arrow.cw.half X$, we have the following $G$-set isomorphism
 
   $
-    G\/"Stab"_(G) (x) & arrow.r^(tilde.op) X \
-     g "Stab"_(G) (x) & mapsto g x
+    G\/"Stab"_(G) (x) & -->^(tilde.op) X \
+     g "Stab"_(G) (x) & mapsto.long g x
   $
 
   which in the meantime is a homeomorphism.
@@ -894,8 +894,8 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   Consider the map
 
   $
-     G times G & arrow.r G\, \
-    (h \, h' ) & mapsto g h h'
+     G times G & --> G\, \
+    (h \, h' ) & mapsto.long g h h'
   $
 
   It is continuous and maps $(e\,e)$ into $U$, and so there is a neighbourhood $V$ of $e$, which we can take to be compact, such that $V times V$ is mapped into $U$; thus $g V^(2) subset U$. After replacing $V$ with $V inter V^(- 1)$, we can assume $V^(- 1) = V$. (Here $V^(- 1) = {h^(- 1) divides h in V}\;V^(2) = {h h' divides h \, h' in V}$.)
@@ -916,8 +916,8 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   Let $G$ be a locally compact group acting on a topological space $X$ such that for one (hence every) point $x_(0) in X$, the stabilizer $op("Stab")_(G) (x_(0))$ is compact and the map
 
   $
-    G\/"Stab"_(G) (x_(0)) & arrow.r X \
-     g "Stab"_(G) (x_(0)) & mapsto g x_(0)
+    G\/"Stab"_(G) (x_(0)) & --> X \
+     g "Stab"_(G) (x_(0)) & mapsto.long g x_(0)
   $
 
   is a homeomorphism. Then the following conditions on a subgroup $Gamma$ of $G$ are equivalent:
@@ -933,8 +933,8 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   Let $G$ be a locally compact group acting on a topological space $X$ such that for one (hence every) point $x_(0) in X$, the stabilizer $op("Stab")_(G) (x_(0))$ is compact and the map
 
   $
-    G\/"Stab"_(G) (x_(0)) & arrow.r X \
-     g "Stab"_(G) (x_(0)) & mapsto g x_(0)
+    G\/"Stab"_(G) (x_(0)) & --> X \
+     g "Stab"_(G) (x_(0)) & mapsto.long g x_(0)
   $
 
   is a homeomorphism. Suppose $Gamma$ is a discrete subgroup of $G$. Then we have
@@ -969,8 +969,8 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   A continuous topological group action $G$ on a topological space $X$ is said to be a #strong[proper] if the map
 
   $
-    G times X & arrow.r X times X \
-       (g\,x) & mapsto(g x\,x)
+    G times X & --> X times X \
+       (g\,x) & mapsto.long(g x\,x)
   $
 
   is a #statement-link(<proper-map>)[proper map].
@@ -991,8 +991,8 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   \(i)$arrow.r.double.long$(ii). Define the map
 
   $
-    Theta : G times X & arrow.r X times X \
-               (g\,x) & mapsto(g x\,x)
+    Theta : G times X & --> X times X \
+               (g\,x) & mapsto.long(g x\,x)
   $
 
   Suppose first that $Theta$ is proper. Then for any compact set $K subset.eq X$, we have
@@ -1024,8 +1024,8 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   Suppose $G$ is a compact group acting continuously on a Hausdorff space $X$. Define the map
 
   $
-    Theta : G times X & arrow.r X times X \
-               (g\,x) & mapsto(g x\,x)
+    Theta : G times X & --> X times X \
+               (g\,x) & mapsto.long(g x\,x)
   $
 
   Given a compact set $L subset.eq X times X$, let $K = op("pr")_(2) (L)$, where $op("pr")_(2) : X times X arrow.r X$ is the projection on the second factor. Since the continuous image of compact set is compact, $K$ is also compact. Because $X times X$ is Hausdorff, $L$ is closed in $X times X$. Thus $Theta^(- 1) (L)$ is a closed subset of $G times K$. By @sufficient-condition-for-compactness, $G times K$ as a product of compact spaces is compact. Hence $Theta^(- 1) (L)$ as a closed subset of a compact space is compact. Therefore $Theta$ is a proper map.
@@ -1161,22 +1161,22 @@ A Borel measure on a topological space $X$ is a measure defined on the measurabl
   A #strong[topological ring] is a ring $R$ equipped with a topology $tau$ such that the ring addition map
 
   $
-    + : R times R & arrow.r R \
-           (a\,b) & mapsto a + b
+    + : R times R & --> R \
+           (a\,b) & mapsto.long a + b
   $
 
   the ring multiplication map
 
   $
-    dot.op : R times R & arrow.r R \
-                (a\,b) & mapsto a dot.op b
+    dot.op : R times R & --> R \
+                (a\,b) & mapsto.long a dot.op b
   $
 
   and the addition inverse map
 
   $
-    - : R & arrow.r R \
-        a & mapsto - a
+    - : R & --> R \
+        a & mapsto.long - a
   $
 
   are continuous maps.

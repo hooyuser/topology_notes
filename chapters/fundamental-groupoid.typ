@@ -64,8 +64,8 @@ Homotopy is an equivalence relation.
   Let $x\,y\,z$ be $3$ points in a topological space $X$. Suppose $gamma :[0\,1]arrow.r X$ is a path from $x$ to $y$ and $psi :[0\,1]arrow.r X$ is a path from $y$ to $z$. The #strong[composition of path $gamma$ and $psi$] denoted by $gamma dot.op psi$ is defined to be a path from $x$ to $z$ as follows
 
   $
-    gamma dot.op psi :[0\,1] & arrow.r X\
-    t & mapsto cases(delim: "{", gamma(2 t) & upright("if ") t in [0 \, 1 / 2]\,, psi(2 t - 1) & upright("if ") t in lr((1 / 2 \, 1]) .)
+    gamma dot.op psi :[0\,1] & --> X\
+    t & mapsto.long cases(delim: "{", gamma(2 t) & upright("if ") t in [0 \, 1 / 2]\,, psi(2 t - 1) & upright("if ") t in lr((1 / 2 \, 1]) .)
   $
 
 ]
@@ -90,8 +90,8 @@ Homotopy is an equivalence relation.
   Suppose $gamma_(0)  tilde.op gamma_(1)$, $psi_(0)  tilde.op psi_(1)$, $H_(gamma)$ is a homotopy rel end points from $gamma_(0)$ to $gamma_(1)$, and $H_(psi)$ is a homotopy rel end points from $psi_(0)$ to $psi_(1)$. Then
 
   $
-    H_(gamma)  dot.op H_(psi) :[0\,1]times[0\,1] & arrow.r x\
-    (s\,t) & mapsto cases(delim: "{", H_(gamma) (2 s\,t) & upright("if ") s in [0 \, 1 / 2], H_(psi) (2 s - 1\,t) & upright("if ") s in lr((1 / 2 \, 1]))
+    H_(gamma)  dot.op H_(psi) :[0\,1]times[0\,1] & --> x\
+    (s\,t) & mapsto.long cases(delim: "{", H_(gamma) (2 s\,t) & upright("if ") s in [0 \, 1 / 2], H_(psi) (2 s - 1\,t) & upright("if ") s in lr((1 / 2 \, 1]))
   $
 
   is a homotopy rel end points from $gamma_(0)  dot.op psi_(0)$ to $gamma_(1)  dot.op psi_(1)$, because for all $s in[0\,1]$,
@@ -109,8 +109,8 @@ Homotopy is an equivalence relation.
   Let $gamma :[0\,1]arrow.r X$ is a path from $x$ to $y$. The #strong[inverse of path $f$] denoted by $gamma^(-)$ is defined to be a path from $y$ to $x$ as follows
 
   $
-    gamma^(-) :[0\,1] & arrow.r X\
-    s & mapsto gamma(1 - s).
+    gamma^(-) :[0\,1] & --> X\
+    s & mapsto.long gamma(1 - s).
   $
 
 ]
@@ -194,22 +194,22 @@ Homotopy is an equivalence relation.
   #commutative_diagram(
     $
       & pi_(0)  (product.co_(alpha in I) X_(alpha) ) \
-      pi_(0)  (X_(alpha) ) edge("ru", pi_(0)  (i_(alpha) ), ->) edge("r", (i_(alpha) )_(*), #right, ->) & product.co_(alpha in I) pi_(0)  (X_(alpha) ) edge("u", phi : ([x]\, alpha) mapsto[(x\,alpha)], #right, ->)
+      pi_(0)  (X_(alpha) ) edge("ru", pi_(0)  (i_(alpha) ), ->) edge("r", (i_(alpha) )_(*), #right, ->) & product.co_(alpha in I) pi_(0)  (X_(alpha) ) edge("u", phi : ([x]\, alpha) mapsto.long[(x\,alpha)], #right, ->)
     $,
   )
 
   It is clear that $phi$ is surjective. Suppose $[(x\,alpha_(1))]=[(y\,alpha_(2))]$. Note that the map
 
   $
-    p : product.co_(alpha in I) X_(alpha) & arrow.r I\
-    (x\,alpha) & mapsto alpha
+    p : product.co_(alpha in I) X_(alpha) & --> I\
+    (x\,alpha) & mapsto.long alpha
   $
 
   is continuous, where we equip $I$ with the discrete topology. If $gamma$ is a path in $product.co_(alpha)  X_(alpha)$, then $p compose gamma$ is a path in $I$, hence must be constant. So only points within the same summand of the coproduct can be connected by a path, i.e. $alpha_(1) = alpha_(2)$. Define
 
   $
-    iota : X_(alpha_(1)) times { alpha_(1) } & arrow.r X_(alpha_(1))\
-    (x\,alpha_(1)) & mapsto x
+    iota : X_(alpha_(1)) times { alpha_(1) } & --> X_(alpha_(1))\
+    (x\,alpha_(1)) & mapsto.long x
   $
 
   Then we have
@@ -246,8 +246,8 @@ Note that generally a topological space is not the disjoint union of its connect
   Define a path
 
   $
-    c_(x) :[0\,1] & arrow.r X\
-    s & mapsto x
+    c_(x) :[0\,1] & --> X\
+    s & mapsto.long x
   $
 
   We can show that $c_(x)  dot.op f tilde.op f$ and $f dot.op c_(x)  tilde.op f$, which means $[c_(x)]$ is the identity of the group $pi_(1) (X\,x)$.
@@ -416,15 +416,15 @@ Note that generally a topological space is not the disjoint union of its connect
   Then the projection $op("pr")_(2) :(x\,y)mapsto(0\,y)$ is retraction of $X$ onto $A$. $op("pr")_(2)$ is homotopic to the constant map $c :(x\,y)mapsto(0\,0)$ via the homotopy
 
   $
-    H_(1) : X times[0\,1] & arrow.r X\
-    ((x\,y)\,t) & mapsto(0\,(1 - t)y)
+    H_(1) : X times[0\,1] & --> X\
+    ((x\,y)\,t) & mapsto.long(0\,(1 - t)y)
   $
 
   The identity map $op("id")_(X)$ is homotopic to the constant map $c$ via the homotopy
 
   $
-    H_(2) : X times[0\,1] & arrow.r X\
-    ((x\,y)\,t) & mapsto((1 - t)x\,(1 - t)y)
+    H_(2) : X times[0\,1] & --> X\
+    ((x\,y)\,t) & mapsto.long((1 - t)x\,(1 - t)y)
   $
 
   Therefore, $op("pr")_(2)$ is homotopic to the identity map $op("id")_(X)$, which implies $A$ is a deformation retract of $X$. However, we can show that $A$ is not a strong deformation retract of $X$.
