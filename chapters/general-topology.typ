@@ -57,6 +57,7 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
   + $A_(i) in cal(C)(i = 1\,dots.h.c\,n)arrow.r.double.long A_(i)^(complement) in tau(i = 1\,dots.h.c\,n)arrow.r.double.long inter.big_(i = 1)^(n) A_(i)^(complement) in tau arrow.r.double.long (union.big_(i = 1)^(n) A_(i) )^(complement) in tau arrow.r.double.long union.big_(i = 1)^(n) A_(i) in cal(C)$.
 ]
 
+
 === Base <base>
 #definition[Generated Topology][
 
@@ -439,11 +440,11 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 
   + $nothing^(compose) = nothing$.
 
-  + $(A union B)^(compose)= A^(compose) union B^(compose)$, $(A inter B)^(compose supset) A^(compose) inter B^(compose)$.
+  + $(A union B)^(compose)= A^(compose) union B^(compose)$, $(A inter B)^(compose) supset.eq A^(compose) inter B^(compose)$.
 
-  + $A supset A^(compose)$.
+  + $A supset.eq A^(compose)$.
 
-  + $(A^(compose))^(compose) = A^(compose)$.
+  + $(A^(compose))^(compose) = A^(circle.tiny)$.
 
 ]
 
@@ -521,27 +522,31 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
   + Omitted.
 ]
 
-#definition[Dense Set][
-
+#definition[Dense Subset][
   A subset $A$ of a topological space $X$ is called dense in $X$ if $overline(A) = X$.
-
 ]
 
-#proposition[
+#proposition[Equivalent Characterisations of Dense Subset][
 
   The following propositions are equivalent:
 
   + $A$ is dense in $X$.
 
   + For any point $x in X$ and for any neighborhood $N in cal(N)(x)$, $N inter A eq.not nothing$.
-
 ]
+
+#proposition[Closed Dense Subset][
+
+  Let $X$ be a topological space and $A subset.eq X$.
+  If $A$ is both closed and dense in $X$, then $A = X$.
+
+] <closed-dense-subset>
 
 #proof[
-  ~ \
-
-  + Omitted.
+  Since $A$ is closed in $X$, we have $op("cl")_X (A) = A$. Since $A$ is dense in $X$, we have $op("cl")_X (A) = X$. Thus we obtain $A = op("cl")_X (A) = X$.
 ]
+
+
 
 === Net
 #definition[Net][
@@ -1244,10 +1249,8 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ]
 
 #proposition[Closed Set in Topological Subspace][
-
   Let $X$ be a topological space and $A$ be a subspace of $X$. A subset $V$ of $A$ is closed in $A$ if and only if $V = A inter W$ for some closed set $W$ in $X$.
-
-]
+]<closed-set-in-topological-subspace>
 
 #proof[
   If $V$ is closed in $A$, then $A - V$ is open in $A$. Since $A - V = A inter U$ for some open set $U$ in $X$, we have
@@ -1259,6 +1262,82 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
   So $V = A inter(X - U)$ for a closed set $X - U$ in $X$.
 
   Conversely, if $V = A inter W$ for some closed set $W$ in $X$, then $A - V = A inter(X - W)$ is open in $A$. Hence $V$ is closed in $A$.
+]
+
+
+#definition[Locally Closed Subset][
+  Let $X$ be a topological space. A subset $A subset.eq X$ is #strong[locally closed] if for every $x in A$, there exists a neighborhood $U$ of $x$ such that $A inter U$ is closed in $U$.
+]<locally-closed-subset>
+
+#proposition[Equivalent Characterizations of Locally Closed Subset][
+
+  Let $X$ be a topological space and $A subset.eq X$. The following are equivalent:
+
+  + $A$ is locally closed.
+
+  + for every $x in A$, there exists an open neighborhood $U$ of $x$ such that $A inter U$ is closed in $U$.
+
+  + $A$ is open in $overline(A)$.
+
+  + $A = U inter F$ for some open set $U$ and closed set $F$ in $X$.
+
+]
+
+#proof[
+  *(i) $==>$ (ii).* Suppose that $A$ is locally closed.
+  For each $a in A$, there exists a neighborhood $U$ of
+  $a$ in $X$ such that $A inter U$ is closed in $U$. Choose an open neighborhood $V$ of $a$ such that $a in V subset.eq U$.
+  Since
+  $
+    A inter V = V inter (A inter U),
+  $
+  by @closed-set-in-topological-subspace, the set $A inter V$ is closed in $V$.
+
+  *(ii) $==>$ (iii).* Suppose that $A$ is locally closed.
+  For each $a in A$, there exists an open neighborhood
+  $U$ of $a$ in $X$ such that $A inter U$ is closed in $U$.
+  Note that $X - U$ is closed in $X$ and $A - U subset.eq X - U$. We have
+  $
+    op("cl")_X (A - U) subset.eq X - U ==>
+    op("cl")_X (A - U) inter U = nothing.
+  $
+  Since $A = (A inter U) union (A - U)$, it follows from @properties-of-closure that
+  $
+    op("cl")_X (A)
+    = op("cl")_X (A inter U)
+    union op("cl")_X (A - U).
+  $
+  Consequently,
+  $
+    op("cl")_X (A) inter U & = (op("cl")_X (A inter U)
+                               union op("cl")_X (A - U)) inter U \
+                           & = (op("cl")_X (A inter U) inter U)
+                             union (op("cl")_X (A - U) inter U) \
+                           & = op("cl")_X (A inter U) inter U \
+                           & = op("cl")_U (A inter U) quad (#[by @closure-of-subset-in-subspace]) \
+                           & = A inter U subset.eq A.
+  $
+  Thus the set $op("cl")_X (A) inter U$ is an open neighborhood of $a$ in $op("cl")_X (A)$ and $op("cl")_X (A) inter U$ is
+  contained in $A$. Hence $A$ is open in $op("cl")_X (A)$.
+
+  *(iii) $==>$ (iv).* Suppose that $A$ is open in
+  $overline(A)$. By the definition of the subspace
+  topology, there exists an open subset $U$ of $X$
+  such that
+  $
+    A = U inter overline(A).
+  $
+  Taking $F = overline(A)$, we obtain the desired
+  representation.
+
+  *(iv) $==>$ (i).* Suppose that $A = U inter F$,
+  where $U$ is open in $X$ and $F$ is closed in $X$.
+  For each $a in A$, the set $U$ is an open neighborhood
+  of $a$ in $X$, and
+  $
+    A inter U = F inter U
+  $
+  is closed in $U$. Hence $A$ is locally closed.
 ]
 
 #proposition[Continuous Map onto Image][
@@ -1301,7 +1380,7 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
     op("cl")_(B) (A)= op("cl")_(X) (A)inter B .
   $
 
-]
+]<closure-of-subset-in-subspace>
 
 #proof[
   $
@@ -1361,7 +1440,7 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
   Let $X$ be a topological space, let $A subset.eq X$ be equipped with the subspace topology, and let $F subset.eq A$. For every $x in A$, the following are equivalent:
 
   $
-    x upright(" is a limit point of ") F upright(" in ") A quad arrow.l.r.double quad x upright(" is a limit point of ") F upright(" in ") X .
+    x "is a limit point of" F "in" A <==> x "is a limit point of" F "in" X.
   $
 
 ] <limit-points-and-subspaces>
@@ -1387,7 +1466,7 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 
   So $x$ is a limit point of $F$ in $X$.
 
-  $(arrow.l.double)$ Assume that $x$ is a limit point of $F$ in $X$. Let $U$ be a neighborhood of $x$ in the subspace $A$. By definition of the subspace topology, there exists a neighborhood $N$ of $x$ in $X$ such that
+  $(<==)$ Assume that $x$ is a limit point of $F$ in $X$. Let $U$ be a neighborhood of $x$ in the subspace $A$. By definition of the subspace topology, there exists a neighborhood $N$ of $x$ in $X$ such that
 
   $
     N inter A subset.eq U .
@@ -1997,6 +2076,8 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 
   + Suppose $x in X$ and $Y$ is a compact subset of $X$ such that $x in.not Y$. Then there exist neighborhoods $U$ of $x$ and $V$ of $Y$ such that $U inter V = nothing$.
 
+  + Each locally compact subset of $X$ is #link(<locally-closed-subset>)[locally closed].
+
 ] <properties-of-hausdorff-space>
 
 #proof[
@@ -2025,6 +2106,26 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
     $
 
     which means $U inter V = nothing$ and we complete the proof.
+
+  + Let $A$ be a locally compact subset of $X$.
+    For each $x in A$, there exists a compact neighborhood
+    $K$ of $x$ in $A$. By the definition of the subspace
+    topology, there exists an open neighborhood $U$ of
+    $x$ in $X$ such that
+    $
+      x in A inter U subset.eq K subset.eq A.
+    $
+    Intersecting with $U$, we obtain
+    $
+      A inter U subset.eq K inter U subset.eq A inter U,
+    $
+    and hence
+    $
+      A inter U = K inter U.
+    $
+    Since $K$ is compact and $X$ is Hausdorff, $K$ is
+    closed in $X$. Thus $A inter U = K inter U$ is
+    closed in $U$. Therefore, $A$ is locally closed in $X$.
 ]
 
 #definition[Completely Regular][

@@ -230,6 +230,15 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   is a union of open sets, $G - H$ is open. Therefore, $H$ is closed.
 ]
 
+#proposition[Locally Closed Subgroup is Closed][
+  Let $G$ be a topological group and $H$ be a #link(<locally-closed-subset>)[locally closed] subgroup of $G$. Then $H$ is closed in $G$.
+] <locally-closed-subgroup-is-closed>
+#proof[
+  Suppose that $H$ is locally closed in $G$. Then $H$ is open in $overline(H)$.
+  By @closure-of-subgroup-of-topological-group, $overline(H)$ is a subgroup of $G$. According to @open-subgroup-is-closed, since $H$ is an open subgroup of $overline(H)$, $H$ is closed in $overline(H)$.
+  Since $H$ is a closed dense subset of $overline(H)$, by @closed-dense-subset we have $H = overline(H)$. Therefore, $H$ is closed in $G$.
+]
+
 #proposition[Continuity of Group Homomorphism is Determined by One Point][
 
   A group homomorphism between topological groups is continuous if and only if it is continuous at one point.
@@ -307,15 +316,27 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 
 ]
 
-#proposition[Discrete Subgroups of Hausdorff Topological Groups are Closed][
+#proposition[Locally Compact Subgroups of Hausdorff Topological Groups are Closed][
 
+  Let $G$ be a Hausdorff topological group and $H$ be a locally compact subgroup of $G$. Then $H$ is closed in $G$.
+
+] <locally-compact-subgroups-of-hausdorff-topological-groups-are-closed>
+
+#proof[
+  By @properties-of-hausdorff-space, $H$ is locally closed in $G$. It follows from @locally-closed-subgroup-is-closed that $H$ is closed in $G$.
+]
+
+#corollary[Discrete Subgroups of Hausdorff Topological Groups are Closed][
   Discrete subgroups of Hausdorff topological groups are closed.
-
 ]
 
 #proof[
-  Suppose $H$ is a discrete subgroup of the Hausdorff topological group $G$. We need to show $G - H$ is open. It is sufficient to show that for any $g in G - H$ there is an open neighborhood of $g$ that does not intersect $H$. Select an open neighborhood $U in.rev 1_(G)$ such that $U inter H = { 1_(G) }$. According to @shrink-the-neighborhood-of-ab, there are open neighborhoods $V$ of $g$ such that $V V^(- 1) subset.eq U$. Therefore, for any $x\,y in V$, we have $x y^(- 1) in H$ if and only if $x = y$. Hence, $\|V inter H\|lt.eq 1$. If $V inter H = nothing$, the open neighborhood $V in.rev g$ is the desired one and we are done. Otherwise, suppose $V inter H = { x }$. Since $G$ is a Hausdorff space, there exists an open set $W$ such that $g in W$ and $x in.not W$. Then the open neighborhood $W inter V in.rev g$ is the desired one.
+  Since every discrete space is locally compact, the result
+  follows immediately from @locally-compact-subgroups-of-hausdorff-topological-groups-are-closed.
+
+  We can give an alternative proof as follows. Suppose $H$ is a discrete subgroup of the Hausdorff topological group $G$. We need to show $G - H$ is open. It is sufficient to show that for any $g in G - H$ there is an open neighborhood of $g$ that does not intersect $H$. Select an open neighborhood $U in.rev 1_(G)$ such that $U inter H = { 1_(G) }$. According to @shrink-the-neighborhood-of-ab, there are open neighborhoods $V$ of $g$ such that $V V^(- 1) subset.eq U$. Therefore, for any $x\,y in V$, we have $x y^(- 1) in H$ if and only if $x = y$. Hence, $\|V inter H\|lt.eq 1$. If $V inter H = nothing$, the open neighborhood $V in.rev g$ is the desired one and we are done. Otherwise, suppose $V inter H = { x }$. Since $G$ is a Hausdorff space, there exists an open set $W$ such that $g in W$ and $x in.not W$. Then the open neighborhood $W inter V in.rev g$ is the desired one.
 ]
+
 
 #proposition[
 
