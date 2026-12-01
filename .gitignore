@@ -1,0 +1,9 @@
+.history/*
+.idea/*
+.vscode/*
+fonts/*
+
+*.pdf
+!/images/**/*.pdf
+*.html
+.DS_Store
