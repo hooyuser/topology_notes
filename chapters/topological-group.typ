@@ -208,9 +208,9 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 
   Given any $a in G$ and $S subset.eq G$, let's denote $a S := { a s : s in S }$ and $S a := { s a : s in S }$. Then
 
-  - $S$ is open $arrow.l.r.double$ $a S$ is open $arrow.l.r.double$ $S a$ is open.
+  - $S$ is open $<==>$ $a S$ is open $<==>$ $S a$ is open.
 
-  - $S$ is closed $arrow.l.r.double$ $a S$ is closed $arrow.l.r.double$ $S a$ is closed.
+  - $S$ is closed $<==>$ $a S$ is closed $<==>$ $S a$ is closed.
 
 ] <translation-invariance-cor>
 
@@ -228,6 +228,25 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   $
 
   is a union of open sets, $G - H$ is open. Therefore, $H$ is closed.
+]
+
+#proposition[Closed Subgroups of Finite Index are Open][
+  Let $G$ be a topological group and $H$ be a closed subgroup of finite index in $G$. Then $H$ is open in $G$.
+] <closed-subgroups-of-finite-index-are-open>
+
+#proof[
+  Since $[G : H] < oo$, we have a coset decomposition
+  $
+    G = H union.sq g_(2) H union.sq dots.h.c
+    union.sq g_(n) H.
+  $
+  By @translation-invariance-cor, each $g_(i) H$ is closed.
+  Hence
+  $
+    G - H = union.big_(i = 2)^(n) g_(i) H
+  $
+  is closed as a finite union of closed sets.
+  Therefore, $H$ is open.
 ]
 
 #proposition[Locally Closed Subgroup is Closed][
@@ -802,7 +821,7 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 
 From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topological group action on topological space $X$, it is also a group action on $X$ by homeomorphisms. If $G$ is discrete, then the converse holds.
 
-#proposition[Discrete Group Acts Continuously on Topological Space $arrow.l.r.double$ Acts by Homeomorphisms][
+#proposition[Discrete Group Acts Continuously on Topological Space $<==>$ Acts by Homeomorphisms][
 
   Let $G$ be a group acting on the underlying set of a topological space $X$ through a group homomorphism $rho : G arrow.r op("Aut")_(mathsf("Set")) (X)$. Then the following are equivalent:
 
@@ -1095,11 +1114,11 @@ An important special case of orbit spaces is the left coset space of a topologic
 
   Let $H$ be a subgroup of a topological group $G$. Then we have
 
-  - $H$ is closed $arrow.l.r.double$ $G\/H$ is $op("T")_(1)$.
+  - $H$ is closed $<==>$ $G\/H$ is $op("T")_(1)$.
 
-  - $H$ is open $arrow.l.r.double$ $G\/H$ is discrete.
+  - $H$ is open $<==>$ $G\/H$ is discrete.
 
-  - Suppose $G$ is compact. $H$ is open $arrow.l.r.double$ $G\/H$ is finite.
+  - Suppose $G$ is compact. $H$ is open $<==>$ $G\/H$ is finite.
 
   - If $H$ is a normal subgroup of $G$, then $G\/H$ is a topological group.
 
@@ -1113,7 +1132,7 @@ An important special case of orbit spaces is the left coset space of a topologic
 
   - $G$ is locally compact $arrow.r.double.long$ $G\/H$ is locally compact.
 
-  - $H$ is closed $arrow.l.r.double$ $G\/H$ is Hausdorff.
+  - $H$ is closed $<==>$ $G\/H$ is Hausdorff.
 
   - $H$ is locally compact $arrow.r.double.long$ $H$ is a closed subgroup of $G$.
 
