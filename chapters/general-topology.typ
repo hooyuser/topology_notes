@@ -55,7 +55,6 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
   + $A_(i) in cal(C)(i in I)arrow.r.double.long A_(i)^(complement) in tau(i in I)arrow.r.double.long union.big_(i in I) A_(i)^(complement) in tau arrow.r.double.long (inter.big_(i in I) A_(i) )^(complement) in tau arrow.r.double.long inter.big_(i in I) A_(i) in cal(C)$.
 
   + $A_(i) in cal(C)(i = 1\,dots.h.c\,n)arrow.r.double.long A_(i)^(complement) in tau(i = 1\,dots.h.c\,n)arrow.r.double.long inter.big_(i = 1)^(n) A_(i)^(complement) in tau arrow.r.double.long (union.big_(i = 1)^(n) A_(i) )^(complement) in tau arrow.r.double.long union.big_(i = 1)^(n) A_(i) in cal(C)$.
-
 ]
 
 === Base <base>
@@ -171,7 +170,6 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
 ]
 
 #proof[
-
   Topology $tau$ via open sets $arrow.r$ topology ${ cal(N)(x)}_(x in X)$ via neighborhoods. \ We can check the neighborhoods induced by $tau$ satisfy the neighborhood axioms:
 
   + $N in cal(N)(x)arrow.r.double.long x in O subset.eq N arrow.r.double.long x in N$.
@@ -187,7 +185,6 @@ In this chapter we always assume that $(X\,tau)$ is a topological space.
     $
 
     We affirm that $O$ is the set $M$ that we are looking for.
-
 ]
 
 #definition[Filter][
@@ -296,13 +293,11 @@ We can see that for any $x in X$, neighborhood system $cal(N)(x)$ is a filter on
 ]
 
 #proof[
-
   ~ \
 
   + For any point $x in X$ and for any neighborhood $N in cal(N)(x)$, we have $N inter(nothing - { x })= nothing$. It implies that empty set has no limit points.
 
   + Omitted.
-
 ]
 
 #definition[Isolated Point][
@@ -336,9 +331,7 @@ We can see that for any $x in X$, neighborhood system $cal(N)(x)$ is a filter on
 ]
 
 #proof[
-
   Let $x in A$. For any neighborhood $N in cal(N)(x)$, there is an open set $U$ such that $x in U in N$. So $V = U inter A$ is an open neighborhood of $x$. Since $X$ is a perfect topological space, ${ x }$ is not an isolated point of $X$, which implies ${ x }$ is not an open set in $X$ and ${ x } subset.neq V$. So there exists $y in V$ such that $y eq.not x$. Thus we show $x$ is a limit point of $A$. The arbitrariness of $x$ implies $A subset.eq A'$.
-
 ]
 
 #corollary[
@@ -348,9 +341,7 @@ We can see that for any $x in X$, neighborhood system $cal(N)(x)$ is a filter on
 ]
 
 #proof[
-
   If $X$ is a perfect topological space, then $A^(compose) subset.eq(A^(compose))'subset.eq A'$. Conversely, if for any subset $A$ of $X$, $A^(compose) subset.eq A'$, then $X = X^(compose) subset.eq X'$. Since $X' subset.eq X$, we have $X = X'$, which implies $X$ is a perfect topological space.
-
 ]
 
 === Closure, Frontier, and Interior <closure-frontier-and-interior>
@@ -377,11 +368,9 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ]
 
 #proof[
-
   ~ \
 
   + Omitted.
-
 ]
 
 #proposition[Properties of Closure][
@@ -401,11 +390,9 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ] <properties-of-closure>
 
 #proof[
-
   ~ \
 
   + Omitted.
-
 ]
 
 #definition[Frontier][
@@ -441,11 +428,9 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ]
 
 #proof[
-
   ~ \
 
   + Omitted.
-
 ]
 
 #proposition[
@@ -463,11 +448,9 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ]
 
 #proof[
-
   ~ \
 
   + Omitted.
-
 ]
 
 #proposition[Equivalent Characterisations of Closed Set][
@@ -483,7 +466,6 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ] <equivalent-characterisations-of-closed-set>
 
 #proof[
-
   \(i)$arrow.r.double.long$(ii). Let $x in A'$. Suppose, for contradiction, that $x in.not A$. Since $A$ is closed, $X - A$ is open. Hence $X - A$ is an open neighborhood of $x$. But
 
   $
@@ -501,7 +483,6 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
   \(ii)$arrow.r.double.long$(iii). Suppose $A' subset.eq A$. We prove that $overline(A) subset.eq A$. Let $x in overline(A)$. Suppose, for contradiction, that $x in.not A$. Since $x in overline(A)$, every neighborhood of $x$ in $X$ intersects $A$. But $x in.not A$, so $A = A - { x }$. Hence every neighborhood of $x$ intersects $A - { x }$. Therefore $x in A'$. By assumption $A' subset.eq A$, so $x in A$, a contradiction.
 
   \(iii)$arrow.r.double.long$(i). Suppose $A = overline(A)$. Since $overline(A)$ is closed in $X$, it follows that $A$ is closed in $X$.
-
 ]
 
 #proposition[
@@ -519,11 +500,9 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ]
 
 #proof[
-
   ~ \
 
   + Omitted.
-
 ]
 
 #proposition[
@@ -537,11 +516,9 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ]
 
 #proof[
-
   ~ \
 
   + Omitted.
-
 ]
 
 #definition[Dense Set][
@@ -561,11 +538,9 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ]
 
 #proof[
-
   ~ \
 
   + Omitted.
-
 ]
 
 === Net
@@ -677,11 +652,9 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ]
 
 #proof[
-
   + Suppose $f$ is locally constant. It is sufficient to show Let $f$ is constant when $X$ is connected. Take some $x_(0) in X$, and define two sets: $U = f^(- 1) (x_(0))$ and $V = X - U$. For any $a in U$, there is open neighborhood $K$ of such that $f(V)= { f(x_(0))}$, which implies $K subset.eq U$. Hence $U$ is open. Similarly, for any $b in V$, there is open neighborhood $L$ of such that $f(L)= { f(b)}$, which implies $L subset.eq V$. Hence $V$ is open. Since $U$ and $V$ are disjoint open sets and $U union V = X$, by the connectedness of $X$, either $U$ or $V$ must be empty. Since $x_(0) in U$, we know that $V$ must be empty. Therefore, $f$ is constant on $X$.
 
   + $arrow.r.double$ (Continuous implies Locally Constant) Let $f : X arrow.r Y$ be continuous. Take a point $x in X$. Because $Y$ is a discrete space, the singleton set ${ f(x)}$ is open in $Y$. Then $f^(- 1) (f(x))$ is open in $X$ (since $f$ is continuous). Therefore, there exists an open neighborhood $U$ of $x$ such that $U subset.eq f^(- 1) (f(x))$. This implies that $f$ is constant on $U$. Thus $f$ is locally constant. \ $arrow.l.double$ (Locally Constant implies Continuous) Assume that $f$ is locally constant. Let $V$ be an arbitrary open subset of $Y$. We need to show that $f^(- 1) (V)$ is open in $X$. Take any point $x in f^(- 1) (V)$. Then $f(x)in V$. Because $f$ is locally constant, there exists an open neighborhood $U$ of $x$ such that $f(U)= { f(x)} subset.eq V$. So we have $U subset.eq f^(- 1) (V)$. Therefore, $f^(- 1) (V)$ is open in $X$.
-
 ]
 
 === Local Homeomorphism <local-homeomorphism>
@@ -698,11 +671,9 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ] <equivalent-definition-of-local-homeomorphism>
 
 #proof[
-
   Suppose $f : X arrow.r Y$ is a local homeomorphism. First show $f$ is continuous. For any $x in X$, there exists an open neighborhood $U$ of $x$ such that $f(U)$ is open in $Y$ and $f\|_(U): U arrow.r f(U)$ is a homeomorphism. Given any open neighborhood $V$ of $f(x)$, $V inter f(U)$ is open in $f(U)$, which implies $W :=(f\|_(U))^(- 1) (V inter f(U))$ is open in $U$ and also open in $X$. Hence $W$ is an open neighborhood of $x$ in $X$ such that $f(W)subset.eq V$, which implies $f$ is continuous.
 
   Next show $f$ is open. For any $x in X$, there exists an open neighborhood $U$ of $x$ such that $f(U)$ is open in $Y$ and $f\|_(U): U arrow.r f(U)$ is a homeomorphism. Given any open neighborhood $N$ of $x$, $f(N inter U)$ is open in both $f(U)$ and $Y$. Since $f(N inter U)$ is an open neighborhood of $f(x)$ in $Y$, $f(N)$ is a neighborhood of $f(x)$ in $Y$. From @equivalent-definition-of-open-map we see $f$ is open.
-
 ]
 
 #proposition[Local Homeomorphism Transfers Local Properties][
@@ -739,9 +710,7 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 ] <equivalent-definition-of-open-map>
 
 #proof[
-
   \(i) $arrow.r.double$ (ii): Given any $x in X$ and any open neighborhood $N in cal(N)(x)$, $f(N)$ is open in $Y$. Since $f(x)in f(N)$, $f(N)$ is a neighborhood of $f(x)$. \ (ii) $arrow.r.double$ (i): Given any open set $U subset.eq X$, for any $x in U$, $U in cal(N)(x)$. By assumption, $f(U)$ is a neighborhood of $f(x)$. Therefore, for any $y in f(U)$, there exists a open neighborhood $V$ of $y$ such that $V subset.eq f(U)$, which implies $f(U)$ is open in $Y$.
-
 ]
 
 #proposition[
@@ -868,7 +837,6 @@ The discrete topology is the finest possible topology on the set $X$.
 ]
 
 #proof[
-
   Note that compact sets in $X$ are exactly the finite subsets of $X$. Given a finite set $K subset.eq X$ and an open set $U subset.eq Y$, we have
 
   $
@@ -876,7 +844,6 @@ The discrete topology is the finest possible topology on the set $X$.
   $
 
   Therefore the topologies generated by all $P(x, U)$ and all $W(K, U)$ are the same.
-
 ]
 
 #proposition[Compact-open Topology from Compact Space to Metric Space][
@@ -994,7 +961,6 @@ The discrete topology is the finest possible topology on the set $X$.
     Taking the supremum over $x in X$ yields $e(g\,f)< epsilon$, which means $g in B(f\,epsilon)$. Thus, we have $U subset.eq B(f\,epsilon)$, proving $tau_(op("met")) subset.eq tau_(op("co"))$.
 
   Therefore, we conclude that $tau_(op("met")) = tau_(op("co"))$.
-
 ]
 
 === Topology of Compact Convergence <topology-of-compact-convergence>
@@ -1049,7 +1015,6 @@ The discrete topology is the finest possible topology on the set $X$.
 ]
 
 #proof[
-
   - $tau_(op("co")) subset.eq tau_(op("cc"))$. We need to show that for any compact subset $K subset.eq X$ and any open set $V subset.eq Y$,
 
     $
@@ -1103,7 +1068,6 @@ The discrete topology is the finest possible topology on the set $X$.
       & = {g in op("Hom")_(mathsf("Top")) ( X \, Y ) divides sup_(x in K) d (g \|_(K) \, f \|_(K) ) < epsilon.alt}\
       & = B(f\;K\,epsilon.alt).
     $
-
 ]
 
 == Basic Construction <basic-construction>
@@ -1169,7 +1133,6 @@ The discrete topology is the finest possible topology on the set $X$.
 
 #proof[
   \(i)$arrow.r.double.long$(ii). If $tau$ is the initial topology on $X$ with respect to $(f_(i) )_(i in I)$, then for each $i in I$, $f_(i)$ is continuous. Therefore, if $x_(alpha) arrow.r x$ in $(X\,tau)$, then for each $i in I$, $f_(i) (x_(alpha))arrow.r f_(i) (x)$ in $Y_(i)$. Conversely, if for each $i in I$, $f_(i) (x_(alpha))arrow.r f_(i) (x)$ in $Y_(i)$, then for any open set $U in tau$, there exists an index $i in I$ such that $f_(i)^(- 1) (U)$ is open in $(X\,tau)$. Since $f_(i) (x_(alpha))arrow.r f_(i) (x)$, there exists $alpha_(0) in A$ such that for all $alpha gt.eq alpha_(0)$, $f_(i) (x_(alpha))in U$. Hence, $x_(alpha) arrow.r x$ in $(X\,tau)$. \ (ii)$arrow.r.double.long$(i). Omitted.
-
 ]
 
 #proposition[Characteristic Property of Initial Topology][
@@ -1192,7 +1155,6 @@ The discrete topology is the finest possible topology on the set $X$.
 ]
 
 #proof[
-
   - \(i) $arrow.r.double.long$ (ii): Suppose $tau_(X)$ is the initial topology on $X$ with respect to the family $(f_(i) )_(i in I)$. For any $U in tau_(i)$, $f_(i)^(- 1) (U)in tau_(X)$. If $g$ is continuous, then the composition $f_(i) compose g$ is continuous. Conversely, if $f_(i) compose g$ is continuous for each $i in I$, then $g^(- 1) (f_(i)^(- 1) (U))in tau_(Z)$ for any $U in tau_(i)$. Since $tau_(X)$ is generated by the subbase
 
     $
@@ -1208,7 +1170,6 @@ The discrete topology is the finest possible topology on the set $X$.
     $g$ is continuous.
 
   - \(ii) $arrow.r.double.long$ (i): Omitted.
-
 ]
 
 #proposition[Transitivity of the Initial Topology][
@@ -1267,7 +1228,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ]
 
 #proof[
-
   For any $U in tau$, we have
 
   $
@@ -1281,7 +1241,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
   $
 
   which implies $tau\|_(A) subset.eq tau'$.
-
 ]
 
 #proposition[Closed Set in Topological Subspace][
@@ -1291,7 +1250,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ]
 
 #proof[
-
   If $V$ is closed in $A$, then $A - V$ is open in $A$. Since $A - V = A inter U$ for some open set $U$ in $X$, we have
 
   $
@@ -1301,7 +1259,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
   So $V = A inter(X - U)$ for a closed set $X - U$ in $X$.
 
   Conversely, if $V = A inter W$ for some closed set $W$ in $X$, then $A - V = A inter(X - W)$ is open in $A$. Hence $V$ is closed in $A$.
-
 ]
 
 #proposition[Continuous Map onto Image][
@@ -1311,7 +1268,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ] <continuous-map-onto-image>
 
 #proof[
-
   For any $U in tau\|_(f(X))$, there exists $V in tau$ such that $U = V inter f(X)$. Since $f$ is continuous, we have
 
   $
@@ -1319,7 +1275,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
   $
 
   which implies $g$ is continuous.
-
 ]
 
 #proposition[Subspace of Subspace is Subspace][
@@ -1329,9 +1284,7 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ] <subspace-of-subspace-is-subspace>
 
 #proof[
-
   This a direct consequence of @transitivity-of-initial-topology.
-
 ]
 
 #definition[Topological Embedding][
@@ -1357,7 +1310,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
                      & = B inter (inter.big { F' subset.eq B mid(|) F' "is closed in" X "and" A subset.eq F' }) \
                      & = B inter op("cl")_(X) (A).
   $
-
 ]
 
 #proposition[Denseness is Transitive][
@@ -1368,7 +1320,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 
 #proof[
   If $B$ is dense in $X$ and $A$ is dense in $B$, then we have $overline(B) = X$ and $overline(A) inter B = B$. Since $B subset.eq overline(A)$ and $overline(A)$ is closed in $X$, we have $overline(B) subset.eq overline(A)$, which implies $X subset.eq overline(A)$. Since $overline(A) subset.eq X$, we have $overline(A) = X$.
-
 ]
 
 #proposition[Closed Subset of Closed Subspace is Closed][
@@ -1381,7 +1332,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
   If $A$ is closed in $X$, since $A = B inter A$, it follows that $A$ is closed in $B$.
 
   Conversely, if $A$ is closed in $B$, then $A = B inter C$ for some closed set $C$ in $X$. Since $B$ is closed in $X$, we have $A$ is closed in $X$.
-
 ]
 
 #proposition[Open/Closed Continuous Injections are Embeddings][
@@ -1391,9 +1341,7 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ] <open-or-closed-continuous-injections-are-embeddings>
 
 #proof[
-
   Suppose $f : X arrow.r Y$ is a continuous injection. Let $tilde(f) : X arrow.r f(X)$ be the map defined by $tilde(f)(x)= f(x)$. Then we see $tilde(f)$ is a bijection. According to @continuous-map-onto-image, if $f(X)$ is endowed with subspace topology, then $tilde(f) : X arrow.r f(X)$ is continuous. According to @homeomorphisms-are-open-continuous-bijections, a continuous bijection is a homeomorphism if and only if it is an open map (or a closed map). Therefore, if $f$ is open (or closed), then $f$ is a topological embedding.
-
 ]
 
 #proposition[
@@ -1403,11 +1351,9 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ]
 
 #proof[
-
   Suppose $f : X arrow.r Y$ is a topological embedding. If $f$ is a closed map, since $X$ is closed in $X$, we see $f(X)$ is closed in $Y$.
 
   Conversely, if $f(X)$ is closed in $Y$, then for any closed set $A subset.eq X$. Let $tilde(f) : X arrow.r f(X)$ be the homeomorphism defined by $tilde(f)(x)= f(x)$. Then we have $f(A)= tilde(f)(A)$ is closed in $f(X)$. According to @closed-subset-of-closed-subspace-is-closed, $f(A)$ is closed in $Y$. Hence $f$ is a closed map.
-
 ]
 
 #proposition[Limit Points and Subspaces][
@@ -1421,7 +1367,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 ] <limit-points-and-subspaces>
 
 #proof[
-
   $(arrow.r.double.long)$ Assume that $x$ is a limit point of $F$ in $A$. Let $N$ be a neighborhood of $x$ in $X$. Since $x in A$, $N inter A$ is a neighborhood of $x$ in the subspace $A$. Hence, by assumption,
 
   $
@@ -1467,7 +1412,6 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
   $
 
   So $x$ is a limit point of $F$ in $A$.
-
 ]
 
 === Quotient Topology <quotient-topology>
@@ -1499,7 +1443,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 ] <universal-property-of-quotient-space>
 
 #proof[
-
   Define
 
   $
@@ -1524,7 +1467,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   $
     g([x])= g(pi(x))= f(x)arrow.r.double.long g = macron(f) .
   $
-
 ]
 
 #definition[Quotient Map between Topological Spaces][
@@ -1564,7 +1506,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 ] <equivalent-characterization-of-quotient-map>
 
 #proof[
-
   - \(ii) $arrow.r.double.long$ (iii). Suppose (ii) holds. If $f$ is continuous, then the composition $f compose pi$ is continuous. Conversely, if $f compose pi$ is continuous, then for any open set $U subset.eq Y$, we see
 
     $
@@ -1572,7 +1513,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
     $
 
     is open in $X$, which implies $f^(- 1) (U)$ is open in $Y$. Thus, $f$ is continuous.
-
 ]
 
 #proposition[Open and Closed Continuous Surjections are Quotient Maps][
@@ -1588,11 +1528,9 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 ] <criterion-for-Hausdorffness-of-quotient-space>
 
 #proof[
-
   First assume $Y$ is Hausdorff. If $(x_(1) \, x_(2) ) in.not cal(R)$, then there are disjoint neighborhoods $V_(1)$ of $pi (x_(1) )$ and $V_(2)$ of $pi (x_(2) )$, and it follows that $pi^(- 1) (V_(1) ) times pi^(- 1) (V_(2) )$ is a neighborhood of $(x_(1) \, x_(2) )$ that is disjoint from $cal(R)$. Thus $cal(R)$ is closed. (This implication does not require the assumption that $pi$ is open.)
 
   Conversely, assume $cal(R)$ is closed. Given distinct points $y_(1)\,y_(2) in Y$, choose $x_(1)\,x_(2) in$ $X$ such that $pi (x_(i) ) = y_(i)$. Because $(x_(1) \, x_(2) ) in.not cal(R)$, there is a product neighborhood $U_(1) times U_(2)$ of $(x_(1) \, x_(2) )$ in $X times X$ that is disjoint from $cal(R)$. Since $pi$ is open, $pi (U_(1) )$ and $pi (U_(2) )$ are disjoint neighborhoods of $y_(1)$ and $y_(2)$, respectively.
-
 ]
 
 #corollary[
@@ -1602,9 +1540,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 ]
 
 #proof[
-
   Apply @criterion-for-Hausdorffness-of-quotient-space to the open quotient map $X arrow.r X\/tilde.op$.
-
 ]
 
 #proposition[
@@ -1621,7 +1557,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 ] <product-of-open-quotient-maps-is-open-quotient-map>
 
 #proof[
-
   Since $pi$ is a continuous surjection, it is sufficient to show that for any subset $U in product_(i in I) Y_(i)$,
 
   $
@@ -1635,7 +1570,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   $
 
   According to @openness-of-product-map, since each $pi_(i)$ is a surjective open map, $pi$ is an open map. Therefore, $U$ is open in $product_(i in I) Y_(i)$, which implies $pi$ is an quotient map.
-
 ]
 
 === Product Topology
@@ -1700,7 +1634,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 ] <projections-from-product-topology-spaces-are-open>
 
 #proof[
-
   For any $U in tau$, it can be written as follows
 
   $
@@ -1721,7 +1654,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
                      & = union.big_(j in J) "pr"_(alpha) (product_(alpha in I) inter.big_(k = 1)^(n_(j)) V_(alpha\,k\,j)) \
                      & = union.big_(j in J) inter.big_(k = 1)^(n_(j)) V_(alpha\,k\,j) in tau_(alpha) .
   $
-
 ]
 
 #corollary[
@@ -1735,9 +1667,7 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 ]
 
 #proof[
-
   According to @projections-from-product-topology-spaces-are-open, both $"pr"_(1) : X times Y arrow.r X$ and $"pr"_(2) : X times Y arrow.r Y$ are open maps.
-
 ]
 
 #proposition[
@@ -1754,7 +1684,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 ] <openness-of-product-map>
 
 #proof[
-
   Suppose $cal(B)$ is the #statement-link(<basis-of-product-topology>)[natural basis] of $product_(i in I) X_(i)$. To show that $pi$ is an open map, it suffices to show that for any $B in cal(B)$, $pi(B)$ is open in $product_(i in I) Y_(i)$. Note
 
   $
@@ -1768,7 +1697,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   $
 
   Since all $pi_(i)$ are open maps, $pi_(i) (U_(i))$ is open in $Y_(i)$ for all $i in I$. Since all but finitely many $pi_(i)$ are surjective, we have $pi_(i) (U_(i))= Y_(i)$ for all but finitely many $i in I$. Therefore, $pi(B)$ is open in $product_(i in I) Y_(i)$.
-
 ]
 
 #proposition[Closure of Product of Subsets][
@@ -1784,7 +1712,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
 ] <closure-of-product-of-subsets>
 
 #proof[
-
   First, since $A_(i) subset.eq overline(A_(i))$ for each $i in I$, we have
 
   $
@@ -1844,7 +1771,6 @@ It is easy to check that $pi$ is a continuous surjection from $(X\,tau)$ to $(X\
   $
     overline(product_(i in I) A_(i)) = product_(i in I) overline(A_(i)) .
   $
-
 ]
 
 #definition[Box Topology][
@@ -1920,7 +1846,6 @@ For finite product, the product topology and the box topology coincide. However,
 ] <equivalent-characterization-of-stone-space>
 
 #proof[
-
   \(ii) $arrow.r.double.long$ (i). Let $(( X_(i) )_(i in I) \, ( f_(j\,i) : X_(i) arrow.l X_(j) )_(i lt.eq j))$ be an inverse system of finite discrete spaces and
 
   $
@@ -1953,7 +1878,6 @@ For finite product, the product topology and the box topology coincide. However,
   - #emph[Hausdorff:] Finite discrete spaces are Hausdorff. From @properties-of-hausdorff-space we see products of Hausdorff spaces are Hausdorff. And $varprojlim_(i in I) X_(i)$ as a subspace of the Hausdorff space $product_(i in I) X_(i)$ is Hausdorff.
 
   - #emph[Totally disconnected:] According to @properties-of-discrete-spaces, discrete spaces are totally disconnected. According to @properties-of-totally-disconnected-space, the product of totally disconnected spaces is totally disconnected. Hence $product_(i in I) X_(i)$ is totally disconnected. Since subspaces of totally disconnected spaces are totally disconnected, $varprojlim_(i in I) X_(i)$ is totally disconnected.
-
 ]
 
 == Separation Axiom <separation-axiom>
@@ -1990,7 +1914,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 ] <properties-of-t1-space>
 
 #proof[
-
   + Suppose $X$ is a $op("T")_(1)$ space and $Y$ is a subspace of $X$. Then for any $y in Y$, we have
 
     $
@@ -2042,7 +1965,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
     $
 
     which is a contradiction. Therefore, for every neighborhood $N$ of $x$ in $X$, $N inter A$ is infinite.
-
 ]
 
 #definition[Hausdorff Space/$op("T")_(2)$ Space][
@@ -2078,7 +2000,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 ] <properties-of-hausdorff-space>
 
 #proof[
-
   + Let $K$ be a compact subset of $X$. Fixed some $x in X - K$. For any $y in K$, there exist open neighborhoods $U_(y)$ of $x$ and $V_(y)$ of $y$ such that $U_(y) inter V_(y) = nothing$. ${ V_(y) }_(y in K)$ is an open cover of $K$. Since $K$ is compact, there exists a finite subcover ${ V_(y_(i)) }_(i = 1)^(n)$ of $K$. Let
 
     $
@@ -2104,7 +2025,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
     $
 
     which means $U inter V = nothing$ and we complete the proof.
-
 ]
 
 #definition[Completely Regular][
@@ -2154,7 +2074,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 ]
 
 #proof[
-
   Let $X$ be a compact Hausdorff topological space and let $A$ and $B$ be disjoint closed sets in $X$. By @sufficient-condition-for-compactness, the compactness of $X$ implies the compactness of $A$ and $B$. By @properties-of-hausdorff-space, for any $y in B$ there exists an open set $U_(y)$ containing $X$ and an open neighborhood $V_(y) in.rev y$ such that $U_(y) inter V_(y) = nothing$. Since $B$ is compact, the open cover ${V_(y) }_(y in B)$ of $B$ has a finite subcover ${ V_(y_(j)) }_(j = 1)^(n)$. The open sets
 
   $
@@ -2162,7 +2081,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
   $
 
   are then disjoint open sets, proving that $X$ is normal.
-
 ]
 
 == Countability Axioms <countability-axioms>
@@ -2197,7 +2115,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 ]
 
 #proof[
-
   Let $X$ be a second-countable space with a countable base $cal(B)$. For any $x in X$, and any neighborhood $N in cal(N)(x)$, there exists an open set $B_(N) in cal(B)$ such that $x in B_(N) subset.eq N$. Hence
 
   $
@@ -2213,7 +2130,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
   $
 
   is a countable subset of $X$. To see $D$ is dense in $X$, for any point $x in X$ and for any neighborhood $N in cal(N)(x)$, we have $x_(B_(N)) in B_(N) inter D subset.eq N inter D$. Therefore $D$ is dense in $X$.
-
 ]
 
 #proposition[Sujective Open Maps Preserve Second-Countability][
@@ -2223,7 +2139,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 ]
 
 #proof[
-
   Let $cal(B)$ be a countable base of $X$. We show that ${ f(B)divides B in cal(B) }$ is a countable base of $Y$. Since $f$ is surjective, for any $y in Y$, there exists $x in X$ such that $f(x)= y$. Since $cal(B)$ is a base of $X$, for any neighborhood $N$ of $x$ in $X$, there exists $B_(N) in cal(B)$ such that $x in B_(N) subset.eq N$. Since $f$ is an open map, $f(B_(N))$ is an open neighborhood of $y$ in $Y$. Moreover, since $f(B_(N))subset.eq f(N)$, we have
 
   $
@@ -2231,7 +2146,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
   $
 
   Hence ${ f(B)divides B in cal(B) }$ is a base of $Y$. Since $cal(B)$ is countable, ${ f(B)divides B in cal(B) }$ is countable. Therefore, $Y$ is second-countable.
-
 ]
 
 #theorem[Urysohn's Metrization Theorem][
@@ -2333,9 +2247,7 @@ $
 ]
 
 #proof[
-
   \(i) $arrow.r.double$ (ii): Let ${ U_(alpha) }_(alpha in I)$ be an open cover of $K$ in $X$. Then ${ U_(alpha) inter K }$ is an open cover of $K$ in $K$. Since $K$ is compact, there exists a finite subcover ${ U_(alpha_(i)) inter K }_(i = 1)^(n)$ of $K$. \ (ii) $arrow.r.double$ (i): Let ${ V_(alpha) }$ be an open cover of $K$. Then ${ V_(alpha) }$ restricts to a collection of sets ${ V_(alpha) inter K }$ open in $K$ that still covers $K$. Since ${ V_(alpha) }$ has a finite subcover ${ V_(alpha_(i)) }_(i = 1)^(n)$ that covers $K$, ${ V_(alpha_(i)) inter K }_(i = 1)^(n)$ is a finite subcover of $K$.
-
 ]
 
 #lemma[
@@ -2345,9 +2257,7 @@ $
 ]
 
 #proof[
-
   For any collection of sets ${ V_(alpha) }$ open in $X$ that covers $S$, it restricts to a collection of sets ${ T inter V_(alpha) }$ open in $T$ that still covers $S$. If we have a finite subcover ${ V_(alpha_(i)) }_(i = 1)^(n)$ of $S$ in $X$, then ${ T inter V_(alpha_(i)) }_(i = 1)^(n)$ is a finite subcover of $S$ in $T$. Conversely, for any collection of open sets ${ W_(alpha) }$ open in $T$ that covers $S$, we can find a collection of sets ${ V_(alpha) }$ open in $X$ such that $W_(alpha) = T inter V_(alpha)$. If we have a finite subcover ${ W_(alpha_(i)) }_(i = 1)^(n)$ of $S$ in $T$, then ${ V_(alpha_(i)) }_(i = 1)^(n)$ is a finite subcover of $S$ in $X$.
-
 ]
 
 we see that compactness is an inherent notion to the topological space and does not depend on how the space is embedded in a larger space.
@@ -2359,7 +2269,6 @@ we see that compactness is an inherent notion to the topological space and does 
 ] <tube-lemma>
 
 #proof[
-
   For every $a in A$ and $b in B$ there exist opens $U_((a\,b))$ of $X$ and $V_((a\,b))$ of $Y$ such that $(a\,b)in U_((a\,b)) times V_((a\,b)) subset.eq W$. Fix $b$ and we see there exist a finite number $a_(1)\,dots.h\,a_(n)$ such that $A subset.eq U_((a_(1) \, b)) union dots.h union U_((a_(n) \, b))$. Hence
 
   $
@@ -2367,7 +2276,6 @@ we see that compactness is an inherent notion to the topological space and does 
   $
 
   Thus for every $b in B$ there exists opens $U_(b) subset.eq X$ and $V_(b) subset.eq Y$ such that $A times { b } subset.eq U_(b) times V_(b) subset.eq W$. As above there exist a finite number $b_(1)\,dots.h\,b_(m)$ such that $B subset.eq V_(b_(1)) union dots.h union V_(b_(m))$. Then we win because $A times B subset.eq (U_(b_(1)) inter dots.h inter U_(b_(m))) times (V_(b_(1)) union dots.h union V_(b_(m)))$.
-
 ]
 
 #proposition[Equivalent Characterization of Compactness][
@@ -2377,7 +2285,6 @@ we see that compactness is an inherent notion to the topological space and does 
 ] <equivalent-characterization-of-compactness>
 
 #proof[
-
   If $X$ is not compact, there exists an open covering $X = union.big_(i in I) U_(i)$ such that no finite number of $U_(i)$ cover $X$. Let $Z$ be the subset of the power set $2^(I)$ of $I$ consisting of $I$ and all nonempty finite subsets of $I$
 
   $
@@ -2399,7 +2306,6 @@ we see that compactness is an inherent notion to the topological space and does 
   If $(x\,J)in.not M$, then $x in U_(i)$ for some $i in J$. Hence $U_(i) times U_({ i }) subset.eq X times Z$ is an open subset containing $(x\,J)$ and not intersecting $M$. Hence $M$ is closed. The projection of $M$ to $Z$ is $Z - { I }$ which is not closed. Hence $X times Z arrow.r Z$ is not closed.
 
   Assume $X$ is compact. Let $Z$ be a topological space. Let $M subset.eq X times Z$ be any closed set. Let $z in Z$ be a point which is not in $op("pr")_(2) (M)$. By the @tube-lemma, there exists an open $U subset.eq Z$ such that $X times U$ is contained in the complement of $M$. Hence $op("pr")_(2) (M)$ is closed.
-
 ]
 
 #proposition[Properties of Compact Space][
@@ -2411,7 +2317,6 @@ we see that compactness is an inherent notion to the topological space and does 
 ] <properties-of-compact-space>
 
 #proof[
-
   + Suppose, for contradiction, that $A$ has no limit point in $X$. Then $A' = nothing subset.eq A$. By @equivalent-characterisations-of-closed-set, $A$ is closed in $X$. By @sufficient-condition-for-compactness, $A$ is compact.
 
     For every $x in X$, since $x$ is not a limit point of $A$, there exists an open neighborhood $U_(x)$ of $x$ in $X$ such that
@@ -2439,7 +2344,6 @@ we see that compactness is an inherent notion to the topological space and does 
     $
 
     which contradicts the assumption that $A$ is infinite. Therefore, $A$ has at least one limit point in $X$.
-
 ]
 
 #proposition[Sufficient Condition for Compactness][
@@ -2461,9 +2365,7 @@ we see that compactness is an inherent notion to the topological space and does 
 ] <sufficient-condition-for-compactness>
 
 #proof[
-
   + Let $X$ be a compact topological space and $A$ be a closed subset of $X$. Suppose ${ U_(alpha) }$ is collection of open sets that covers $A$. Then ${ U_(alpha) } union { X - A }$ is an open cover of $X$. Since $X$ is compact, there exists a finite subcover ${ U_(alpha_(i)) }_(i = 1)^(n) union {(X - A)}$ that covers $X$. Then ${ U_(alpha_(i)) }_(i = 1)^(n)$ is a finite subcover of $A$. Therefore, $A$ is compact.
-
 ]
 
 #definition[Compact Continuous Mapping][
@@ -2511,7 +2413,6 @@ we see that compactness is an inherent notion to the topological space and does 
 ] <properties-of-locally-compact-space>
 
 #proof[
-
   Fix $x =(x_(1)\,x_(2)\,dots.h.c\,x_(n))in X_(1) times X_(2) times dots.h.c times X_(n)$. For each $i = 1\,2\,dots.h.c\,n$, since $X_(i)$ is locally compact, there exists an open set $U_(i)$ and a compact set $K_(i)$ such that
 
   $
@@ -2519,7 +2420,6 @@ we see that compactness is an inherent notion to the topological space and does 
   $
 
   Let $U = U_(1) times U_(2) times dots.h.c times U_(n)$ and $K = K_(1) times K_(2) times dots.h.c times K_(n)$. By Tychonoff's theorem, $K$ is compact. Thus $U$ is an open neighborhood of $(x_(1)\,x_(2)\,dots.h.c\,x_(n))$ and $K$ is a compact neighborhood of $(x_(1)\,x_(2)\,dots.h.c\,x_(n))$. Hence the product space is locally compact.
-
 ]
 
 #definition[Sequentially Compact Space][
@@ -2570,9 +2470,7 @@ we see that compactness is an inherent notion to the topological space and does 
 ] <universally-closed-map>
 
 #proof[
-
   \(iv)$arrow.r.double.long$(i): Suppose $f$ is proper. For any $y in Y$, since ${ y }$ is compact, $f^(- 1) (y)$ is compact. \ (ii)$arrow.r.double.long$(iii): Take $g : Y times Z arrow.r Y$ to be the projection. \ (iii)$arrow.r.double.long$(iv): First we show $f$ is closed. By taking $Z = { * }$, $f$ can be identified with the map $X times { * } arrow.r Y times { * }$ which is assumed closed. Choose any compact subset $K subset.eq Y$. Let $Z$ be any topological space. Because $Z times X arrow.r Z times Y$ is closed we see the map $Z times f^(- 1) (K)arrow.r Z times K quad$ is closed $quad$ (if $quad T quad$ is closed in $Z times f^(- 1) (K)$, write $T = Z times f^(- 1) (K)inter T'$ for some closed $T' subset.eq Z times X$ ). Because $K$ is compact, $K times Z arrow.r Z$ is closed by @equivalent-characterization-of-compactness. Hence the composition $Z times f^(- 1) (K)arrow.r Z times K arrow.r Z$ is closed and therefore $f^(- 1) (K)$ must be compact by @equivalent-characterization-of-compactness again.
-
 ]
 
 #proposition[
@@ -2586,9 +2484,7 @@ we see that compactness is an inherent notion to the topological space and does 
 ]
 
 #proof[
-
   We only prove the case where $Y$ is a locally compact Hausdorff space. \ (i) $arrow.r.double$ (ii): Suppose $f$ is proper. It is sufficient to show that $f$ is a closed map. For any closed set $A subset.eq X$, it is sufficient to show that for any $y in Y - f(A)$, there exists an neighborhood $W$ of $y$ such that $W inter f(A)= nothing$. Since $Y$ is locally compact, there exists an compact neighborhood $K$ of $y$. Since $f$ is proper, $f^(- 1) (K)$ is compact. Since $A inter f^(- 1) (K)$ is closed subset of compact space $f^(- 1) (K)$, it is compact, which implies $f (A inter f^(- 1) ( K )) = f(A)inter K$ is compact. Note that $K$ is Hausdorff, $f(A)inter K$ is closed subset of $K$, and $y in K - f(A)inter K$. By the #statement-link(<properties-of-hausdorff-space>)[property of Hausdorff space], there exists an open neighborhoods $U$ of $y$ and $V$ of $f(A)inter K$ in $K$ such that $U inter V = nothing$. Since $U subset.eq K - f(A)$, we have $U inter f(A)= nothing$. Suppose $U = O inter K$ where $O$ is open in $Y$. Let $W := O inter K^(compose) subset.eq U$. Note that $y in K^(compose)$. We see $W$ is an open neighborhood of $y$ in $Y$ such that $W inter f(A)= nothing$. Therefore, $f$ is a closed map.
-
 ]
 
 == Irreducibility <irreducibility>
@@ -2611,13 +2507,11 @@ we see that compactness is an inherent notion to the topological space and does 
 ]
 
 #proof[
-
   + Suppose $U$ is a nonempty open subset of $X$. First we show $U$ is dense. Since $X = overline(U) union(X - U)$ is a union of two closed subsets, we have either $X = overline(U)$ or $X = X - U$. Since $U$ is nonempty, there must be $X = overline(U)$. Therefore, $U$ is dense.
 
     Then we show $U$ is irreducible. Suppose $U = Y union Z$ with $Y$ and $Z$ closed in $U$. By definition of subspace topology, there exist closed sets $Y'$ and $Z'$ in $X$ such that $Y = Y' inter U$ and $Z = Z' inter U$. Let $W = Z' union(X - U)$, then $W$ is closed in $X$ and $X = Y' union W$ is a union of two closed subsets. Since $X$ is irreducible, we have either $X = Y'$ or $X = W$. If $X = Y'$, then $Y = U$. If $X = W$, then $X -(Z' union(X - U))=(X - Z')inter U = nothing$, which means $U subset.eq Z'$. Since $Z = Z' inter U$, we have $Z = U$. Therefore, $U$ is irreducible.
 
   + Suppose $A$ is an irreducible subset of $X$. If $overline(A) = Y union Z$ with $Y$ and $Z$ closed in $overline(A)$, we have $Y = Y' inter overline(A)$ and $Z = Z' inter overline(A)$ for some closed sets $Y'$ and $Z'$ in $X$. Since $A subset.eq overline(A)$, we have $A = A inter overline(A) =(A inter Y)union(A inter Z)$, where $A inter Y = A inter(Y' inter overline(A))= A inter Y'$ and $A inter Z = A inter(Z' inter overline(A))= A inter Z'$ are closed set in $A$. Since $A$ is irreducible, we have either $A = A inter Y$ or $A = A inter Z$. Without loss of generality, assume $A = A inter Y$. Then we have $A subset.eq Y$. Note $Y = Y' inter overline(A)$ is closed in $X$, the minimality of $overline(A)$ implies $overline(A) subset.eq Y$. Since $Y subset.eq overline(A)$, we have $overline(A) = Y$. Therefore, $overline(A)$ is irreducible.
-
 ]
 
 == Metric Spaces <metric-spaces>
@@ -2661,7 +2555,6 @@ In a pseudometric space, one may have $d(x\,y)= 0$ for distinct points $x eq.not
 ]
 
 #proof[
-
   Acoording to @sufficient-condition-for-base, we need to show that $cal(B)$ satisfies the following properties:
 
   + $cal(B)$ covers $X$.
@@ -2669,7 +2562,6 @@ In a pseudometric space, one may have $d(x\,y)= 0$ for distinct points $x eq.not
   + $forall B_(epsilon.alt_(1)) (a)\,B_(epsilon.alt_(2)) (b)in cal(B)$, $forall x in B_(epsilon.alt_(1)) (a)inter B_(epsilon.alt_(2)) (b)$, $exists B_(epsilon.alt_(3)) (c)in cal(B)$ such that $x in B_(epsilon.alt_(3)) (c)subset.eq B_(epsilon.alt_(1)) (a)inter B_(epsilon.alt_(2)) (b)$,
 
   \(i) is trivial. For (ii), let $c = x$ and $epsilon.alt_(3) = min { epsilon.alt_(1) - d(a\,x)\,epsilon.alt_(2) - d(b\,x)}$.
-
 ]
 
 Note metric is a special case of pseudometric. The topology induced by a metric is just the the pseudometric topology induced by the metric.
@@ -2697,7 +2589,6 @@ Note metric is a special case of pseudometric. The topology induced by a metric 
 ] <metric-space-induced-by-a-pseudometric>
 
 #proof[
-
   We need to check that $d^(*)$ is well-defined. Suppose $[x]=[x']$ and $[y]=[y']$, then $d(x\,x')= 0$ and $d(y\,y')= 0$. By the triangle inequality, we have
 
   $
@@ -2711,7 +2602,6 @@ Note metric is a special case of pseudometric. The topology induced by a metric 
   + $d^(*) ([x]\,[y])= d(x\,y)= d(y\,x)= d^(*) ([y]\,[x])$,
 
   + $d^(*) ([x]\,[z])= d(x\,z)lt.eq d(x\,y)+ d(y\,z)= d^(*) ([x]\,[y])+ d^(*) ([y]\,[z])$.
-
 ]
 
 #proposition[
@@ -2849,7 +2739,6 @@ This suggests us to study sequences in metric spaces since limits of sequences i
 ] <isomorphisms-in-Met>
 
 #proof[
-
   Let $f : X arrow.r Y$ be an isomorphism in $mathsf("Met")$. Then $f$ is bijective and short. Since $f^(- 1) : Y arrow.r X$ is also short, we have
 
   $
@@ -2857,7 +2746,6 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   $
 
   So $f^(- 1)$ is an isometry. Conversely, let $f : X arrow.r Y$ be a bijective isometry. Then $f$ is short and $f^(- 1)$ is also short. So $f$ is an isomorphism in $mathsf("Met")$.
-
 ]
 
 #definition[
@@ -2941,7 +2829,6 @@ This suggests us to study sequences in metric spaces since limits of sequences i
 ]
 
 #proof[
-
   Let ${ x_(n) }$ be a Cauchy sequence in $X$. Since $S$ is dense in $X$, for any $n in NN$, there exsits $y_(n) in S$ such that $d(x_(n)\,y_(n))< 1 / n$. Note that
 
   $
@@ -2949,7 +2836,6 @@ This suggests us to study sequences in metric spaces since limits of sequences i
   $
 
   We see ${ y_(n) }$ is a Cauchy sequence in $S$ and converges to some $y in X$. Since $d(x_(n)\,y_(n))arrow.r 0$, we have $x_(n) arrow.r y$.
-
 ]
 
 #definition[Completion of Metric Space][
@@ -3007,7 +2893,6 @@ This suggests us to study sequences in metric spaces since limits of sequences i
 ] <completion-of-metric-space>
 
 #proof[
-
   We can verify that the explicitly constructed map $iota :(X\,d)arrow.r (hat(X) \, hat(d))$ is the completion of $(X\,d)$ by checking the universal property.
 
   - We can utilize lemma to show $hat(X)$ is complete. Suppose $[{x_(n) }] in hat(X)$. Since ${x_(n) }$ is a Cauchy sequence, there exists a $N > 0$ such that for all $n\,m > N$, $d(x_(m)\,x_(n))< epsilon.alt$. So whenever $m > N$, we have
@@ -3060,7 +2945,6 @@ This suggests us to study sequences in metric spaces since limits of sequences i
     $
 
     Suppose there exists another short map $g : hat(X) arrow.r Y$ such that $g compose iota = f$. Then $g$ and $hat(f)$ coincide on $iota(X)$, which is dense in $hat(X)$. Since $g$ and $hat(f)$ are continuous, they must coincide on $hat(X)$. So $hat(f)$ is unique.
-
 ]
 
 #definition[Totally Bounded Space][

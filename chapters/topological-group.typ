@@ -50,9 +50,7 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-
   To show $mathsf("TopGrp")$ is complete, it is sufficient to prove the existence and commutativity for products and equalizers. Let $R_(i)\,i in I$ be a collection of topological rings. Take the usual product $R = product R_(i)$ with the product topology. Since $R times R = product (R_(i) times R_(i) )$ as a topological space (because products commutes with products in any category), we see that addition and multiplication on $R$ are continuous. Let $a\,b : R arrow.r R'$ be two homomorphisms of topological rings. Then as the equalizer we can simply take the equalizer of $a$ and $b$ as maps of topological spaces, which is the same thing as the equalizer as maps of rings endowed with the induced topology.
-
 ]
 
 #proposition[Subgroups of Topological Group are Topological Groups][
@@ -62,7 +60,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-
   Since $H$ is a subgroup of $G$, the group multiplication map $mu : G times G arrow.r G$ restricts to a map $mu\|_(H times H): H times H arrow.r H$. Since the inclusion $i : H arrow.r.hook G$ is continuous,
 
   $
@@ -70,7 +67,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   $
 
   is also continuous. Similarly, the inversion map $sigma : G arrow.r G$ restricts to a map $sigma\|_(H): H arrow.r H$ and $sigma\|_(H)$ is continuous. Hence $H$ is a topological group.
-
 ]
 
 #lemma[
@@ -111,7 +107,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ] <shrink-the-neighborhood-of-ab>
 
 #proof[
-
   + Let $W$ be a neighborhood of $a b^(- 1)$. Since the group multiplication map $mu : G times G arrow.r G$ is continuous, there exists an open neighborhood $N$ of $(a\,b)$ in $G times G$ such that $mu(N)subset.eq W$. Using the #statement-link(<basis-of-product-topology>)[natural base of the product topology], $N$ can be written as
 
     $
@@ -137,7 +132,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
     $
 
     This completes the proof.
-
 ]
 
 #proposition[Closure of Subgroup of Topological Group is Subgroup][
@@ -147,7 +141,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ] <closure-of-subgroup-of-topological-group>
 
 #proof[
-
   Define a continuous map
 
   $
@@ -156,7 +149,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   $
 
   Let $a\,b in overline(H)$ and $W$ be a neighborhood of $a b^(- 1)$. According to @shrink-the-neighborhood-of-ab, there exists an open neighborhood $U$ of $a$ and an open neighborhood $V$ of $b$ such that $m(U times V)subset.eq W$. Since $a in overline(H)$ and $V$ is a neighborhood of $b$, we have $U inter H eq.not nothing$. Similarly, $V inter H eq.not nothing$. Therefore, there exists $x in U inter H$ and $y in V inter H$. Since $H$ is a subgroup, $x y^(- 1) in H$. Since $m(U times V)subset.eq W$, we have $x y^(- 1) in W$. Hence $x y^(- 1) in W inter H$. Thus for any neighborhood $W$ of $a b^(- 1)$, $W inter H eq.not nothing$. Therefore, $a b^(- 1) in overline(H)$, which implies $overline(H)$ is a subgroup of $G$.
-
 ]
 
 #proposition[Closure of Normal Subgroup is Normal Subgroup][
@@ -166,7 +158,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-
   For any $g in G$, the map
 
   $
@@ -187,7 +178,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   $
 
   which implies $overline(H)$ is a normal subgroup of $G$.
-
 ]
 
 #proposition[Translation Invariance][
@@ -197,7 +187,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ] <translation-invariance>
 
 #proof[
-
   Given any $a in G$, let
 
   $
@@ -213,7 +202,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   $
 
   be the right multiplication map. Since the group multiplication map $mu : G times G arrow.r G$ is continuous, $L_(a)$ and $R_(a)$ must be continuous. Note that $L_(a)^(- 1) = L_(a^(- 1))$ and $R_(a)^(- 1) = R_(a^(- 1))$. Then we see $L_(a)^(- 1)$ and $R_(a)^(- 1)$ are also continuous maps. Hence $L_(a)$ and $R_(a)$ are homeomorphisms.
-
 ]
 
 #corollary[
@@ -233,7 +221,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ] <open-subgroup-is-closed>
 
 #proof[
-
   If $H$ is an open subgroup of $G$, then by @translation-invariance-cor, $g H$ is open for any $g in G$. Since
 
   $
@@ -241,7 +228,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   $
 
   is a union of open sets, $G - H$ is open. Therefore, $H$ is closed.
-
 ]
 
 #proposition[Continuity of Group Homomorphism is Determined by One Point][
@@ -251,7 +237,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-
   Let $L_(a) : g mapsto a g$ be the left multiplication map. Suppose $f : G arrow.r H$ is a group homomorphism between topological groups. Note that for any $x\,g in G$, we have
 
   $
@@ -259,7 +244,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   $
 
   If $f$ is continuous at $x_(0) in G$, then for any $g in G$, we can take $x = g x_(0)^(- 1)$ and check that $f$ is continuous at $x^(- 1) g$. From $L_(f(x)) compose f compose L_(x^(- 1)) = f$ and @translation-invariance, we show $f$ is continuous at $g$.
-
 ]
 
 #proposition[Neighborhood Basis at $1_(G)$ Determines the Topology of $G$][
@@ -275,9 +259,7 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-
   Let $g in G$ and $V$ be any neighborhood of $g$. There exists an open set $U$ such that $g in U subset.eq V$. By @translation-invariance-cor, $g^(- 1) U$ is an open neighborhood of $1_(G)$. Since $cal(N)$ is a neighborhood basis of $1_(G)$, there exists $N in cal(N)$ such that $N subset.eq g^(- 1) U$. Then there exists $g N in g cal(N)$ such that $g N subset.eq U$. Hence $g cal(N)$ is a neighborhood basis of $g$.
-
 ]
 
 #proposition[Topological Group is Hausdorff iff Identity is Closed][
@@ -299,7 +281,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-
   \(i)$arrow.r.double.long$(ii). Hausdorff space is $op("T")_(1)$ space.
 
   \(ii)$arrow.r.double.long$(iii). According to @equivalent-definitions-of-t1-space, the singleton ${ 1_(G) }$ is closed.
@@ -312,7 +293,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   $
 
   is continuous, the diagonal $Delta_(G) = {(g_(1)\,g_(2))in G times G : g_(1) = g_(2) } = m^(- 1) (1_(G))$ is closed in $G times G$. By @equivalent-definitions-of-hausdorff-space, $G$ is Hausdorff.
-
 ]
 
 #definition[Discrete Subgroup of Topological Groups][
@@ -334,9 +314,7 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-
   Suppose $H$ is a discrete subgroup of the Hausdorff topological group $G$. We need to show $G - H$ is open. It is sufficient to show that for any $g in G - H$ there is an open neighborhood of $g$ that does not intersect $H$. Select an open neighborhood $U in.rev 1_(G)$ such that $U inter H = { 1_(G) }$. According to @shrink-the-neighborhood-of-ab, there are open neighborhoods $V$ of $g$ such that $V V^(- 1) subset.eq U$. Therefore, for any $x\,y in V$, we have $x y^(- 1) in H$ if and only if $x = y$. Hence, $\|V inter H\|lt.eq 1$. If $V inter H = nothing$, the open neighborhood $V in.rev g$ is the desired one and we are done. Otherwise, suppose $V inter H = { x }$. Since $G$ is a Hausdorff space, there exists an open set $W$ such that $g in W$ and $x in.not W$. Then the open neighborhood $W inter V in.rev g$ is the desired one.
-
 ]
 
 #proposition[
@@ -360,7 +338,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
     $
 
     which is the coset decomposition of $G$ with respect to $H$ because $g_(k) H$ are pairwise disjoint. Hence $[G : H]< oo$.
-
 ]
 
 == Construction <construction>
@@ -550,7 +527,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ] <subgroup-G-S-of-the-restricted-product>
 
 #proof[
-
   + First, we prove $tau_(op("sub")) subset.eq tau_(op("prod"))$. Note that $tau_(op("sub"))$ has basis of open sets of the form
 
     $
@@ -592,7 +568,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
     $
 
     is compact. According to @properties-of-locally-compact-space, since $G_(S)$ is a product of a finite number of locally compact groups, $G_(S)$ is locally compact.
-
 ]
 
 #proposition[Restricted Product as a Direct Limit][
@@ -638,7 +613,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ] <restricted-product-as-direct-limit>
 
 #proof[
-
   #strong[\1. $G$ is the set-theoretic union of the $G_(S)$.] \ Given any $g =(g_(i))_(i in I)in G$, define
 
   $
@@ -721,7 +695,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
     $
 
     which shows that $Psi$ and $Phi$ agree on all elements of $G$. Hence, we conclude that the map $Phi$ is unique.
-
 ]
 
 #proposition[Properties of Restricted Product][
@@ -733,7 +706,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-
   + Given any $g in G$, define
 
     $
@@ -741,7 +713,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
     $
 
     From @restricted-product-as-direct-limit we see $G_(S_(g))$ is a locally compact group and $g in G_(S_(g))$. Thus $G_(S_(g))$ is a compact neighborhood of $g$ in $G$. This shows that $G$ is locally compact.
-
 ]
 
 #example[Topological Embedding into Restricted Product][
@@ -761,7 +732,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-
   It is easy to check that $iota_(v)$ is an injective group homomorphism. Next we check the continuity of $iota_(v)$ at $1 in G_(v)$. For any neighborhood basis of $iota_(v) (1)$
 
   $
@@ -775,7 +745,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   $
 
   which is open in $G_(v)$. Hence $iota_(v)$ is continuous.
-
 ]
 
 == Continuous Topological Group Action <continuous-topological-group-action>
@@ -800,7 +769,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 ]
 
 #proof[
-
   For any $g in G$,
 
   $
@@ -809,7 +777,6 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
   $
 
   is continuous and has a continuous inverse $rho(g^(- 1))$. Hence $rho(g)in op("Aut")_(mathsf("Top")) (X)$.
-
 ]
 
 From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topological group action on topological space $X$, it is also a group action on $X$ by homeomorphisms. If $G$ is discrete, then the converse holds.
@@ -825,7 +792,6 @@ From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topolo
 ]
 
 #proof[
-
   We only need to prove (ii)$arrow.r.double.long$ (i). For any open set $U subset.eq X$, we have
 
   $
@@ -836,7 +802,6 @@ From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topolo
   $
 
   Since $rho(g)$ is a homeomorphism, $rho(g)^(- 1) (U)$ is open for any open set $U$. Since $G$ is discrete, each ${g} times rho(g)^(- 1) (U)$ is open in $G times X$. Hence $𝜚^(- 1) (U)$ as a union of open sets is open in $G times X$, which implies $𝜚$ is continuous.
-
 ]
 
 === Orbit Space <orbit-space>
@@ -853,7 +818,6 @@ From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topolo
 ]
 
 #proof[
-
   For any $g in G$ and any subset $U subset.eq M$, we define a set $g dot.op U subset.eq M$ by
 
   $
@@ -861,7 +825,6 @@ From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topolo
   $
 
   If $U subset.eq M$ is open, then $pi^(- 1) (pi(U))$ is equal to the union of all sets of the form $g dot.op U$ as $g$ ranges over $G$. Since $p mapsto g dot.op p$ is a homeomorphism, each such set is open, and therefore $pi^(- 1) (pi(U))$ is open in $M$. Becaues $pi$ is a quotient map, this implies that $pi(U)$ is open in $G without M$, and therefore $pi$ is an open map.
-
 ]
 
 #lemma[Orbit Spaces Inherit Second Countability][
@@ -871,7 +834,6 @@ From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topolo
 ]
 
 #proof[
-
   Let $cal(U)$ be a countable topological basis for $X$. We are going to prove that $cal(V) = { pi(U): U in cal(U) }$ forms a topological basis for $G without X$. Indeed, given any open subset $V subset.eq G without X$, we can express $pi^(- 1) (V)$ as a union of elements from $cal(U)$
 
   $
@@ -885,7 +847,6 @@ From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topolo
   $
 
   is a union of elements from $cal(V)$.
-
 ]
 
 In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on $E$ by homeomorphisms, then $G without E$ is not necessarily Hausdorff. In fact, we have the following criterion for the Hausdorffness of $G without E$.
@@ -901,7 +862,6 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
 ] <hausdorff-criterion-for-orbit-spaces>
 
 #proof[
-
   This proposition is a corollary of @criterion-for-Hausdorffness-of-quotient-space. Here we give a direct proof.
 
   \(i)$arrow.r.double.long$(ii). Let $p : E arrow.r Gamma without E$ denote the quotient map. If $Gamma without E$ is Hausdorff, then given $e\,e' in E$ in different $Gamma$-orbits, there are disjoint neighborhoods $U$ of $p(e)$ and $U'$ of $p (e' )$. Let $V = p^(- 1) (U)$ and $V' = p^(- 1) (U' )$. Note $g p^(- 1) (U')= p^(- 1) (U')$ for all $g in Gamma$. We have.
@@ -913,7 +873,6 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   So $V$ and $V'$ satisfy the condition in (ii).
 
   \(ii)$arrow.r.double.long$(i). Suppose the action satisfies (ii). Given distinct $x\,x' in Gamma without E$, choose $e\,e' in E$ such that $p(e)= x$ and $p (e' ) = x'$, and let $V\,V'$ be neighborhoods satisfying the condition described in (ii). Because $p$ is an open map, $p(V)$ and $p (V' )$ are neighborhoods of $x$ and $x'$, respectively. If there exists $x in p(V)inter p (V' )$, then there exist $e in V$ and $e' in V'$ such that $p(e)= p (e' )$, which implies there exists $g in Gamma$ such that $e = g e' in V inter g V'$. But this contradicts the fact that $V$ and $g V'$ are disjoint. Hence $p(V)$ and $p (V' )$ are disjoint, and so $Gamma without E$ is Hausdorff.
-
 ]
 
 #proposition[
@@ -930,7 +889,6 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
 ]
 
 #proof[
-
   We know the map is a bijection, and it is obvious from the definitions that it is continuous, and so we only have to show that it is open. Let $U$ be an open subset of $G$, and let $g in U$; we have to show that $g x$ is an interior point of $U x$.
 
   Consider the map
@@ -951,7 +909,6 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   $
 
   which shows that $g x$ is an interior point of $U x$. This completes the proof.
-
 ]
 
 #proposition[
@@ -991,7 +948,6 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
 ]
 
 #proof[
-
   \(a) We saw in the proof of Proposition 2.4 that $p^(- 1)$ (compact) is compact, where $p(g)= g x$. Therefore $p^(- 1) (x)$ is compact, and the set we are interested in is $p^(- 1) (x)inter Gamma$. (b) Let $V$ be a compact neighbourhood of $x$. Because 2.4(a) holds, there is a finite set ${gamma_(1) \, dots.h \, gamma_(n) }$ of elements of $Gamma$ such that $V inter gamma_(i) V eq.not nothing$. Let $gamma_(1)\,dots.h\,gamma_(s)$ be the $gamma_(i)$ fixing $x$. For each $i > s$, choose disjoint neighbourhoods $V_(i)$ of $x$ and $W_(i)$ of $gamma_(i) x$, and put
 
   $
@@ -999,7 +955,6 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   $
 
   For $i > s\,gamma_(i) U subset W_(i)$ which is disjoint from $V_(i)$, which contains $U$.
-
 ]
 
 #definition[Locally Finite Subset Family on Topological Space][
@@ -1033,7 +988,6 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
 ] <equivalent-definition-of-proper-action-on-Hausdorff-space>
 
 #proof[
-
   \(i)$arrow.r.double.long$(ii). Define the map
 
   $
@@ -1058,7 +1012,6 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   $
 
   Since $X times X$ is Hausdorff, $L$ is closed in $X times X$, and so $Theta^(- 1) (L)$ is closed in $G times X$ by continuity. Thus $Theta^(- 1) (L)$ is a closed subset of the compact set $G_(K) times K$ and is therefore compact.
-
 ]
 
 #proposition[
@@ -1068,7 +1021,6 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
 ]
 
 #proof[
-
   Suppose $G$ is a compact group acting continuously on a Hausdorff space $X$. Define the map
 
   $
@@ -1077,7 +1029,6 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   $
 
   Given a compact set $L subset.eq X times X$, let $K = op("pr")_(2) (L)$, where $op("pr")_(2) : X times X arrow.r X$ is the projection on the second factor. Since the continuous image of compact set is compact, $K$ is also compact. Because $X times X$ is Hausdorff, $L$ is closed in $X times X$. Thus $Theta^(- 1) (L)$ is a closed subset of $G times K$. By @sufficient-condition-for-compactness, $G times K$ as a product of compact spaces is compact. Hence $Theta^(- 1) (L)$ as a closed subset of a compact space is compact. Therefore $Theta$ is a proper map.
-
 ]
 
 #proposition[
@@ -1087,9 +1038,7 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
 ]
 
 #proof[
-
   Let $cal(O) subset.eq X times X$ be the orbit relation defined in Problem 3-22. By the result of that problem, the orbit space is Hausdorff if and only if $cal(O)$ is closed in $X times X$. But $cal(O)$ is just the image of the map $Theta : G times X arrow.r X times X$ defined by (12.5). Since $X$ is a locally compact Hausdorff space, the same is true of $X times X$, so it follows from Theorem 4.95 that $Theta$ is a closed map. Thus the orbit relation is closed and $G without X$ is Hausdorff.
-
 ]
 
 #example[Nonproper Actions can Yield Hausdorff Orbit Spaces][
@@ -1259,7 +1208,5 @@ A Borel measure on a topological space $X$ is a measure defined on the measurabl
 ]
 
 #proof[
-
   Acoording to @closure-of-subgroup-of-topological-group, $overline(frak(a))$ is an additive subgroup of $(R\,+)$. It remains to show that $overline(frak(a))$ is closed under multiplication by elements of $R$. Let $r in R$ and $a in overline(frak(a))$. For any net $(a_(alpha))_(alpha in A)$ in $frak(a)$ converging to $a$, since the multiplication is continuous, we have $r a_(alpha) arrow.r r a$. Since $r a_(alpha) in frak(a)$, the limit of the net $(r a_(alpha))_(alpha in A)$ must lie in the closure of $frak(a)$. So we have $r a in overline(frak(a))$.
-
 ]

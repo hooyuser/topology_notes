@@ -269,7 +269,6 @@ Suppose ${ e_(0)\,dots.h.c\,e_(k + 1) }$ is the vertices of $Delta^(k + 1)$. $l_
 ]
 
 #proof[
-
   If $i < j - 1$, then
 
   $
@@ -280,7 +279,6 @@ Suppose ${ e_(0)\,dots.h.c\,e_(k + 1) }$ is the vertices of $Delta^(k + 1)$. $l_
     & = l_(j)  (l_(i) ( t_(0) \, dots.h.c \, t_(k - 2) ))\
     & =(l_(j)  compose l_(i))(t_(0)\,dots.h.c\,t_(k - 2)).
   $
-
 ]
 
 #definition[Boundary Homomorphism][
@@ -314,7 +312,6 @@ Suppose ${ e_(0)\,dots.h.c\,e_(k + 1) }$ is the vertices of $Delta^(k + 1)$. $l_
 ]
 
 #proof[
-
   $
     (partial_(k)  compose partial_(k + 1))(sigma) & = partial_(k)  compose (sum_(j = 0)^(k + 1) ( - 1 )^(j)  sigma compose l_(j) )\
     & = sum_(j = 0)^(k + 1) (- 1)^(j)  partial_(k)  compose sigma compose l_(j)\
@@ -326,7 +323,6 @@ Suppose ${ e_(0)\,dots.h.c\,e_(k + 1) }$ is the vertices of $Delta^(k + 1)$. $l_
     & = - sum_(0 lt.eq j lt.eq i lt.eq k) (- 1)^(i + j)sigma compose l_(j)  compose l_(i) + sum_(0 lt.eq j lt.eq i lt.eq k) (- 1)^(i + j)sigma compose l_(j)  compose l_(i)\
     & = 0 .
   $
-
 ]
 
 #definition[Singular Chain Complex Functor $C_(.)$][
@@ -352,7 +348,6 @@ Suppose ${ e_(0)\,dots.h.c\,e_(k + 1) }$ is the vertices of $Delta^(k + 1)$. $l_
 ]
 
 #proof[
-
   To show that $C_(bold(dot.op))$ is a functor, we need to check that the following diagram commutes
 
   #commutative_diagram(
@@ -373,7 +368,6 @@ Suppose ${ e_(0)\,dots.h.c\,e_(k + 1) }$ is the vertices of $Delta^(k + 1)$. $l_
     & = f_(sharp) (partial_(k) (sigma))\
     & =(f_(sharp)  compose partial_(k))(sigma).
   $
-
 ]
 
 #definition[Singular Homology Group Functor $H_(k)$][
@@ -413,7 +407,6 @@ Suppose ${ e_(0)\,dots.h.c\,e_(k + 1) }$ is the vertices of $Delta^(k + 1)$. $l_
 ]
 
 #proof[
-
   First we apply the functor $C_(k) : mathsf("Top") arrow.r mathsf("Ab")$ to the inclusions $i_(alpha) : X_(alpha)  arrow.r.hook X$ to get $(i_(alpha) )_(sharp)$
 
   $
@@ -451,7 +444,6 @@ Suppose ${ e_(0)\,dots.h.c\,e_(k + 1) }$ is the vertices of $Delta^(k + 1)$. $l_
   $
 
   In general, for any AB5 category $mathsf("A")$, the homology functor $H_(k) : C_(bold(dot.op)) (mathsf("A"))arrow.r mathsf("A")$ preserves coproduct. In particular, $mathsf("Ab")$ is an AB5 category. Therefore, we completes the proof.
-
 ]
 
 #proposition[Homotopy Induces Chain Homotopy][
@@ -461,7 +453,6 @@ Suppose ${ e_(0)\,dots.h.c\,e_(k + 1) }$ is the vertices of $Delta^(k + 1)$. $l_
 ]
 
 #proof[
-
   Suppose $I =[0\,1]$ and
 
   $
@@ -485,7 +476,6 @@ Suppose ${ e_(0)\,dots.h.c\,e_(k + 1) }$ is the vertices of $Delta^(k + 1)$. $l_
     & = h compose(i_(1) - i_(0))\
     & = 1
   $
-
 ]
 
 #proposition[Homotopy Invariance Of Singular Homology][

@@ -26,7 +26,6 @@ Homotopy is an equivalence relation.
 ]
 
 #proof[
-
   Let $H : X times[0\,1]arrow.r Y$ be a homotopy between $f_(0)$ and $f_(1)$. Then $g compose H : X times[0\,1]arrow.r Z$ is a homotopy between $g compose f_(0)$ and $g compose f_(1)$ since $g compose H$ is continuous and
 
   $
@@ -34,7 +33,6 @@ Homotopy is an equivalence relation.
   $
 
   for all $x in X$.
-
 ]
 
 #definition[Relative Homotopy][
@@ -83,7 +81,6 @@ Homotopy is an equivalence relation.
 ]
 
 #proof[
-
   We will show that the composition of equivalent classes of paths is well-defined, namely
 
   $
@@ -105,7 +102,6 @@ Homotopy is an equivalence relation.
   $
 
   Thus we have $gamma_(0)  dot.op psi_(0)  tilde.op gamma_(1)  dot.op psi_(1)$, which implies $dot.op$ is well-defined.
-
 ]
 
 #definition[Inverse Of Path][
@@ -130,7 +126,6 @@ Homotopy is an equivalence relation.
 ]
 
 #proof[
-
   We will show that the inverse of equivalent classes of paths is well-defined, namely
 
   $
@@ -145,7 +140,6 @@ Homotopy is an equivalence relation.
   $
 
   Thus we have $gamma_(1)^(-) tilde.op gamma_(2)^(-)$, which implies $[gamma]^(- 1)$ is well-defined.
-
 ]
 
 #definition[Path-Component][
@@ -195,7 +189,6 @@ Homotopy is an equivalence relation.
 ]
 
 #proof[
-
   The universal property of coproducts gives
 
   #commutative_diagram(
@@ -226,7 +219,6 @@ Homotopy is an equivalence relation.
   $
 
   which implies $phi$ is injective. Therefore, $phi$ is an isomorphism.
-
 ]
 
 Note that generally a topological space is not the disjoint union of its connected components. For example, consider $QQ$ with the subspace topology of the Euclidean topology. The connected components of $QQ$ are singletons and disjoint union of them is $QQ$ with the discrete topology.
@@ -239,7 +231,6 @@ Note that generally a topological space is not the disjoint union of its connect
 ]
 
 #proof[
-
   First we will show that $dot.op$ is associative, that is, $[h]dot.op ([ g ] dot.op [ f ]) = ([ h ] dot.op [ g ]) dot.op[f]$ or equivalently $[h dot.op(g dot.op f)]=[(h dot.op g)dot.op f]$. It is sufficient to show that $h dot.op(g dot.op f)tilde.op(h dot.op g)dot.op f$. Define $H :[0\,1]times[0\,1]arrow.r X$ as
 
   $
@@ -262,7 +253,6 @@ Note that generally a topological space is not the disjoint union of its connect
   We can show that $c_(x)  dot.op f tilde.op f$ and $f dot.op c_(x)  tilde.op f$, which means $[c_(x)]$ is the identity of the group $pi_(1) (X\,x)$.
 
   Given any $[f]in pi_(1) (X\,x)$, it is easy to check $[f]^(- 1) in pi_(1) (X\,x)$ and $[f]^(- 1)dot.op[f]=[f]dot.op[f]^(- 1)=[c_(x)]$.
-
 ]
 
 #definition[Fundamental Groupoid][
@@ -290,7 +280,6 @@ Note that generally a topological space is not the disjoint union of its connect
 ]
 
 #proof[
-
   First, we will show that $Pi_(1) (f)$ is well-defined, namely for any two paths $gamma_(1)$ and $gamma_(2)$ in $X$,
 
   $
@@ -317,7 +306,6 @@ Note that generally a topological space is not the disjoint union of its connect
   $
 
   which clearly holds.
-
 ]
 
 #definition[Connected Groupoid][
@@ -333,9 +321,7 @@ Note that generally a topological space is not the disjoint union of its connect
 ]
 
 #proof[
-
   $op("Hom")_(Pi_(1) (X)) (x\,y)eq.not nothing$ if and only if there exists a path from $x$ to $y$.
-
 ]
 
 #definition[Simply Connected Space][
