@@ -112,15 +112,7 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 
 
 
-#proof[
-  Since $H$ is a subgroup of $G$, the group multiplication map $mu : G times G arrow.r G$ restricts to a map $mu\|_(H times H): H times H arrow.r H$. Since the inclusion $i : H arrow.r.hook G$ is continuous,
 
-  $
-    mu\|_(H times H): H times H -->^(i times i) G times G -->^(mu) mu(G)-->^(i') H
-  $
-
-  is also continuous. Similarly, the inversion map $sigma : G arrow.r G$ restricts to a map $sigma\|_(H): H arrow.r H$ and $sigma\|_(H)$ is continuous. Hence $H$ is a topological group.
-]
 
 #lemma[
 
@@ -247,6 +239,15 @@ An isomorphism of topological groups is a group isomorphism that is also a homeo
 
   Let $G$ be a topological group and $H$ be a subgroup of $G$. Then $H$ is a topological group with the subspace topology induced by $G$.
 
+]
+#proof[
+  Since $H$ is a subgroup of $G$, the group multiplication map $mu : G times G arrow.r G$ restricts to a map $mu\|_(H times H): H times H arrow.r H$. Since the inclusion $i : H arrow.r.hook G$ is continuous,
+
+  $
+    mu\|_(H times H): H times H -->^(i times i) G times G -->^(mu) mu(G)-->^(i') H
+  $
+
+  is also continuous. Similarly, the inversion map $sigma : G arrow.r G$ restricts to a map $sigma\|_(H): H arrow.r H$ and $sigma\|_(H)$ is continuous. Hence $H$ is a topological group.
 ]
 
 #proposition[Closure of a Subgroup of a Topological Group is a Subgroup][
@@ -522,12 +523,18 @@ From the definition, we see if $𝜚 : G times X arrow.r X$ is continuous topolo
 ]
 
 #proposition[$op("T")_(1)$ Criterion for Orbit Spaces][
-  Let $G$ be a group acting on a topological space $X$. Then $G backslash X$ is $op("T")_(1)$ if and only if each orbit $G dot.op x$ is closed in $X$.
-]
+  Let $G$ be a group acting on a topological space $X$. Then $G backslash X$ is #link(<T1-space>)[$op("T")_(1)$] if and only if each orbit $G dot.op x$ is closed in $X$.
+] <T1-crierion-for-orbit-spaces>
 #proof[
   Note that
   $
     pi^(- 1) (pi({x})) = G dot.op x .
+  $
+  By @t1-criterion-for-quotient-spaces, we have
+  $
+    G backslash X "is" op("T")_(1) & <==> forall x in X, pi({x}) "is closed in" G backslash X \
+                                   & <==> forall x in X, pi^(-1)(pi({x})) "is closed in" X \
+                                   & <==> forall x in X, G dot.op x "is closed in" X.
   $
 ]
 
@@ -553,7 +560,7 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
 #proof[
   This proposition is a corollary of @criterion-for-Hausdorffness-of-quotient-space. Here we give a direct proof of (i)$<==>$(iii).
 
-  \(i)$arrow.r.double.long$(iii). Let $p : E arrow.r Gamma without E$ denote the quotient map. If $Gamma without E$ is Hausdorff, then given $e\,e' in E$ in different $Gamma$-orbits, there are disjoint neighborhoods $U$ of $p(e)$ and $U'$ of $p (e' )$. Let $V = p^(- 1) (U)$ and $V' = p^(- 1) (U' )$. Note $g p^(- 1) (U')= p^(- 1) (U')$ for all $g in Gamma$. We have.
+  \(i)$arrow.r.double.long$(iii). Let $p : E arrow.r Gamma backslash E$ denote the quotient map. If $Gamma backslash E$ is Hausdorff, then given $e\,e' in E$ in different $Gamma$-orbits, there are disjoint neighborhoods $U$ of $p(e)$ and $U'$ of $p (e' )$. Let $V = p^(- 1) (U)$ and $V' = p^(- 1) (U' )$. Note $g p^(- 1) (U')= p^(- 1) (U')$ for all $g in Gamma$. We have.
 
   $
     V inter g V' = p^(- 1) (U)inter p^(- 1) (U' ) = p^(- 1) (U inter U') = nothing .
@@ -564,12 +571,145 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   \(iii)$arrow.r.double.long$(i). Suppose the action satisfies (ii). Given distinct $x\,x' in Gamma without E$, choose $e\,e' in E$ such that $p(e)= x$ and $p (e' ) = x'$, and let $V\,V'$ be neighborhoods satisfying the condition described in (ii). Because $p$ is an open map, $p(V)$ and $p (V' )$ are neighborhoods of $x$ and $x'$, respectively. If there exists $x in p(V)inter p (V' )$, then there exist $e in V$ and $e' in V'$ such that $p(e)= p (e' )$, which implies there exists $g in Gamma$ such that $e = g e' in V inter g V'$. But this contradicts the fact that $V$ and $g V'$ are disjoint. Hence $p(V)$ and $p (V' )$ are disjoint, and so $Gamma without E$ is Hausdorff.
 ]
 
+#proposition[Compactness Properties of Orbit Spaces][
+
+  Let $Gamma$ act on a topological space $X$ by
+  homeomorphisms. Then
+
+  + If $X$ is compact, then $Gamma backslash X$
+    is compact.
+
+  + If $X$ is $sigma$-compact, then
+    $Gamma backslash X$ is $sigma$-compact.
+
+  + If $X$ is locally compact, then
+    $Gamma backslash X$ is locally compact.
+] <compactness-properties-of-orbit-spaces>
+#proof[
+  By @quotient-map-induced-by-continuous-group-action-is-open, the quotient map $pi : X arrow.r G backslash X$ is surjective, continuous, and open. Since continuous surjections preserve compactness
+  and $sigma$-compactness, the first two assertions follow immediately. Since #link(<open-continuous-surjections-preserve-local-compactness>)[open continuous surjections preserve local compactness], the third assertion follows.
+]
 
 === Continuous Action on Topological Group <continuous-action-on-topological-group>
-An important special case of orbit spaces is the left coset space of a topological group. Given a topological group $G$, then $G\/H$ is the orbit space of the right action of $H$ on $G$.
+An important special case of orbit spaces is the left coset space of a topological group. Given a topological group $G$, then
+$
+  G times H & --> G \
+     (g, h) & mapsto.long g h
+$
+is a continuous topological group right action.
+$
+  G\/H={g H mid(|) g in G}
+$
+is the orbit space of the right action of $H$ on $G$.
+
+#proposition[Separation Properties of Left Coset Spaces][
+  Let $H$ be a subgroup of a topological group $G$. Then the following are equivalent:
+
+  + $H$ is closed in $G$.
+
+  + $G\/H$ is Hausdorff.
+
+  + $G\/H$ is $op("T")_(1)$.
+
+  + ${H}$ is closed in $G\/H$.
+]<separation-properties-of-left-coset-spaces>
+#proof[
+  Let $pi : G arrow.r G\/H$ be the natural projection.
+
+  - (i) $==>$ (ii). Consider the continuous map
+    $
+      d : G times G & --> G \
+            (g, g') & mapsto.long g^(-1) g'.
+    $
+    Since
+    $
+      g H = g' H <==> g^(-1) g' in H,
+    $
+    the orbit equivalence relation satisfies
+    $
+      cal(R)_H
+      = { (g, g') in G times G mid(|) g H = g' H }
+      = d^(-1)(H).
+    $
+    Since $H$ is closed in $G$ and $d$ is continuous, $cal(R)_H$ is closed in $G times G$.
+    Hence, by the #link(<hausdorff-criterion-for-orbit-spaces>)[Hausdorff Criterion for Orbit Spaces], $G\/H$ is Hausdorff.
+
+  - (ii) $==>$ (iii). Immediate.
+
+  - (iii) $==>$ (iv). By @equivalent-definitions-of-t1-space, since $G\/H$ is $op("T")_(1)$, the singleton set ${H}$ is closed in $G\/H$.
+
+  - (vi) $==>$ (i). Since $pi$ is continuous and
+    $
+      H = pi^(-1)({H}),
+    $
+    $H$ is closed in $G$.
+]
+
+#proposition[Discreteness of Left Coset Spaces][
+
+  Let $H$ be a subgroup of a topological group $G$.
+  Then the following are equivalent:
+
+  + $H$ is open in $G$.
+
+  + $G\/H$ is discrete.
+
+  + ${H}$ is open in $G\/H$.
+
+] <discreteness-of-left-coset-spaces>
+
+#proof[
+  Let $pi : G arrow.r G\/H$ be the natural projection.
+
+  - (i) $==>$ (ii). Suppose $H$ is open in $G$. By @translation-invariance-corollary, $g H$ is open in $G$ for every $g in G$. Since
+    $
+      pi^(-1) ({g H}) = g H,
+    $
+    by the definition of the quotient topology, ${g H}$ is open in $G\/H$.Thus we see every singleton of $G\/H$ is open. Hence $G\/H$ is discrete.
+
+  - (ii) $==>$ (iii) is immediate.
+
+  - (iii) $==>$ (i). Since $pi$ is continuous and
+    $
+      H = pi^(-1) ({H}),
+    $
+    $H$ is open in $G$.
+]
+
+#proposition[Finiteness of Left Coset Spaces][
+
+  Let $H$ be a closed subgroup of a compact topological group $G$.
+  Then the following are equivalent:
+
+  + $H$ is open in $G$.
+
+  + $G\/H$ is discrete.
+
+  + $G\/H$ is finite.
+
+] <finiteness-of-left-coset-spaces>
+
+#proof[
+  By @compactness-properties-of-orbit-spaces, $G\/H$ is compact. Moreover, since $H$ is closed in $G$,
+  by @separation-properties-of-left-coset-spaces,
+  $G\/H$ is a $op("T")_(1)$ space.
+
+  - (i) $==>$ (ii). Immediate by @discreteness-of-left-coset-spaces.
+
+  - (ii) $==>$ (iii). Since every compact discrete space is finite, $G\/H$ is finite.
+
+  - (iii) $==>$ (i). Since #link(<finite-t1-spaces-are-discrete>)[every finite $op("T")_(1)$ space is discrete], $G\/H$ is discrete. Hence, by
+    @discreteness-of-left-coset-spaces, $H$ is open in $G$.
+]
+
+#corollary[Local Compactness of Left Coset Spaces][
+  Let $G$ be a locally compact Hausdorff topological group and $H$ be a closed subgroup of $G$. Then $G\/H$ is a locally compact Hausdorff space.
+]
+#proof[
+  By @compactness-properties-of-orbit-spaces, $G\/H$ is locally compact. Moreover, since $H$ is closed in $G$, by @separation-properties-of-left-coset-spaces, $G\/H$ is Hausdorff.
+]
 
 #proposition[
-
   Let $H$ be a subgroup of a topological group $G$. Then we have
 
   - $H$ is closed $<==>$ $G\/H$ is $op("T")_(1)$.
@@ -598,7 +738,7 @@ An important special case of orbit spaces is the left coset space of a topologic
 
 ]
 
-
+=== Homogeneous Space
 #proposition[
 
   Let $G$ be a second countable locally compact Hausdorff group and $X$ be a locally compact space. Given a continuous transitive topological group action $G arrow.cw.half X$, we have the following $G$-set isomorphism

@@ -688,6 +688,7 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
 
 ] <local-homeomorphism-transfers-local-properties>
 
+
 === Open Maps and Closed Maps <open-maps-and-closed-maps>
 #definition[Open Map][
 
@@ -793,6 +794,18 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
   which implies $f(N) subset.eq V$. This shows that for any neighborhood $V$ of $f(x)$, there exists a neighborhood of $f(x)$, namely $f(N)$, contained in $V$, which completes the proof.
 ]
 
+#proposition[Open Continuous Surjections Preserve Local Compactness][
+  Let $f : X arrow.r Y$ be an open continuous
+  surjection. If $X$ is locally compact, then
+  $Y$ is locally compact.
+]<open-continuous-surjections-preserve-local-compactness>
+#proof[
+  Let $y in Y$. Since $f$ is surjective, there
+  exists $x in X$ such that $f(x) = y$.
+  Since $X$ is locally compact, there exists
+  a compact neighborhood $K$ of $x$. Since $f$ is continuous, $f(K)$ is compact. Since $f$ is open, $f(K)$ is a neighborhood of $y$. Hence $Y$ is locally compact.
+]
+
 #definition[Closed Map][
 
   A map $f : X arrow.r Y$ is an #strong[closed map] if for any closed set $U subset.eq X$, $f(U)$ is closed in $Y$.
@@ -804,6 +817,96 @@ The closure of $A$ is the disjoint union of $A'$ and $op("isolated")(A)$, where 
   Every continuous map $f : X arrow.r Y$ from a compact space $X$ to a Hausdorff space $Y$ is closed and proper.
 
 ]
+
+#lemma[Fiberwise Criterion for Closed Maps][
+
+  Let $f : X arrow.r Y$ be a map between
+  topological spaces. Then $f$ is closed if and only
+  if for every $y in Y$ and every open subset
+  $U subset.eq X$ containing $f^(-1)({y})$, there
+  exists an open neighborhood $V$ of $y$ such that
+
+  $
+    f^(-1)(V) subset.eq U.
+  $
+
+] <fiberwise-criterion-for-closed-maps>
+
+#proof[
+  Suppose $f$ is closed. Since $X - U$ is closed,
+  the set
+
+  $
+    V := Y - f(X - U)
+  $
+
+  is an open neighborhood of $y$ satisfying
+  $f^(-1)(V) subset.eq U$.
+
+  Conversely, let $A subset.eq X$ be closed.
+  For any $y in Y - f(A)$, we have
+
+  $
+    f^(-1)({y}) subset.eq X - A.
+  $
+
+  By assumption, there exists an open neighborhood
+  $V$ of $y$ such that
+
+  $
+    f^(-1)(V) subset.eq X - A.
+  $
+
+  Hence $V subset.eq Y - f(A)$, which implies that
+  $Y - f(A)$ is open. Therefore, $f$ is closed.
+]
+
+#proposition[Restriction of Closed Maps over Subspaces][
+
+  Let $f : X arrow.r Y$ be a closed map between
+  topological spaces. For any subspace $B subset.eq Y$,
+  the induced map
+
+  $
+    f_B : f^(-1)(B) & --> B \
+                  x & mapsto.long f(x)
+  $
+
+  is closed.
+
+  #commutative_diagram(
+    $
+             f^(-1)(B)
+             edge("r", f_B, ->)
+             edge("d", "hook->") & B
+                                   edge("d", "hook->") \
+      X edge("r", f, #right, ->) & Y
+    $,
+  )
+
+] <restriction-of-closed-maps-over-subspaces>
+
+#proof[
+  Let $A$ be a closed subset of $f^(-1)(B)$.
+  By the definition of the subspace topology,
+  there exists a closed subset $C subset.eq X$
+  such that
+
+  $
+    A = C inter f^(-1)(B).
+  $
+
+  Therefore,
+
+  $
+    f_B (A) = f(C inter f^(-1)(B)) = f(C) inter B.
+  $
+
+  Since $f$ is closed, $f(C)$ is closed in $Y$.
+  Hence $f(C) inter B$ is closed in $B$.
+  Therefore, $f_B$ is closed.
+]
+
 
 == Examples of Topologies <examples-of-topologies>
 === Discrete Topology <discrete-topology>
@@ -1441,6 +1544,18 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 
 ] <topological-embedding>
 
+#definition[Open and Closed Embeddings][
+
+  Let $f : X arrow.r Y$ be a topological embedding.
+
+  + $f$ is an #strong[open embedding]
+    if and only if $f(X)$ is open in $Y$.
+
+  + $f$ is a #strong[closed embedding]
+    if and only if $f(X)$ is closed in $Y$.
+
+] <open-and-closed-embeddings>
+
 #proposition[Closure of Subset in Subspace][
 
   Let $X$ be a topological space and $A subset.eq B subset.eq X$.Then
@@ -1472,14 +1587,22 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
 
 #proposition[Closed Subset of Closed Subspace is Closed][
 
-  Let $X$ be a topological space and $A subset.eq B subset.eq X$. Suppose $B$ is closed in $X$. Then $A$ is closed in $B$ if and only if $A$ is closed in $X$.
+  Let $X$ be a topological space and $A subset.eq B subset.eq X$.
+
+  - Suppose $B$ is open in $X$. Then $A$ is open in $B$ if and only if $A$ is open in $X$.
+
+  - Suppose $B$ is closed in $X$. Then $A$ is closed in $B$ if and only if $A$ is closed in $X$.
 
 ] <closed-subset-of-closed-subspace-is-closed>
 
 #proof[
-  If $A$ is closed in $X$, since $A = B inter A$, it follows that $A$ is closed in $B$.
+  - If $A$ is open in $X$, since $A = A inter B$, it follows from the definition of the subspace topology that $A$ is open in $B$.
 
-  Conversely, if $A$ is closed in $B$, then $A = B inter C$ for some closed set $C$ in $X$. Since $B$ is closed in $X$, we have $A$ is closed in $X$.
+    Conversely, if $A$ is open in $B$, then there exists an open subset $U$ of $X$ such that $A = U inter B$. Since $B$ is open in $X$, so is $A$.
+
+  - If $A$ is closed in $X$, since $A = A inter B$, it follows from the definition of the subspace topology that $A$ is closed in $B$.
+
+    Conversely, if $A$ is closed in $B$, then there exists a closed set $C$ of $X$ such that $A = B inter C$. Since $B$ is closed in $X$, we have $A$ is closed in $X$.
 ]
 
 #proposition[Open/Closed Continuous Injections are Embeddings][
@@ -1492,16 +1615,22 @@ $(A\,tau\|_(A))$ is a topological space. Moreover, $(A\,tau\|_(Y))$ is a subobje
   Suppose $f : X arrow.r Y$ is a continuous injection. Let $tilde(f) : X arrow.r f(X)$ be the map defined by $tilde(f)(x)= f(x)$. Then we see $tilde(f)$ is a bijection. According to @continuous-map-onto-image, if $f(X)$ is endowed with subspace topology, then $tilde(f) : X arrow.r f(X)$ is continuous. According to @homeomorphisms-are-open-continuous-bijections, a continuous bijection is a homeomorphism if and only if it is an open map (or a closed map). Therefore, if $f$ is open (or closed), then $f$ is a topological embedding.
 ]
 
-#proposition[
+#proposition[Characterization of Open and Closed Embeddings][
+  Let $f : X arrow.r Y$ be a continuous injection.
 
-  A #statement-link(<topological-embedding>)[topological embedding] $f : X arrow.r Y$ is a closed map if and only if $f(X)$ is closed in $Y$.
+  + $f$ is an #link(<open-and-closed-embeddings>)[open embedding] if and only if
+    $f$ is an open map.
 
+  + $f$ is a #link(<open-and-closed-embeddings>)[closed embedding] if and only if
+    $f$ is a closed map.
 ]
 
 #proof[
-  Suppose $f : X arrow.r Y$ is a topological embedding. If $f$ is a closed map, since $X$ is closed in $X$, we see $f(X)$ is closed in $Y$.
+  Suppose $f : X arrow.r Y$ is a continuous injection.
 
-  Conversely, if $f(X)$ is closed in $Y$, then for any closed set $A subset.eq X$. Let $tilde(f) : X arrow.r f(X)$ be the homeomorphism defined by $tilde(f)(x)= f(x)$. Then we have $f(A)= tilde(f)(A)$ is closed in $f(X)$. According to @closed-subset-of-closed-subspace-is-closed, $f(A)$ is closed in $Y$. Hence $f$ is a closed map.
+  + If $f$ is an open map, then by @open-or-closed-continuous-injections-are-embeddings, $f$ is a topological embedding. Since $X$ is open in $X$, we see $f(X)$ is open in $Y$. Conversely, if $f(X)$ is open in $Y$, then for any open set $U subset.eq X$, let $tilde(f) : X arrow.r f(X)$ be the homeomorphism defined by $tilde(f)(x)= f(x)$. Then we have $f(U)= tilde(f)(U)$ is open in $f(X)$. According to @closed-subset-of-closed-subspace-is-closed, $f(U)$ is open in $Y$. Hence $f$ is an open map.
+
+  + If $f$ is a closed map, then by @open-or-closed-continuous-injections-are-embeddings, $f$ is a topological embedding. Since $X$ is closed in $X$, we see $f(X)$ is closed in $Y$. Conversely, if $f(X)$ is closed in $Y$, then for any closed set $A subset.eq X$. Let $tilde(f) : X arrow.r f(X)$ be the homeomorphism defined by $tilde(f)(x)= f(x)$. Then we have $f(A)= tilde(f)(A)$ is closed in $f(X)$. According to @closed-subset-of-closed-subspace-is-closed, $f(A)$ is closed in $Y$. Hence $f$ is a closed map.
 ]
 
 #proposition[Limit Points and Subspaces][
@@ -2043,9 +2172,12 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 
 #definition[$op("T")_(1)$ Space][
 
-  A topological space $X$ is a #strong[$op("T")_(1)$ space] if and only if every single-point set is a closed set.
+  A topological space $X$ is called a
+  #strong[$op("T")_(1)$ space] if for any two
+  distinct points $x, y in X$, there exists
+  a neighborhood of $x$ not containing $y$.
 
-]
+] <T1-space>
 
 #proposition[Equivalent Definitions of $op("T")_(1)$ Space][
 
@@ -2053,13 +2185,58 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 
   + $X$ is a $op("T")_(1)$ space.
 
-  + For any $x in X$, ${ x }$ is closed in $X$.
+  + For each $x in X$, the singleton set ${ x }$ is closed in $X$.
 
-  + Every finite set is closed in $X$.
+  + Every finite subset of $X$ is closed in $X$.
 
   + Every subset of $X$ is the intersection of all open sets containing it.
 
 ] <equivalent-definitions-of-t1-space>
+#proof[
+  - (i) $==>$ (ii). Fix any $x in X$. Since $X$ is
+    a $op("T")_(1)$ space, for every $y in X - { x }$,
+    there exists an open neighborhood $U$ of $y$
+    such that $x in.not U$. Thus
+
+    $
+      y in U subset.eq X - { x }.
+    $
+
+    Hence $X - { x }$ is open in $X$, which implies
+    that ${ x }$ is closed in $X$.
+
+  - (ii) $==>$ (iii). Since every finite subset of
+    $X$ is a finite union of singletons, and finite
+    unions of closed sets are closed, every finite
+    subset of $X$ is closed in $X$.
+
+  - (iii) $==>$ (iv). Let $A subset.eq X$ and let
+    $B$ be the intersection of all open subsets
+    of $X$ containing $A$. Clearly, $A subset.eq B$. For any $y in X - A$, since ${ y }$ is closed
+    in $X$, $X - { y }$ is an open subset of $X$
+    containing $A$. Thus
+
+    $
+      B subset.eq X - { y },
+    $
+
+    which implies that $y in.not B$. Hence
+    $B subset.eq A$, and therefore $A = B$.
+
+  - (iv) $==>$ (i). Let $x, y in X$ with $x eq.not y$. Let $cal(U)_x$ be the collection of all open subsets of $X$ containing $x$. By assumption,
+
+    $
+      { x } = inter.big_(U in cal(U)_x) U .
+    $
+
+    Since $y in.not { x }$, we have
+
+    $
+      y in.not inter.big_(U in cal(U)_x) U .
+    $
+
+    Hence there exists $U in cal(U)_x$ such that $y in.not U$. Thus $U$ is an open neighborhood of $x$ not containing $y$. Therefore $X$ is a $op("T")_(1)$ space.
+]
 
 #proposition[Properties of $op("T")_(1)$ Space][
 
@@ -2068,7 +2245,6 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
   + Subspaces and products of $op("T")_(1)$ spaces are $op("T")_(1)$.
 
   + Suppose $A subset.eq X$. If $x in X$ is a #statement-link(<limit-point>)[limit point] of $A$, i.e. $x in A'$, then every neighborhood of $x$ in $X$ contains infinitely many points of $A$.
-
 ] <properties-of-t1-space>
 
 #proof[
@@ -2123,6 +2299,15 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
     $
 
     which is a contradiction. Therefore, for every neighborhood $N$ of $x$ in $X$, $N inter A$ is infinite.
+]
+
+#proposition[Finite $op("T")_(1)$ Spaces are Discrete][
+
+  Every finite $op("T")_(1)$ space is discrete.
+
+] <finite-t1-spaces-are-discrete>
+#proof[
+  According to @equivalent-definitions-of-t1-space, since all subsets of $X$ are finite, all subsets of $X$ are closed. Hence $X$ is discrete.
 ]
 
 #definition[Hausdorff Space/$op("T")_(2)$ Space][
@@ -2254,7 +2439,7 @@ We have several separation axioms in topological spaces denoted by $op("T")_(r)$
 ]
 
 #proof[
-  Let $X$ be a compact Hausdorff topological space and let $A$ and $B$ be disjoint closed sets in $X$. By @sufficient-condition-for-compactness, the compactness of $X$ implies the compactness of $A$ and $B$. By @properties-of-hausdorff-space, for any $y in B$ there exists an open set $U_(y)$ containing $X$ and an open neighborhood $V_(y) in.rev y$ such that $U_(y) inter V_(y) = nothing$. Since $B$ is compact, the open cover ${V_(y) }_(y in B)$ of $B$ has a finite subcover ${ V_(y_(j)) }_(j = 1)^(n)$. The open sets
+  Let $X$ be a compact Hausdorff topological space and let $A$ and $B$ be disjoint closed sets in $X$. By @sufficient-condition-for-compactness, the compactness of $X$ implies the compactness of $A$ and $B$. By @properties-of-hausdorff-space, for any $y in B$ there exists an open set $U_(y)$ containing $X$ and an open neighborhood $V_(y) in.rev y$ such that $U_(y) inter V_(y) = nothing$. Since $B$ is compact, the open cover ${V_(y) }zwj_(y in B)$ of $B$ has a finite subcover ${ V_(y_(j)) }_(j = 1)^(n)$. The open sets
 
   $
     U = inter.big_(j = 1)^(n) U_(y_(j)) supset.eq A, #h(2em) V = union.big_(j = 1)^(n) V_(y_(j)) supset.eq B,
@@ -2555,6 +2740,7 @@ we see that compactness is an inherent notion to the topological space and does 
 
   + A finite set endowed with any topology is compact.
 
+  + The empty set $emptyset$ is compact in any topological space.
 ] <sufficient-condition-for-compactness>
 
 #proof[
@@ -2628,43 +2814,477 @@ we see that compactness is an inherent notion to the topological space and does 
 
 ] <proper-map>
 
-#proposition[
+Since $emptyset$ is compact and $f^(-1)(emptyset) = emptyset$, we see that the condition
+$
+  f^(-1)(emptyset) = emptyset
+$
+is automatically satisfied for any map $f$.
 
-  A topological space $X$ is compact if and only if the map from $X$ to a single point $X arrow.r { * }$ is proper.
+#proposition[Basic Properties of Proper Maps][
 
+  Let $f : X arrow.r Y$ and $g : Y arrow.r Z$
+  be maps between topological spaces.
+
+  + Every homeomorphism is proper.
+
+  + If $f$ and $g$ are proper, then
+    $g compose f$ is proper.
+
+  + If $f$ is proper, then every fiber
+    $f^(-1)({y})$ is compact.
+
+  + If $f$ is proper and $A subset.eq X$ is closed,
+    then the restriction
+    $f|_A : A arrow.r Y$ is proper.
+
+  + If $f$ is proper and $B subset.eq Y$, then
+    the restriction
+    $
+      f_B : f^(-1)(B) arrow.r B
+    $
+    is proper.
+
+  + Every closed embedding is proper.
+
+] <basic-properties-of-proper-maps>
+
+#proof[
+  + If $f$ is a homeomorphism, then $f^(-1)$ maps compact sets to compact sets. Hence for any subset $K subset.eq Y$, $f^(-1)(K)$ is compact. This shows that $f$ is proper.
+
+  + For any compact subset $K subset.eq Z$,
+    $
+      (g compose f)^(-1)(K) = f^(-1)(g^(-1)(K)),
+    $
+    which is compact by the properness of $g$ and $f$.
+
+  + This follows from the #link(<sufficient-condition-for-compactness>)[compactness of every singleton] ${y} subset.eq Y$.
+
+  + For any compact subset $K subset.eq Y$,
+    $
+      (f|_A)^(-1)(K) = A inter f^(-1)(K).
+    $
+    Since $A$ is closed in $X$, $A inter f^(-1)(K)$ is closed in $f^(-1)(K)$. Therefore, $A inter f^(-1)(K)$ is compact as a closed subset of
+    the compact space $f^(-1)(K)$.
+
+  + Let $K subset.eq B$ be compact. Then $K$
+    is also compact in $Y$. Hence
+    $
+      f_B^(-1)(K) = f^(-1)(K)
+    $
+    is compact.
+
+  + If $f$ is a closed embedding, then for
+    any compact subset $K subset.eq Y$, $f$
+    induces a homeomorphism
+    $
+      f^(-1)(K) -->^(tilde) K inter f(X).
+    $
+    Since $f(X)$ is closed in $Y$, we see that $K inter f(X)$ is a closed subset of the compact space $K$. Hence $K inter f(X)$ is compact, and so is $f^(-1)(K)$.
+]
+
+#proposition[Compactness and Proper Maps][
+
+  Let $X$ and $Y$ be topological spaces.
+
+  + $X$ is compact if and only if the canonical
+    map $X arrow.r { * }$ is proper.
+
+  + If $f : X arrow.r Y$ is proper and $Y$ is
+    compact, then $X$ is compact.
+
+  + If $X$ is compact and $Y$ is Hausdorff,
+    then every continuous map
+    $f : X arrow.r Y$ is proper.
+
+] <compactness-and-proper-maps>
+#proof[
+  + Let $p : X arrow.r { * }$ be the canonical
+    map. Since
+    $
+      p^(-1)({ * }) = X,
+    $
+    $p$ is proper if and only if $X$ is compact.
+
+  + Since $Y$ is compact and $f$ is proper,
+    $X = f^(-1)(Y)$ is compact.
+
+  + Let $K subset.eq Y$ be compact.
+    Since #link(<properties-of-hausdorff-space>)[compact subsets of Hausdorff spaces are closed] and $Y$ is Hausdorff , $K$ is closed in $Y$.
+    By continuity, $f^(-1)(K)$ is closed in $X$. Since
+    #link(<sufficient-condition-for-compactness>)[closed subsets of compact spaces are compact],
+    $f^(-1)(K)$ is compact.
 ]
 
 #definition[Universally Closed Map][
 
-  Let $f : X arrow.r Y$ be a continuous map. We say that $f$ is #strong[universally closed] if one of the following equivalent conditions holds:
+  Let $f : X arrow.r Y$ be a continuous map. We say that $f$ is #strong[universally closed]
+  if for any topological space $Z$ and any
+  continuous map $g : Z arrow.r Y$, the base
+  change
 
-  + $f$ is a closed map and for any $y in Y$, $f^(- 1) (y)$ is compact.
+  $
+    f' : X times_Y Z & --> Z \
+              (x\,z) & mapsto.long z
+  $
 
-  + For any topological space $Z$ and any continuous map $g : Z arrow.r Y$, the map $f' : X times_(Y) Z arrow.r Z$ defined by $f'(x\,z)= z$ is a closed map.
+  is a closed map.
 
+  #commutative_diagram(
+    $
+      X times_(Y) Z edge("r", g', ->) edge("d", f', #right, ->) & X edge("d", f, ->, #left) \
+                                     Z edge("r", g, #right, ->) & Y
+    $,
+  )
+] <universally-closed-map>
+
+
+#proposition[Product with an Identity Morphism as Base Change][
+
+  Let $cal(C)$ be a category with binary products.
+  For any morphism $f : X arrow.r Y$ and any object
+  $Z$ of $cal(C)$, the following commutative diagram
+  is a pullback diagram:
+
+  #commutative_diagram(
+    $
+      X times Z
+      edge("r", f times op("id")_Z, ->)
+      edge("d", op("pr")_X, #right, ->) & Y times Z
+                                          edge("d", op("pr")_Y, ->, #left) \
+             X edge("r", f, #right, ->) & Y
+    $,
+  )
+
+] <product-with-identity-as-base-change>
+
+#proof[
+  #commutative_diagram({
+    node((0, 1), [$Y times Z$])
+    node((0, 0), [$X times Z$])
+    node((-1, 0), [$X$])
+    node((-1, 1), [$Y$])
+    node((1, 0), [$Z$])
+    node((1, 1), [$Z$])
+    node((0, -1), [$T$])
+    edge((0, 0), (-1, 0), [$op("pr")_X$], "->")
+    edge((0, 0), (1, 0), "->")
+    edge((0, 1), (-1, 1), [$op("pr")_Y$], label-side: left, "->")
+    edge((-1, 0), (-1, 1), [$f$], label-side: right, "->")
+    edge((0, 0), (0, 1), [$f times op("id")_Z$], label-side: right, "->")
+    edge((1, 0), (1, 1), [$op("id")_Z$], label-side: left, "=")
+    edge((0, 1), (1, 1), [$op("pr")'_Z$], label-side: right, "->")
+    edge((0, -1), (-1, 0), [$a$], label-side: right, "->")
+    edge((0, -1), (0, 0), [$h$], label-side: right, "-->")
+    edge((0, -1), (1, 0), [$op("pr")'_Z compose b$], label-side: left, "->")
+    edge((0, -1), (0, 1), [$b$], label-side: left, label-pos: 0.76, "->", bend: 45deg)
+  })
+  Let $T$ be an object of $cal(C)$ and let
+  $a : T arrow.r X$ and $b : T arrow.r Y times Z$
+  be morphisms such that the following diagram
+  commutes:
+
+  #commutative_diagram(
+    $
+        T edge("r", b, ->)
+        edge("d", a, #right, ->) & Y times Z
+                                   edge("d", op("pr")_Y, ->, #left) \
+      X edge("r", f, #right, ->) & Y
+    $,
+  )
+
+  By the universal property of the product
+  $X times Z$, there exists a unique morphism
+  $h : T arrow.r X times Z$ such that the
+  following diagram commutes:
+
+  #commutative_diagram(
+    $
+        & T
+          edge("dl", a, #right, ->)
+          edge("d", h, "-->")
+          edge("dr", op("pr")'_Z compose b, ->) &   \
+      X & X times Z
+          edge("l", op("pr")_X, ->, #left)
+          edge("r", op("pr")_Z, ->, #right)     & Z
+    $,
+  )
+
+  By the definition of the product morphism
+  $f times op("id")_Z$, the following diagram
+  commutes:
+
+  #commutative_diagram(
+    $
+      X edge("d", f, #right, ->) & X times Z
+                                   edge("l", op("pr")_X, ->)
+                                   edge("r", op("pr")_Z, ->)
+                                   edge("d", f times op("id")_Z, ->)  & Z edge("d", op("id")_Z, ->, #left) \
+                               Y & Y times Z
+                                   edge("l", op("pr")_Y, #left, ->)
+                                   edge("r", op("pr")'_Z, #right, ->) &                                  Z
+    $,
+  )
+
+  We will show that $(f times op("id")_Z) compose h = b$ using the universal property of the product $Y times Z$. Note that
+  $
+    op("pr")_Y compose (f times op("id")_Z) compose h & = f compose op("pr")_X compose h \
+                                                      & = f compose a \
+                                                      & = op("pr")_Y compose b,
+  $
+
+  and
+
+  $
+    op("pr")_Z compose (f times op("id")_Z) compose h & = op("pr")_Z compose h \
+                                                      & = op("pr")'_Z compose b.
+  $
+
+  By the universal property of $Y times Z$,
+  we obtain
+
+  $
+    (f times op("id")_Z) compose h = b.
+  $
+
+  Thus there exists a morphism $h : T arrow.r X times Z$ such that the following diagram commutes.
+  #commutative_diagram({
+    node((-1, 0), [$X$])
+    node((0, 1), [$Y times Z$])
+    node((-1, 1), [$Y$])
+    node((0, 0), [$X times Z$])
+    node((1, -1), [$T$])
+    edge((-1, 0), (-1, 1), [$f$], label-side: right, "->")
+    edge((0, 1), (-1, 1), [$op("pr")_Y$], label-side: left, "->")
+    edge((0, 0), (-1, 0), [$op("pr")_X$], label-side: right, "->")
+    edge((0, 0), (0, 1), [$f times op("id")_Z$], label-side: right, "->")
+    edge((1, -1), (-1, 0), [$a$], label-side: right, "->", bend: -36deg)
+    edge((1, -1), (0, 0), [$h$], label-side: left, "-->")
+    edge((1, -1), (0, 1), [$b$], label-side: left, "->", bend: 36deg)
+  })
+  It remains to prove the uniqueness. Suppose that
+  $h' : T arrow.r X times Z$ is another morphism
+  satisfying
+
+  $
+    op("pr")_X compose h' = a, quad
+    (f times op("id")_Z) compose h' = b.
+  $
+
+  Note that
+  $
+    op("pr")_X compose h' & = a = op("pr")_X compose h
+  $
+
+  $
+    op("pr")_Z compose h' = op("pr")_Z compose (f times op("id")_Z)
+    compose h' = op("pr")'_Z compose b= op("pr")_Z compose h
+  $
+
+  By the universal property of $X times Z$,
+  we have $h' = h$. Therefore, the given diagram satisfies the universal property of a pullback.
+]
+
+
+
+#proposition[Equivalent Characterizations of Universally Closed Maps][
+
+  Let $f : X arrow.r Y$ be a continuous map
+  between topological spaces. Then the following
+  are equivalent:
+
+  + $f$ is universally closed.
+
+  + For every topological space $Z$, the map
+    $
+      f times op("id")_Z :
+      X times Z arrow.r Y times Z
+    $
+    is closed.
     #commutative_diagram(
       $
-        X times_(Y) Z edge("r", f', ->) edge("d", g', #right, ->) & Z edge("d", g, ->, #left) \
-                                       X edge("r", f, #right, ->) & Y
-      $,
-    )
-
-  + For any topological space $Z$, the map $f times op("id")_(Z) : X times Z arrow.r Y times Z$ is a closed map.
-
-    #commutative_diagram(
-      $
-        X edge("d", f, #right, ->) & X times Z edge("r", ->) edge("l", ->) edge("d", f times op("id")_(Z), ->) & Z edge("d", op("id")_(Z), ->) \
+        X edge("d", f, #right, ->) & X times Z edge("r", ->) edge("l", ->) edge("d", f times op("id")_(Z), ->) & Z edge("d", op("id")_(Z), ->, #left) \
         Y & Y times Z edge("r", ->) edge("l", ->) & Z
       $,
     )
 
-  + $f$ is a closed and proper map.
+  + $f$ is closed and proper.
 
-] <universally-closed-map>
+  + $f$ is closed and for each $y in Y$, the fiber $f^(- 1) (y)$ is compact.
+
+] <equivalent-characterizations-of-universally-closed-maps>
 
 #proof[
-  \(iv)$arrow.r.double.long$(i): Suppose $f$ is proper. For any $y in Y$, since ${ y }$ is compact, $f^(- 1) (y)$ is compact. \ (ii)$arrow.r.double.long$(iii): Take $g : Y times Z arrow.r Y$ to be the projection. \ (iii)$arrow.r.double.long$(iv): First we show $f$ is closed. By taking $Z = { * }$, $f$ can be identified with the map $X times { * } arrow.r Y times { * }$ which is assumed closed. Choose any compact subset $K subset.eq Y$. Let $Z$ be any topological space. Because $Z times X arrow.r Z times Y$ is closed we see the map $Z times f^(- 1) (K)arrow.r Z times K quad$ is closed $quad$ (if $quad T quad$ is closed in $Z times f^(- 1) (K)$, write $T = Z times f^(- 1) (K)inter T'$ for some closed $T' subset.eq Z times X$ ). Because $K$ is compact, $K times Z arrow.r Z$ is closed by @equivalent-characterization-of-compactness. Hence the composition $Z times f^(- 1) (K)arrow.r Z times K arrow.r Z$ is closed and therefore $f^(- 1) (K)$ must be compact by @equivalent-characterization-of-compactness again.
+
+  \(i) $==>$ (ii).
+  Consider the following commutative diagram:
+
+  #commutative_diagram(
+    $
+      X times Z
+      edge("r", f times op("id")_Z, ->)
+      edge("d", op("pr")_X, #right, ->) & Y times Z
+                                          edge("d", op("pr")_Y, ->, #left) \
+             X edge("r", f, #right, ->) & Y
+    $,
+  )
+
+  By @product-with-identity-as-base-change, the above diagram is a pullback square. Since $f$ is universally closed, its base change
+  $f times op("id")_Z$ is closed.
+
+  \(ii) $==>$ (iii).
+  Taking $Z = { * }$, consider the following
+  commutative diagram:
+
+  #commutative_diagram(
+    $
+      X times { * }
+      edge("r", f times op("id")_({ * }), ->)
+      edge("d", tilde.equiv, ->) & Y times { * }
+                                   edge("d", tilde.equiv, ->) \
+      X edge("r", f, #right, ->) & Y
+    $,
+  )
+
+  Since the upper horizontal map is closed by assumption and the vertical maps are homeomorphisms, $f$ is closed.
+
+  We now show that $f$ is proper.
+  Let $K subset.eq Y$ be any compact subset and let
+
+  $
+    f_K : f^(-1)(K) --> K
+  $
+
+  be the induced map.
+
+  For any topological space $Z$, consider the
+  following commutative diagram:
+
+  #commutative_diagram(
+    $
+            f^(-1)(K) times Z
+            edge("r", f_K times op("id")_Z, ->)
+            edge("d", "hook->")                 & K times Z
+                                                  edge("d", "hook->") \
+      X times Z
+      edge("r", f times op("id")_Z, #right, ->) & Y times Z
+    $,
+  )
+
+  Note that
+
+  $
+    (f times op("id")_Z)^(-1)(K times Z)
+    = f^(-1)(K) times Z.
+  $
+
+  Since $f times op("id")_Z$ is closed,
+  by @restriction-of-closed-maps-over-subspaces,
+  $f_K times op("id")_Z$ is closed. Because $K$ is compact, $op("pr")_Z:K times Z arrow.r Z$ is closed by @equivalent-characterization-of-compactness. Thus the composition
+  $
+    op("pr")_Z compose (f_K times op("id")_Z)
+    : f^(-1)(K) times Z --> Z
+  $
+  is also closed. So $f^(- 1) (K)$ must be compact by @equivalent-characterization-of-compactness again. Therefore, $f$ is proper.
+
+  \(iii) $==>$ (iv). This is a direct consequence of @basic-properties-of-proper-maps.
+
+  \(iv) $==>$ (i).
+  Let $g : Z arrow.r Y$ be a continuous map
+  and consider the base change
+
+  $
+    f' : X times_Y Z arrow.r Z.
+  $
+
+  Let $z in Z$ and let $U$ be an open subset
+  of $X times_Y Z$ containing the fiber
+
+  $
+    (f')^(-1)({z}) = f^(-1)({g(z)}) times {z}.
+  $
+
+  By the definition of the subspace topology,
+  there exists an open subset $O subset.eq X times Z$
+  such that
+
+  $
+    U = O inter (X times_Y Z).
+  $
+
+  Since $f^(-1)({g(z)})$ is compact, by the
+  tube lemma there exist open subsets
+  $A subset.eq X$ and $B subset.eq Z$ such that
+
+  $
+    f^(-1)({g(z)}) subset.eq A, quad
+    z in B, quad A times B subset.eq O.
+  $
+
+  Since $f$ is closed, by
+  @fiberwise-criterion-for-closed-maps,
+  there exists an open neighborhood $W$ of $g(z)$
+  such that $f^(-1)(W) subset.eq A$.
+
+  Let $V := B inter g^(-1)(W)$.
+  Then $V$ is an open neighborhood of $z$ and
+
+  $
+    (f')^(-1)(V)
+    subset.eq (A times B) inter (X times_Y Z)
+    subset.eq U.
+  $
+
+  By @fiberwise-criterion-for-closed-maps,
+  $f'$ is closed. Therefore, $f$ is universally
+  closed.
 ]
+
+#proposition[Stability Properties of Universally Closed Maps][
+
+  + The composition of universally closed maps
+    is universally closed.
+
+  + Any base change of a universally closed map
+    is universally closed.
+
+  + If $f : X arrow.r Y$ and $g : X' arrow.r Y'$
+    are universally closed, then the product map
+    $
+      f times g :
+      X times X' arrow.r Y times Y'
+    $
+    is universally closed.
+
+] <stability-properties-of-universally-closed-maps>
+
+#corollary[Universal Closedness of Projections from Compact Factors][
+
+  Let $K$ be a compact space. Then for every
+  topological space $X$, the canonical projection
+
+  $
+    op("pr")_X : K times X arrow.r X
+  $
+
+  is universally closed. In particular, it is
+  closed and proper.
+
+] <universal-closedness-of-projections-from-compact-factors>
+
+#proposition[Proper Maps into Compactly Generated Hausdorff Spaces][
+
+  Let $f : X arrow.r Y$ be a continuous map,
+  where $Y$ is a compactly generated Hausdorff
+  space. Then the following are equivalent:
+
+  + $f$ is proper.
+
+  + $f$ is closed and every fiber
+    $f^(-1)({y})$ is compact.
+
+  + $f$ is #statement-link(<universally-closed-map>)[universally closed].
+
+] <proper-maps-into-compactly-generated-hausdorff-spaces>
 
 #proposition[
 
@@ -2679,6 +3299,20 @@ we see that compactness is an inherent notion to the topological space and does 
 #proof[
   We only prove the case where $Y$ is a locally compact Hausdorff space. \ (i) $arrow.r.double$ (ii): Suppose $f$ is proper. It is sufficient to show that $f$ is a closed map. For any closed set $A subset.eq X$, it is sufficient to show that for any $y in Y - f(A)$, there exists an neighborhood $W$ of $y$ such that $W inter f(A)= nothing$. Since $Y$ is locally compact, there exists an compact neighborhood $K$ of $y$. Since $f$ is proper, $f^(- 1) (K)$ is compact. Since $A inter f^(- 1) (K)$ is closed subset of compact space $f^(- 1) (K)$, it is compact, which implies $f (A inter f^(- 1) ( K )) = f(A)inter K$ is compact. Note that $K$ is Hausdorff, $f(A)inter K$ is closed subset of $K$, and $y in K - f(A)inter K$. By the #statement-link(<properties-of-hausdorff-space>)[property of Hausdorff space], there exists an open neighborhoods $U$ of $y$ and $V$ of $f(A)inter K$ in $K$ such that $U inter V = nothing$. Since $U subset.eq K - f(A)$, we have $U inter f(A)= nothing$. Suppose $U = O inter K$ where $O$ is open in $Y$. Let $W := O inter K^(compose) subset.eq U$. Note that $y in K^(compose)$. We see $W$ is an open neighborhood of $y$ in $Y$ such that $W inter f(A)= nothing$. Therefore, $f$ is a closed map.
 ]
+
+#proposition[Base Change of Proper Maps into Hausdorff Spaces][
+
+  Let $f : X arrow.r Y$ be a continuous proper
+  map, where $Y$ is Hausdorff. For any continuous
+  map $g : Z arrow.r Y$, the base change
+
+  $
+    f' : X times_Y Z arrow.r Z
+  $
+
+  is proper.
+
+] <base-change-of-proper-maps>
 
 == Irreducibility <irreducibility>
 #definition[Irreducible Topological Space][
