@@ -590,6 +590,59 @@ In general, if $E$ is a Hausdorff space and $G$ is a topological group acting on
   and $sigma$-compactness, the first two assertions follow immediately. Since #link(<open-continuous-surjections-preserve-local-compactness>)[open continuous surjections preserve local compactness], the third assertion follows.
 ]
 
+#proposition[Orbit Projection of a Compact Group is Proper][
+
+  Let a compact topological group $G$ act
+  continuously on a topological space $X$.
+  Then the canonical projection
+
+  $
+    pi : X & --> G backslash X \
+         x & mapsto.long G dot.op x
+  $
+
+  is a closed proper map.
+
+] <orbit-projection-of-compact-group-is-proper>
+#proof[
+  Let
+  $
+    mu : G times X arrow.r X
+  $
+  be the action map. Since $G$ is compact, by
+  @equivalent-characterization-of-compactness,
+  the projection
+  $
+    op("pr")_2 : G times X arrow.r X
+  $
+  is closed. For any closed subset $A subset.eq X$, we have
+  $
+    pi^(-1)(pi(A)) & = { x in X mid(|) pi(x) in pi(A) } \
+                   & = { x in X mid(|) exists a in A, G dot.op x = G dot.op a } \
+                   & = { x in X mid(|) exists g in G, exists a in A, g dot.c x = a } \
+                   & = {x in X mid(|) exists g in G, g dot.c x in A} \
+                   & = op("pr")_2({(g, x) in G times X mid(|) g dot.c x in A}) \
+                   & =op("pr")_2(mu^(-1)(A)).
+  $
+  Since $mu$ is continuous and $op("pr")_2$ is closed,
+  $pi^(-1)(pi(A))$ is closed in $X$.
+  By the definition of the quotient topology,
+  $pi(A)$ is closed in $G backslash X$.
+  Hence $pi$ is closed.
+
+  Moreover, define the orbit map
+  $
+    mu_x: G & --> X, \
+          g & mapsto.long g dot.op x.
+  $
+  For any $x in X$, the fiber
+  $
+    pi^(-1)(pi(x)) = G dot.op x= mu_x (G)
+  $
+  is the continuous image of the compact space $G$ under the orbit map $mu_x$, and hence compact. Therefore, by
+  @equivalent-characterizations-of-universally-closed-maps, $pi$ is proper.
+]
+
 === Continuous Action on Topological Group <continuous-action-on-topological-group>
 An important special case of orbit spaces is the left coset space of a topological group. Given a topological group $G$, then
 $
@@ -669,11 +722,7 @@ is the orbit space of the right action of $H$ on $G$.
 
   - (ii) $==>$ (iii) is immediate.
 
-  - (iii) $==>$ (i). Since $pi$ is continuous and
-    $
-      H = pi^(-1) ({H}),
-    $
-    $H$ is open in $G$.
+  - (iii) $==>$ (i). Since $pi$ is continuous and $H = pi^(-1) ({H})$, $H$ is open in $G$.
 ]
 
 #proposition[Finiteness of Left Coset Spaces][
@@ -708,7 +757,26 @@ is the orbit space of the right action of $H$ on $G$.
 #proof[
   By @compactness-properties-of-orbit-spaces, $G\/H$ is locally compact. Moreover, since $H$ is closed in $G$, by @separation-properties-of-left-coset-spaces, $G\/H$ is Hausdorff.
 ]
+#corollary[Properness Criterion for Left Coset Projections][
 
+  Let $H$ be a subgroup of a topological group $G$.
+  Then the following are equivalent:
+
+  + $H$ is compact.
+
+  + The canonical projection
+    $pi : G arrow.r G\/H$ is proper.
+
+  Moreover, if these conditions hold, $pi$ is
+  also a closed map.
+
+] <properness-criterion-for-left-coset-projections>
+
+#proof[
+  - (i) $==>$ (ii). Since $G\/H$ is the orbit space of the continuous right action of $H$ on $G$. By @orbit-projection-of-compact-group-is-proper, $pi$ is a closed proper map.
+
+  - (ii) $==>$ (i). Since ${H}$ is compact and $pi$ is proper, $H = pi^(-1)({H})$ is compact.
+]
 #proposition[
   Let $H$ be a subgroup of a topological group $G$. Then we have
 

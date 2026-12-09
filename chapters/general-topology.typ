@@ -2085,6 +2085,109 @@ For finite product, the product topology and the box topology coincide. However,
 
 ]
 
+=== Pullback <pullback>
+
+#definition[Pullback][
+  Let $f : X arrow.r Z$ and $g : Y arrow.r Z$ be
+  continuous maps of topological spaces. The #strong[pullback] of $f$ and $g$ is the limit
+  in $mathsf("Top")$ of the diagram
+
+  #commutative_diagram(
+    $
+      X edge("r", f, ->) & Z & Y edge("l", g, ->)
+    $,
+  )
+
+  Concretely, we define the #strong[fiber product]
+
+  $
+    X times_Z Y
+    := { (x, y) in X times Y divides f(x) = g(y) },
+  $
+
+  endowed with the subspace topology inherited from
+  $X times Y$, together with the canonical projections
+
+  $
+    op("pr")_(X) : X times_Z Y & --> X \
+                        (x, y) & mapsto.long x,
+  $
+
+  $
+    op("pr")_(Y) : X times_Z Y & --> Y \
+                        (x, y) & mapsto.long y.
+  $
+
+  It forms the following pullback square
+
+  #commutative_diagram(
+    $
+      X times_Z Y
+      edge("r", op("pr")_(Y), ->)
+      edge("d", op("pr")_(X), #right, ->) & Y
+                                            edge("d", g, ->, #left) \
+               X edge("r", f, #right, ->) & Z
+    $,
+  )
+
+] <pullback>
+
+#remark[
+  The above construction shows that pullbacks always exist in $mathsf("Top")$. Indeed, the canonical projections $op("pr")_(X)$ and $op("pr")_(Y)$ are continuous, and by construction,
+
+  $
+    f compose pi_(X) = g compose pi_(Y).
+  $
+
+  Let $T$ be a topological space equipped with continuous maps $a : T arrow.r X$ and $b : T arrow.r Y$ such that
+
+  $
+    f compose a = g compose b.
+  $
+
+  By the universal property of the product, there exists a unique continuous map
+
+  $
+    (a, b) : T & --> X times Y \
+             t & mapsto.long (a(t), b(t)).
+  $
+
+  Since $f compose a = g compose b$, for any $t in T$ we have $f(a(t)) = g(b(t))$, hence
+
+  $
+    op("im")(a, b)={ (a(t), b(t)) | t in T }
+    subset.eq X times_Z Y.
+  $
+
+  As $X times_Z Y$ is endowed with the subspace topology, the corestriction
+
+  $
+    h : T & --> X times_Z Y \
+        t & mapsto.long (a(t), b(t))
+  $
+
+  is continuous. Moreover, $h$ is the unique map satisfying
+
+  $
+    op("pr")_(X) compose h = a,
+    quad
+    op("pr")_(Y) compose h = b.
+  $
+
+  Hence $(X times_Z Y, op("pr")_(X), op("pr")_(Y))$ satisfies the universal property of the pullback.
+]
+
+#definition[Pullback][
+  Let $f : X arrow.r Z$ and $g : Y arrow.r Z$ be continuous maps of topological spaces. The #strong[pullback] of $f$ and $g$ is the following fiber product in $mathsf("Top")$
+
+  #commutative_diagram(
+    $
+      X times_Z Y edge("r", pi_(Y), ->) edge("d", pi_(X), ->) & Y edge("d", g, ->, #left) \
+                                   X edge("r", f, ->, #right) & Z
+    $,
+  )
+]
+
 === Pushout <pushout>
 #definition[Wedge Sum][
 
@@ -2773,7 +2876,7 @@ we see that compactness is an inherent notion to the topological space and does 
 
   A topological space $X$ is called #strong[locally compact] if every point $x in X$ has a compact neighborhood, i.e., there exists an open set $U$ and a compact set $K$ such that $x in U subset.eq K$.
 
-]
+]<locally-compact-space>
 
 #proposition[Equivalent Characterization of Locally Compactness for Hausdorff Space][
 
@@ -2802,10 +2905,59 @@ we see that compactness is an inherent notion to the topological space and does 
 ]
 
 #definition[Sequentially Compact Space][
-
   A topological space $X$ is #strong[sequentially compact] if every sequence in $X$ has a convergent subsequence.
-
 ]
+
+
+#definition[Compactly Generated Space][
+  A topological space $X$ is said to be
+  #strong[compactly generated] (or a #strong[$k$-space])
+  if a subset $A subset.eq X$ is closed in $X$ if
+  and only if $A inter K$ is closed in $K$ for
+  every compact subspace $K subset.eq X$.
+
+] <compactly-generated-space>
+
+#proposition[Equivalent Characterizations of Compactly Generated Spaces][
+
+  Let $X$ be a topological space. Then the following
+  are equivalent:
+
+  + $X$ is compactly generated.
+
+  + The topology on $X$ is the final topology with
+    respect to the family of inclusion maps
+
+    $
+      i_K : K arrow.r.hook X,
+    $
+
+    where $K$ ranges over all compact subspaces of $X$.
+
+  + The topology on $X$ is the final topology with
+    respect to all continuous maps
+
+    $
+      f : K arrow.r X
+    $
+
+    from compact spaces $K$.
+
+  + $X$ is a quotient space of a topological sum
+    of compact spaces.
+
+] <equivalent-characterizations-of-compactly-generated-spaces>
+
+#proposition[Sufficient Conditions for Compact Generation][
+
+  A topological space $X$ is compactly generated
+  if any of the following conditions holds:
+
+  + $X$ is #link(<locally-compact-space>)[locally compact].
+
+  + $X$ is first-countable.
+
+] <sufficient-conditions-for-compact-generation>
 
 == Properness <properness>
 #definition[Proper Map][
@@ -3115,24 +3267,21 @@ is automatically satisfied for any map $f$.
 
 #proof[
 
-  \(i) $==>$ (ii).
-  Consider the following commutative diagram:
+  - (i) $==>$ (ii). Consider the following commutative diagram:
 
-  #commutative_diagram(
-    $
-      X times Z
-      edge("r", f times op("id")_Z, ->)
-      edge("d", op("pr")_X, #right, ->) & Y times Z
-                                          edge("d", op("pr")_Y, ->, #left) \
-             X edge("r", f, #right, ->) & Y
-    $,
-  )
+    #commutative_diagram(
+      $
+        X times Z
+        edge("r", f times op("id")_Z, ->)
+        edge("d", op("pr")_X, #right, ->) & Y times Z
+                                            edge("d", op("pr")_Y, ->, #left) \
+               X edge("r", f, #right, ->) & Y
+      $,
+    )
 
-  By @product-with-identity-as-base-change, the above diagram is a pullback square. Since $f$ is universally closed, its base change
-  $f times op("id")_Z$ is closed.
+    By @product-with-identity-as-base-change, the above diagram is a pullback square. Since $f$ is universally closed, its base change $f times op("id")_Z$ is closed.
 
-  \(ii) $==>$ (iii).
-  Taking $Z = { * }$, consider the following
+  - (ii) $==>$ (iii). Taking $Z = { * }$, consider the following
   commutative diagram:
 
   #commutative_diagram(
@@ -3186,57 +3335,60 @@ is automatically satisfied for any map $f$.
   $
   is also closed. So $f^(- 1) (K)$ must be compact by @equivalent-characterization-of-compactness again. Therefore, $f$ is proper.
 
-  \(iii) $==>$ (iv). This is a direct consequence of @basic-properties-of-proper-maps.
+  - (iii) $==>$ (iv). This is a direct consequence of @basic-properties-of-proper-maps.
 
-  \(iv) $==>$ (i).
-  Let $g : Z arrow.r Y$ be a continuous map
-  and consider the base change
+  - (iv) $==>$ (i). Let $g : Z arrow.r Y$ be a continuous map and consider the base change
 
-  $
-    f' : X times_Y Z arrow.r Z.
-  $
+    #commutative_diagram(
+      $
+        X times_(Y) Z edge("r", g', ->) edge("d", f', #right, ->) & X edge("d", f, ->, #left) \
+                                       Z edge("r", g, #right, ->) & Y
+      $,
+    )
 
-  Let $z in Z$ and let $U$ be an open subset
-  of $X times_Y Z$ containing the fiber
+    Let $z in Z$ and let $U$ be an open subset of $X times_Y Z$ containing the fiber
 
-  $
-    (f')^(-1)({z}) = f^(-1)({g(z)}) times {z}.
-  $
+    $
+      (f')^(-1)({z}) & = { (x, z) | f(x) = g(z), x in X } \
+                     & = {(x, z) | x in f^(-1)({g(z)})} \
+                     & = f^(-1)({g(z)}) times {z}.
+    $
 
-  By the definition of the subspace topology,
-  there exists an open subset $O subset.eq X times Z$
-  such that
+    By the definition of the subspace topology, there exists an open subset $O subset.eq X times Z$ such that
 
-  $
-    U = O inter (X times_Y Z).
-  $
+    $
+      U = O inter (X times_Y Z).
+    $
 
-  Since $f^(-1)({g(z)})$ is compact, by the
-  tube lemma there exist open subsets
-  $A subset.eq X$ and $B subset.eq Z$ such that
+    Since $f^(-1)({g(z)})$ is compact, by the #link(<tube-lemma>)[Tube Lemma] there exist open subsets $A subset.eq X$ and $B subset.eq Z$ such that
 
-  $
-    f^(-1)({g(z)}) subset.eq A, quad
-    z in B, quad A times B subset.eq O.
-  $
+    $
+      f^(-1)({g(z)}) subset.eq A, quad
+      z in B, quad A times B subset.eq O.
+    $
 
-  Since $f$ is closed, by
-  @fiberwise-criterion-for-closed-maps,
-  there exists an open neighborhood $W$ of $g(z)$
-  such that $f^(-1)(W) subset.eq A$.
+    Since $f$ is closed, by @fiberwise-criterion-for-closed-maps, there exists an open neighborhood $W$ of $g(z)$ such that $f^(-1)(W) subset.eq A$. Let $V := B inter g^(-1)(W)$. Then $V$ is an open neighborhood of $z$. Note that $f'=evaluated(op("pr")_Z)_(X times_Y Z)$ and $g'=evaluated(op("pr")_X)_(X times_Y Z)$. For any subset $C subset.eq Z$ and $D subset.eq X$, we have
+    $
+      (f')^(-1)(C) & =(op("pr")_Z)^(-1)(C) inter (X times_Y Z) = (X times C) inter (X times_Y Z), \
+      (g')^(-1)(D) & =(op("pr")_X)^(-1)(D) inter (X times_Y Z) = (D times Z) inter (X times_Y Z).
+    $
 
-  Let $V := B inter g^(-1)(W)$.
-  Then $V$ is an open neighborhood of $z$ and
+    Thus we get
 
-  $
-    (f')^(-1)(V)
-    subset.eq (A times B) inter (X times_Y Z)
-    subset.eq U.
-  $
-
-  By @fiberwise-criterion-for-closed-maps,
-  $f'$ is closed. Therefore, $f$ is universally
-  closed.
+    $
+      (f')^(-1)(V) & = (f')^(-1)(B inter g^(-1)(W)) \
+                   & = (f')^(-1)(B) inter ((f')^(-1)(g^(-1)(W))) \
+                   & = (f')^(-1)(B) inter (g compose f')^(-1)(W) \
+                   & = (f')^(-1)(B) inter (f compose g')^(-1)(W) \
+                   & = (f')^(-1)(B) inter (g')^(-1)(f^(-1)(W)) \
+                   & = (X times B) inter (X times_Y Z) inter (f^(-1)(W) times Z) inter (X times_Y Z) \
+                   & = (X times B) inter (f^(-1)(W) times Z) inter (X times_Y Z) \
+                   & = (f^(-1)(W) times B) inter (X times_Y Z) \
+                   & = (A times B) inter (X times_Y Z) \
+                   & subset.eq O inter (X times_Y Z) \
+                   & = U.
+    $
+  By @fiberwise-criterion-for-closed-maps, $f'$ is closed. Therefore, $f$ is universally closed.
 ]
 
 #proposition[Stability Properties of Universally Closed Maps][
@@ -3274,30 +3426,27 @@ is automatically satisfied for any map $f$.
 #proposition[Proper Maps into Compactly Generated Hausdorff Spaces][
 
   Let $f : X arrow.r Y$ be a continuous map,
-  where $Y$ is a compactly generated Hausdorff
+  where $Y$ is a #link(<compactly-generated-space>)[compactly generated] Hausdorff
   space. Then the following are equivalent:
 
   + $f$ is proper.
 
-  + $f$ is closed and every fiber
-    $f^(-1)({y})$ is compact.
-
   + $f$ is #statement-link(<universally-closed-map>)[universally closed].
 
 ] <proper-maps-into-compactly-generated-hausdorff-spaces>
-
-#proposition[
-
-  If $f : X arrow.r Y$ is a continuous map and $Y$ is a compactly generated Hausdorff space (this includes Hausdorff spaces that are either first-countable or locally compact), then the following are equivalent:
-
-  + $f$ is proper.
-
-  + $f$ is #statement-link(<universally-closed-map>)[universally closed].
-
-]
-
 #proof[
-  We only prove the case where $Y$ is a locally compact Hausdorff space. \ (i) $arrow.r.double$ (ii): Suppose $f$ is proper. It is sufficient to show that $f$ is a closed map. For any closed set $A subset.eq X$, it is sufficient to show that for any $y in Y - f(A)$, there exists an neighborhood $W$ of $y$ such that $W inter f(A)= nothing$. Since $Y$ is locally compact, there exists an compact neighborhood $K$ of $y$. Since $f$ is proper, $f^(- 1) (K)$ is compact. Since $A inter f^(- 1) (K)$ is closed subset of compact space $f^(- 1) (K)$, it is compact, which implies $f (A inter f^(- 1) ( K )) = f(A)inter K$ is compact. Note that $K$ is Hausdorff, $f(A)inter K$ is closed subset of $K$, and $y in K - f(A)inter K$. By the #statement-link(<properties-of-hausdorff-space>)[property of Hausdorff space], there exists an open neighborhoods $U$ of $y$ and $V$ of $f(A)inter K$ in $K$ such that $U inter V = nothing$. Since $U subset.eq K - f(A)$, we have $U inter f(A)= nothing$. Suppose $U = O inter K$ where $O$ is open in $Y$. Let $W := O inter K^(compose) subset.eq U$. Note that $y in K^(compose)$. We see $W$ is an open neighborhood of $y$ in $Y$ such that $W inter f(A)= nothing$. Therefore, $f$ is a closed map.
+  By @equivalent-characterizations-of-universally-closed-maps,
+  it suffices to show that if $f$ is proper, then
+  $f$ is closed. Suppose $f$ is proper and let $A subset.eq X$
+  be closed. Since $Y$ is compactly generated, to show $f(A)$ is closed in $Y$, it suffices to show that $f(A) inter K$ is closed in $K$ for every compact subset $K subset.eq Y$. Note that
+
+  $
+    f(A) inter K = f(A inter f^(-1)(K)).
+  $
+
+  Since $f$ is proper, $f^(-1)(K)$ is compact.
+  Thus $A inter f^(-1)(K)$, being a closed subset
+  of $f^(-1)(K)$, is compact. By continuity of $f$, its image $f(A) inter K$ is compact and hence closed in the Hausdorff space $K$. Therefore, $f(A)$ is closed in $Y$, which implies that $f$ is a closed map.
 ]
 
 #proposition[Base Change of Proper Maps into Hausdorff Spaces][
