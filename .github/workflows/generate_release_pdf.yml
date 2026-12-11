@@ -3,10 +3,15 @@ name: Generate Release PDF
 on:
   push:
     branches:
-      - master
+      - main
     paths-ignore:
       - ".gitignore"
       - "**/*.md"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
 
 jobs:
   release_pdf:
